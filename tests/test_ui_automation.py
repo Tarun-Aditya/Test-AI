@@ -166,7 +166,7 @@ def test_alert_channels_are_added_tested_and_removed(page, hub, seeded):
         assert "after every run" in card.inner_text()
         card.get_by_role("button", name="Send test").click()
         page.wait_for_selector("text=Test message sent")
-        assert got and "only a test" in got[0]["text"]
+        assert any("only a test" in g["text"] for g in got)                      # (a finished run may also have reported meanwhile)
         card.get_by_role("button", name="Remove").click()
         sure(page)
         page.wait_for_selector("text=No alert channels")
@@ -276,6 +276,7 @@ def test_a_channel_can_be_tried_before_it_is_saved(page, hub, seeded):
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
+        before = len(call(hub, "/api/notifications"))
         go(page, hub, "automation/alerts")
         page.get_by_role("button", name="Add a channel").click()
         form = page.get_by_role("form", name="Alert channel")
@@ -283,7 +284,7 @@ def test_a_channel_can_be_tried_before_it_is_saved(page, hub, seeded):
         form.get_by_label("Webhook URL").fill(f"http://127.0.0.1:{srv.server_port}/x")
         form.get_by_role("button", name="Send a test first").click()
         page.wait_for_selector("text=Test message sent")
-        assert got and "only a test" in got[0]["text"] and call(hub, "/api/notifications") == []      # sent, and nothing saved
+        assert any("only a test" in g["text"] for g in got) and len(call(hub, "/api/notifications")) == before      # sent, and nothing saved
         form.get_by_role("button", name="Cancel").click()
     finally:
         srv.shutdown()

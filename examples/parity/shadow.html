@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shadow</title></head>
+<body><h1>Shadow page</h1><profile-card></profile-card><p id="out"></p>
+<script>
+const rnd = () => Math.random().toString(36).slice(2, 10);   // a new id on every page load, as many frameworks do
+customElements.define('profile-card', class extends HTMLElement {
+  connectedCallback() {
+    const r = this.attachShadow({mode: 'open'});
+    r.innerHTML = `<button type="button" id="btn-${rnd()}" class="c-${rnd()}">Save profile</button><label>Nick <input id="in-${rnd()}" placeholder="nickname"></label>`;
+    r.querySelector('button').onclick = () => { document.getElementById('out').textContent = 'Saved ' + r.querySelector('input').value; };
+  }
+});
+</script></body></html>

@@ -257,3 +257,19 @@ def test_scripts_with_these_steps_run_on_their_own(site, tmp_path):
         res, out = standalone(tmp_path, d, script, {"AIAUTO_SECRET_SEED": seed})
         assert res.returncode == 0 and "PASSED" in res.stdout, (script, (res.stdout + res.stderr)[-1500:],
                                                                 [x for x in json.loads((out / "summary.json").read_text())["steps"] if x["status"] != "passed"][:2])
+
+
+# ------------------------------------------------------------------------------------------------ ids that change on every load
+def test_scripts_find_a_shadow_element_whose_id_is_new_on_every_load(site, tmp_path):
+    """The recorded id (btn-xxxxxxxx) does not exist in the next run of the script. Playwright finds the button by its role and
+    name; Selenium has no such locator inside a shadow root, so its script falls back to the element's visible text."""
+    steps = [st("navigate", value=site + "/shadow.html"), st("type", "nickname", "Asha"), st("click", "Save profile button"), st("assert_text", None, "Saved Asha")]
+    s, d = _run(steps, tmp_path)
+    assert s.status.value == "passed", errors(s)
+    src = (d / "test_selenium.py").read_text(encoding="utf-8")
+    assert 'hint="Save profile"' in src, src                                         # the fallback is in the script
+    for script in ("test_playwright.py", "test_selenium.py"):
+        for n in range(3):                                                           # three more page loads, three more ids
+            res, out = standalone(tmp_path / f"r{n}", d, script) if (tmp_path / f"r{n}").mkdir(exist_ok=True) is None else (None, None)
+            assert res.returncode == 0 and "PASSED" in res.stdout, (script, n, (res.stdout + res.stderr)[-800:],
+                                                                    [x for x in json.loads((out / "summary.json").read_text())["steps"] if x["status"] != "passed"][:2])

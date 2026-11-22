@@ -439,7 +439,7 @@ def se_alternates(st: Step) -> list[Locator]:
     return [l for l in [st.locator, *st.fallbacks] if l and l is not first and l != first and by_for(l, bool(l.shadow))][:2]
 
 
-def se_find(loc: Locator | None, clickable: bool = False, alts: list[Locator] | None = None) -> str:
+def se_find(loc: Locator | None, clickable: bool = False, alts: list[Locator] | None = None, hint: str | None = None) -> str:
     if not loc:
         return "None"
     from .engines.selenium_engine import by_for
@@ -460,6 +460,8 @@ def se_find(loc: Locator | None, clickable: bool = False, alts: list[Locator] | 
             spare.append(f"({BY_NAME.get(ab[0], repr(ab[0]))}, {_q(ab[1])}, {a.frames!r}, {a.shadow!r})")
     if spare:
         args += ", alts=[" + ", ".join(spare) + "]"
+    if hint and loc.shadow:
+        args += f", hint={_q(hint)}"
     return f"find(driver, {args})"
 
 
@@ -487,9 +489,11 @@ def find_frame(driver, css):
         return el
 
 
-def find(driver, by, value, frames=(), shadow=(), clickable=False, alts=()):
+def find(driver, by, value, frames=(), shadow=(), clickable=False, alts=(), hint=None):
     """Native Selenium lookup; enters iframes (switch_to.frame) and nested shadow roots (shadow_root).
-    `alts`: other locators of the same element, tried in order when the first finds nothing."""
+    `alts`: other locators of the same element, tried in order when the first finds nothing.
+    `hint`: for an element inside a shadow root, its visible text / label: the last resort when its id or class was generated
+    for the recorded page load and no longer exists (Selenium has no role or text locator inside a shadow root)."""
     def look(by, value, frames, shadow):
         driver.switch_to.default_content()
         for f in frames:
@@ -505,6 +509,20 @@ def find(driver, by, value, frames=(), shadow=(), clickable=False, alts=()):
             return False
         return el
 
+    def by_hint():
+        driver.switch_to.default_content()
+        for f in frames:
+            driver.switch_to.frame(find_frame(driver, f))
+        ctx = driver
+        for host in shadow:
+            ctx = ctx.find_element(By.CSS_SELECTOR, host).shadow_root
+        want = re.sub(r"\\s+", " ", hint).strip().lower()
+        for el in ctx.find_elements(By.CSS_SELECTOR, "button, a, input, select, textarea, label, summary, [role], [aria-label], [title]"):
+            have = [el.text, el.get_attribute("value"), el.get_attribute("aria-label"), el.get_attribute("placeholder"), el.get_attribute("title")]
+            if any(h and re.sub(r"\\s+", " ", h).strip().lower() == want for h in have) and (not clickable or (el.is_displayed() and el.is_enabled())):
+                return el
+        return False
+
     def attempt(_):
         for a in [(by, value, frames, shadow), *alts]:
             try:
@@ -513,6 +531,11 @@ def find(driver, by, value, frames=(), shadow=(), clickable=False, alts=()):
                 el = False
             if el:
                 return el
+        if hint and shadow:
+            try:
+                return by_hint()
+            except Exception:
+                return False
         return False
     el = WebDriverWait(driver, TIMEOUT, ignored_exceptions=(Exception,)).until(attempt, f"element not found: {by}={value}")
     if clickable:
@@ -709,7 +732,8 @@ def _se_lines(st: Step) -> list[str]:
     if pts:
         return pts
     a, val = st.action, _val(st.value)
-    F, FC = se_find(se_locator(st), alts=se_alternates(st)), se_find(se_locator(st), clickable=True, alts=se_alternates(st))
+    hint = _nth_text(st) if st.target else None
+    F, FC = se_find(se_locator(st), alts=se_alternates(st), hint=hint), se_find(se_locator(st), clickable=True, alts=se_alternates(st), hint=hint)
     if st.locator and _data_nth(st) and not st.locator.shadow:
         F, FC = _se_nth(st, False), _se_nth(st, True)
     tab = _tab(st)
