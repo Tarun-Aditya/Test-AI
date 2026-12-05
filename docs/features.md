@@ -137,6 +137,48 @@ Each person can use their own Claude, Copilot or Cursor subscription, or a key, 
 
 ![My AI](media/screens/my-ai.png)
 
+## Automation: schedules, CI hooks, alerts
+
+[![Scheduling a saved script](media/videos/automation-schedules.gif)](media/videos/automation-schedules.mp4)
+
+*[Full video (MP4, 26 s)](media/videos/automation-schedules.mp4): from a Library script to a nightly schedule, with the next-run preview, the hub's time zone and the run history.*
+
+![Schedules](media/screens/automation-schedules.png)
+
+[![CI hook URLs and alerts](media/videos/automation-hooks-alerts.gif)](media/videos/automation-hooks-alerts.mp4)
+
+*[Full video (MP4, 26 s)](media/videos/automation-hooks-alerts.mp4): a CI hook (the URL is shown once) and a Slack channel tried before it is saved.*
+
+| CI hooks | Alerts |
+|---|---|
+| ![CI hooks](media/screens/automation-hooks.png) | ![Alerts](media/screens/automation-alerts.png) |
+
+## Flaky tests and visual baselines
+
+[![Flaky tests and baselines](media/videos/flaky-baselines.gif)](media/videos/flaky-baselines.mp4)
+
+*[Full video (MP4, 18 s)](media/videos/flaky-baselines.mp4): the flaky list, the baselines, and accepting a changed look from the failed run.*
+
+| Flaky tests | Baselines | A visual check that failed |
+|---|---|---|
+| ![Flaky tests](media/screens/automation-flaky.png) | ![Baselines](media/screens/automation-baselines.png) | ![Visual check](media/screens/visual-check.png) |
+
+## API, mock, visual and accessibility steps
+
+[![Guided step fields](media/videos/guided-steps.gif)](media/videos/guided-steps.mp4)
+
+*[Full video (MP4, 17 s)](media/videos/guided-steps.mp4): the new step kinds have their own fields in the step editor, then run.*
+
+![Guided fields in Studio](media/screens/guided-steps.png)
+
+## Getting started
+
+[![The Getting started checklist](media/videos/getting-started.gif)](media/videos/getting-started.mp4)
+
+*[Full video (MP4, 7 s)](media/videos/getting-started.mp4): what a new user sees first.*
+
+![Getting started](media/screens/getting-started.png)
+
 ## Dark theme and phones
 
 | Dark theme | Phone: overview | Phone: a run |
@@ -145,5 +187,5 @@ Each person can use their own Claude, Copilot or Cursor subscription, or a key, 
 
 ---
 
-How these were made: a script signs in to a demo hub with Playwright, opens each page and records Chrome's screen
+How these were made (`tools/demo_video/`: `clips.py` for the clips, `screens.py` for the screenshots, `record.py` and `build.py` for the narrated demo): a script signs in to a demo hub with Playwright, opens each page and records Chrome's screen
 while it writes a test, runs it, opens a run, designs cases and so on. Re-make them after UI changes the same way.

@@ -2,6 +2,8 @@
 with five tabs (Schedules, CI hooks, Alerts, Flaky tests, Baselines), each with a summary strip; a library script's card has a <strong>Schedule</strong> button, and Overview shows a <strong>Flaky tests</strong> panel when there are any.
 Each piece also has an API (<ac:link ac:anchor="schedules-ci-hooks-notifications-flaky-tests"><ri:page ri:content-title="REST API"/><ac:link-body>endpoints</ac:link-body></ac:link>). In Studio, the step editor offers the new step kinds, and
 <strong>Settings → Accept the new look in visual checks</strong> accepts a changed baseline for that run.</p>
+<p><ac:structured-macro ac:name="multimedia" ac:schema-version="1"><ac:parameter ac:name="name"><ri:attachment ri:filename="media-videos-automation-schedules.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:parameter><ac:parameter ac:name="autostart">false</ac:parameter><ac:parameter ac:name="width">900</ac:parameter></ac:structured-macro></p><p><em>Scheduling a script</em></p>
+<p><em><ac:link><ri:attachment ri:filename="media-videos-automation-schedules.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment><ac:link-body>Watch: scheduling a script</ac:link-body></ac:link></em></p>
 <h2 id="run-on-a-schedule">Run on a schedule</h2>
 <p>Save a script to the library (from a run, a recording, or <code>POST /api/library</code>), then:</p>
 <ac:structured-macro ac:name="code"><ac:parameter ac:name="language">bash</ac:parameter><ac:plain-text-body><![CDATA[curl -X PUT $HUB/api/schedules -H 'Content-Type: application/json' -H 'X-Requested-With: autopilot' \
@@ -75,11 +77,15 @@ result keeps flipping (at least two flips in at least four runs). A test that br
 </tbody>
 </table>
 <p>Needs <code>Pillow</code> (in <code>requirements.txt</code>) for the pixel comparison; without it a visual step only tells you whether the screenshots are byte-identical.</p>
+<p><ac:structured-macro ac:name="multimedia" ac:schema-version="1"><ac:parameter ac:name="name"><ri:attachment ri:filename="media-videos-flaky-baselines.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:parameter><ac:parameter ac:name="autostart">false</ac:parameter><ac:parameter ac:name="width">900</ac:parameter></ac:structured-macro></p><p><em>Flaky tests and baselines</em></p>
+<p><em><ac:link><ri:attachment ri:filename="media-videos-flaky-baselines.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment><ac:link-body>Watch: flaky tests and accepting a new look</ac:link-body></ac:link></em></p>
 <h2 id="baselines">Baselines</h2>
 <p>The <strong>Baselines</strong> tab shows every saved picture (<code>GET /api/baselines</code>, images at <code>/api/baselines/{test}/{name}.png</code>) and can delete one (the next check saves a fresh one).
 When a visual check fails, open the run and select the step: the page shows the baseline, this run's picture and the difference side by side
 (<code>GET /api/runs/{id}/visual</code>), with <strong>Accept the new look</strong>, which makes this run's picture the baseline (<code>POST /api/baselines/approve</code> <code>{run_id, name}</code>).
 Baselines are kept in <code>baselines/</code> next to the artifacts folder (override with <code>AIAUTO_BASELINES</code>).</p>
+<p><ac:structured-macro ac:name="multimedia" ac:schema-version="1"><ac:parameter ac:name="name"><ri:attachment ri:filename="media-videos-guided-steps.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:parameter><ac:parameter ac:name="autostart">false</ac:parameter><ac:parameter ac:name="width">900</ac:parameter></ac:structured-macro></p><p><em>Guided step fields</em></p>
+<p><em><ac:link><ri:attachment ri:filename="media-videos-guided-steps.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment><ac:link-body>Watch: the guided fields</ac:link-body></ac:link></em></p>
 <h2 id="in-the-step-editor">In the step editor</h2>
 <p>API calls, network rules, visual checks and accessibility scans have their own fields in Studio's step list (method, address, expected status, body,
 what to save; answer / block / clear; baseline name and allowed difference; the level to fail on) instead of a JSON box.</p>

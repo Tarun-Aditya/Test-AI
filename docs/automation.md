@@ -5,6 +5,10 @@ with five tabs (Schedules, CI hooks, Alerts, Flaky tests, Baselines), each with 
 Each piece also has an API ([endpoints](api.md#schedules-ci-hooks-notifications-flaky-tests)). In Studio, the step editor offers the new step kinds, and
 **Settings → Accept the new look in visual checks** accepts a changed baseline for that run.
 
+[![Scheduling a script](media/videos/automation-schedules.gif)](media/videos/automation-schedules.mp4)
+
+*[Watch: scheduling a script](media/videos/automation-schedules.mp4)*
+
 ## Run on a schedule
 
 Save a script to the library (from a run, a recording, or `POST /api/library`), then:
@@ -59,12 +63,20 @@ All of these work from English, in the editor, from the API, and in the Playwrig
 
 Needs `Pillow` (in `requirements.txt`) for the pixel comparison; without it a visual step only tells you whether the screenshots are byte-identical.
 
+[![Flaky tests and baselines](media/videos/flaky-baselines.gif)](media/videos/flaky-baselines.mp4)
+
+*[Watch: flaky tests and accepting a new look](media/videos/flaky-baselines.mp4)*
+
 ## Baselines
 
 The **Baselines** tab shows every saved picture (`GET /api/baselines`, images at `/api/baselines/{test}/{name}.png`) and can delete one (the next check saves a fresh one).
 When a visual check fails, open the run and select the step: the page shows the baseline, this run's picture and the difference side by side
 (`GET /api/runs/{id}/visual`), with **Accept the new look**, which makes this run's picture the baseline (`POST /api/baselines/approve` `{run_id, name}`).
 Baselines are kept in `baselines/` next to the artifacts folder (override with `AIAUTO_BASELINES`).
+
+[![Guided step fields](media/videos/guided-steps.gif)](media/videos/guided-steps.mp4)
+
+*[Watch: the guided fields](media/videos/guided-steps.mp4)*
 
 ## In the step editor
 
