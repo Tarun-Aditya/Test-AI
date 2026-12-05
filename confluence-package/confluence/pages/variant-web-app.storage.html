@@ -1,0 +1,76 @@
+<ac:structured-macro ac:name="toc"><ac:parameter ac:name="minLevel">2</ac:parameter><ac:parameter ac:name="maxLevel">3</ac:parameter></ac:structured-macro><p>The hub is a small server with a web app. It parses tests, runs them (itself or on agents), keeps every result in SQLite, and serves the pages
+below. Start it with <code>./start.sh</code> (macOS, Linux) or <code>start.bat</code> (Windows), or <code>docker compose up</code>; open <strong>http://localhost:8000</strong>.
+First sign-in: with <code>--demo</code> data, <code>admin</code> / <code>autopilot-demo</code>; otherwise the hub prints a one-time setup code to create the admin account.</p>
+<p><ac:image ac:width="900" ac:alt="Overview"><ri:attachment ri:filename="media-screens-overview.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="the-pages">The pages</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overview</strong></td>
+<td>Pass rate, runs in the last 24 hours, what needs attention, flaky tests, what is running now, how each story is covered. A <strong>Getting started</strong> checklist for new users</td>
+</tr>
+<tr>
+<td><strong>Test design</strong></td>
+<td>A story (from Jira / Azure DevOps, or pasted) and its code become positive, negative and boundary test cases, linked to runs and written back to trackers and test tools</td>
+</tr>
+<tr>
+<td><strong>Studio</strong></td>
+<td>Describe a test, watch it run live with every element highlighted, edit the steps, keep the script</td>
+</tr>
+<tr>
+<td><strong>Runs</strong></td>
+<td>Every run, grouped by launch, with its report, video, screenshots, scripts and replay</td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td>Reusable scripts with native locators; run on any engine or machine; <strong>Schedule</strong> a script</td>
+</tr>
+<tr>
+<td><strong>Saved logins</strong></td>
+<td>Cookies and local storage a run can start with (SSO, MFA)</td>
+</tr>
+<tr>
+<td><strong>Automation</strong></td>
+<td>Schedules, CI hooks, alerts, flaky tests, visual baselines</td>
+</tr>
+<tr>
+<td><strong>Machines</strong></td>
+<td>The hub, agents and browser grids that run tests</td>
+</tr>
+<tr>
+<td><strong>Admin</strong></td>
+<td>AI providers, integrations, sign-in and SSO, users, projects</td>
+</tr>
+</tbody>
+</table>
+<h2 id="studio">Studio</h2>
+<p><ac:image ac:width="900" ac:alt="Studio"><ri:attachment ri:filename="media-screens-studio-live.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<ol>
+<li><strong>Describe the test</strong> in English, or switch to <strong>From library</strong> to run a saved script.</li>
+<li><strong>Break down into steps</strong> to see (and edit) what Autopilot understood. Steps that are more than "a thing and a value" (API call, network
+   rule, visual check, accessibility scan) have their own fields.</li>
+<li><strong>Test data</strong>: values as a table, JSON, or <strong>iterations</strong> (a grid: one run per row, each with its own browser and values). Mark values as secret.</li>
+<li><strong>Settings and Sign-in</strong>: browser, timeout, video, live view, highlight, self-heal, AI; start from a saved login.</li>
+<li>Choose the <strong>engine</strong> (Playwright, Selenium or both) and the <strong>machine</strong> (this hub, any free machine, several), then <strong>Run test</strong>.</li>
+</ol>
+<p>While it runs you see the browser live, each element framed in green (dashed when found, solid when done), and a screenshot per step.</p>
+<h2 id="a-runs-page">A run's page</h2>
+<p>Steps with their screenshots (and, for a visual check, the baseline, the picture and the difference with <strong>Accept the new look</strong>), the video,
+scripts and files, the HTML report, data and settings. From here you can <strong>Replay</strong> the script on any engine, browser or machine, or <strong>save it to
+the Library</strong>.</p>
+<p><ac:image ac:width="900" ac:alt="A run"><ri:attachment ri:filename="media-screens-run-overview.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="automation">Automation</h2>
+<p><ac:image ac:width="900" ac:alt="Automation"><ri:attachment ri:filename="media-screens-automation-schedules.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p>Schedules, CI hook URLs, alert channels, flaky-test list and baselines: see <ac:link><ri:page ri:content-title="Automation: schedules, hooks, alerts, flaky tests"/><ac:link-body>Automation</ac:link-body></ac:link>.</p>
+<h2 id="teams">Teams</h2>
+<p>Accounts with roles (admin: everything; tester: write; viewer: read), SSO with OpenID Connect, projects that keep each team's runs, scripts and
+logins apart, and each person's own AI. See <ac:link><ri:page ri:content-title="User guide"/><ac:link-body>User guide</ac:link-body></ac:link> and <ac:link><ri:page ri:content-title="Architecture: how it works"/><ac:link-body>Architecture</ac:link-body></ac:link>.</p>
+<h2 id="videos">Videos</h2>
+<p><ac:image ac:width="900" ac:alt="Studio run"><ri:attachment ri:filename="media-videos-studio-run.gif"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><em><ac:link><ri:attachment ri:filename="media-videos-studio-run.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment><ac:link-body>Watch: writing a test and watching it run</ac:link-body></ac:link></em></p><h2>Pages in this section</h2><ac:structured-macro ac:name="children"><ac:parameter ac:name="all">false</ac:parameter></ac:structured-macro>

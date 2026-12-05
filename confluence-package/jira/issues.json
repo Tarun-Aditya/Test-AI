@@ -1,0 +1,524 @@
+{
+  "issues": [
+    {
+      "type": "Epic",
+      "epic_name": "Writing tests",
+      "summary": "Write tests in plain English or by recording",
+      "description": "Testers describe a test as sentences or a business paragraph, or record it by clicking; Autopilot turns it into steps.",
+      "labels": [
+        "autopilot",
+        "authoring"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Writing tests",
+      "summary": "English and business paragraphs become steps",
+      "description": "Sentences, step lists and free paragraphs are split into actions, targets and values by built-in rules (AI optional).\n\nh3. Acceptance criteria\n* The step kinds in the Reference can be written in English\n* A paragraph with a password lifts the password into masked data\n* Unparsed sentences are reported by name",
+      "labels": [
+        "autopilot",
+        "authoring"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Writing tests",
+      "summary": "Test data, secrets and iterations",
+      "description": "`${name}` placeholders, secret values, and one run per data row with its own browser.\n\nh3. Acceptance criteria\n* Secrets are masked in live view, screenshots, video, reports and scripts\n* Iterations run in parallel and are grouped as one launch",
+      "labels": [
+        "autopilot",
+        "authoring"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Writing tests",
+      "summary": "Editable step breakdown",
+      "description": "Review and edit what was understood before running; guided fields for API, mock, visual and accessibility steps.\n\nh3. Acceptance criteria\n* Edits survive until the text changes\n* Guided fields write the same JSON the API accepts",
+      "labels": [
+        "autopilot",
+        "authoring"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Writing tests",
+      "summary": "Recorder that captures everything",
+      "description": "Click, type, select, hover that reveals something, drag and drop, upload, sliders, rich-text editors, keys, scrolling, dialogs, frames of any origin.\n\nh3. Acceptance criteria\n* Events are kept in the order they happened\n* Secrets typed while recording become masked data\n* Chrome Recorder JSON can be imported",
+      "labels": [
+        "autopilot",
+        "authoring"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "Running tests",
+      "summary": "Run on Playwright and Selenium, any browser, any machine",
+      "description": "One engine layer drives Playwright and Selenium with their native locators on real browsers, locally, on agents or on grids.",
+      "labels": [
+        "autopilot",
+        "engine"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Running tests",
+      "summary": "Playwright and Selenium side by side",
+      "description": "Chromium, Chrome, Edge, Firefox, WebKit and Safari, visible or headless; both engines at once.\n\nh3. Acceptance criteria\n* A run can use both engines in parallel\n* Each engine uses its native locator strategies",
+      "labels": [
+        "autopilot",
+        "engine"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Running tests",
+      "summary": "Hard pages",
+      "description": "Shadow roots (also closed), nested and cross-origin iframes, virtualised lists, dialogs, drag and drop, custom dropdowns, canvas with AI.\n\nh3. Acceptance criteria\n* Nested shadow roots and iframes in shadow roots work on both engines\n* Look-alike elements are never guessed silently",
+      "labels": [
+        "autopilot",
+        "engine"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Running tests",
+      "summary": "Live view, video and screenshots",
+      "description": "Every element is framed in green while the run is live; each step has a screenshot; a video is kept.\n\nh3. Acceptance criteria\n* Secrets never appear in the live view or the video\n* A failed step gets a screenshot and a red frame",
+      "labels": [
+        "autopilot",
+        "engine"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Running tests",
+      "summary": "Pause, resume and step through",
+      "description": "Hold a run before each step, let one step through, resume or stop.\n\nh3. Acceptance criteria\n* A stopped run keeps its report and video",
+      "labels": [
+        "autopilot",
+        "engine"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Running tests",
+      "summary": "Machines, agents and grids",
+      "description": "Windows, macOS, Linux and Docker agents connect out to the hub with a token; cloud grids plug in.\n\nh3. Acceptance criteria\n* A run can target one machine, any free machine, several, or a pool\n* Agents work behind firewalls",
+      "labels": [
+        "autopilot",
+        "engine"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "Replay and self-healing",
+      "summary": "Replay scripts fast, repair them when the page changes",
+      "description": "Stored native locators are replayed without AI; broken ones are repaired from the step's description; checks never heal.",
+      "labels": [
+        "autopilot",
+        "replay"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Replay and self-healing",
+      "summary": "Script mode replay",
+      "description": "Replay uses the stored locators, then fallbacks, then re-finds by description, then a visual fallback, then fails clearly.\n\nh3. Acceptance criteria\n* Assertions never heal\n* A healed step is flagged and the new locators are saved in a new script",
+      "labels": [
+        "autopilot",
+        "replay"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Replay and self-healing",
+      "summary": "Locator refresh",
+      "description": "When a stored semantic locator matched only loosely, it is replaced by a fresh, exact one.\n\nh3. Acceptance criteria\n* Playwright and Selenium agree on the element",
+      "labels": [
+        "autopilot",
+        "replay"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Replay and self-healing",
+      "summary": "Check replay",
+      "description": "Replay a recording at once and mark every step that does not reproduce.\n\nh3. Acceptance criteria\n* Each failing step names its reason",
+      "labels": [
+        "autopilot",
+        "replay"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "Scripts that run on their own",
+      "summary": "Generated Playwright and Selenium scripts and exported projects",
+      "description": "Every run and replay leaves plain scripts that need neither Autopilot nor AI.",
+      "labels": [
+        "autopilot",
+        "scripts"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Scripts that run on their own",
+      "summary": "Standalone scripts",
+      "description": "test_playwright.py and test_selenium.py with one runtime file, report, video, screenshots and JUnit XML.\n\nh3. Acceptance criteria\n* A script runs when copied to another folder\n* Secrets are read from AIAUTO_SECRET_* variables",
+      "labels": [
+        "autopilot",
+        "scripts"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Scripts that run on their own",
+      "summary": "Exported project",
+      "description": "A zip for CI with run.py, tests, data files, requirements and an env example.\n\nh3. Acceptance criteria\n* It runs with only Playwright or Selenium installed",
+      "labels": [
+        "autopilot",
+        "scripts"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Scripts that run on their own",
+      "summary": "Robust element lookup in scripts",
+      "description": "Alternates, optional steps, custom dropdowns, shadow roots, and elements whose id is new on every load.\n\nh3. Acceptance criteria\n* A Selenium script finds a shadow-root element by its visible text when its id is gone",
+      "labels": [
+        "autopilot",
+        "scripts"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "More kinds of steps",
+      "summary": "API calls, network mocks, accessibility, visual checks, one-time passwords",
+      "description": "Checks beyond clicking and typing, working in English, the editor, the API and the generated scripts.",
+      "labels": [
+        "autopilot",
+        "steps"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "More kinds of steps",
+      "summary": "API call steps",
+      "description": "Call an endpoint, check status, text and JSON, and save values for later steps.\n\nh3. Acceptance criteria\n* `${name}` of a saved value works in later steps",
+      "labels": [
+        "autopilot",
+        "steps"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "More kinds of steps",
+      "summary": "Network mocks and blocks",
+      "description": "Answer or block the page's fetch and XHR calls by URL.\n\nh3. Acceptance criteria\n* The newest rule for a URL wins\n* Clear removes all rules",
+      "labels": [
+        "autopilot",
+        "steps"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "More kinds of steps",
+      "summary": "Accessibility scan",
+      "description": "Built-in rules (names, labels, alt text, language, title, duplicate ids) at a chosen impact level.\n\nh3. Acceptance criteria\n* The failure lists each issue with its rule and element",
+      "labels": [
+        "autopilot",
+        "steps"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "More kinds of steps",
+      "summary": "Visual comparison",
+      "description": "Compare the page with a baseline picture within a tolerance; accept a change on purpose.\n\nh3. Acceptance criteria\n* The first run saves the baseline\n* A failure shows baseline, picture and difference",
+      "labels": [
+        "autopilot",
+        "steps"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "More kinds of steps",
+      "summary": "One-time passwords and inbox codes",
+      "description": "`${totp:seed}` and `${code:inbox}` in any value.\n\nh3. Acceptance criteria\n* The code is masked like the secret it comes from",
+      "labels": [
+        "autopilot",
+        "steps"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "Automation on the hub",
+      "summary": "Schedules, CI hooks, alerts and flaky-test detection",
+      "description": "The hub starts runs by itself, tells people when they fail, and shows which tests cannot be trusted.",
+      "labels": [
+        "autopilot",
+        "automation"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Automation on the hub",
+      "summary": "Scheduled runs",
+      "description": "Cron schedules per saved script with a next-run preview, the hub's time zone and a history of launches.\n\nh3. Acceptance criteria\n* A schedule fires once in its minute, even across a restart\n* A schedule that cannot start records why",
+      "labels": [
+        "autopilot",
+        "automation"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Automation on the hub",
+      "summary": "CI hook URLs",
+      "description": "A private URL per script that a pipeline calls after a deploy.\n\nh3. Acceptance criteria\n* The secret is shown once\n* Optional data overrides in the call",
+      "labels": [
+        "autopilot",
+        "automation"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Automation on the hub",
+      "summary": "Alerts",
+      "description": "Slack, Teams, webhook or email when a run fails, passes again, or always; try a channel before saving.\n\nh3. Acceptance criteria\n* A channel that is down never affects a run",
+      "labels": [
+        "autopilot",
+        "automation"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Automation on the hub",
+      "summary": "Flaky-test detection",
+      "description": "Tests ranked by how unstable their recent results are.\n\nh3. Acceptance criteria\n* A test that broke and stayed broken is failing, not flaky",
+      "labels": [
+        "autopilot",
+        "automation"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Automation on the hub",
+      "summary": "Baselines page",
+      "description": "View, delete and accept visual baselines.\n\nh3. Acceptance criteria\n* Accepting from a failed run updates the baseline",
+      "labels": [
+        "autopilot",
+        "automation"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "Web app",
+      "summary": "The hub's web application",
+      "description": "Overview, Test design, Studio, Runs, Library, Saved logins, Automation, Machines and Admin.",
+      "labels": [
+        "autopilot",
+        "web-app"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Web app",
+      "summary": "Studio",
+      "description": "Describe, break down, run live, edit, keep the script.\n\nh3. Acceptance criteria\n* Engine and machine can be chosen per run",
+      "labels": [
+        "autopilot",
+        "web-app"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Web app",
+      "summary": "Runs and the run page",
+      "description": "Every run grouped by launch with report, video, scripts, data and replay.\n\nh3. Acceptance criteria\n* Replay on another engine, browser or machine",
+      "labels": [
+        "autopilot",
+        "web-app"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Web app",
+      "summary": "Library",
+      "description": "Reusable scripts; upload, run, schedule.\n\nh3. Acceptance criteria\n* A script can be uploaded as script.json or a generated test file",
+      "labels": [
+        "autopilot",
+        "web-app"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Web app",
+      "summary": "Getting started and accessibility",
+      "description": "A first-use checklist; keyboard-operable tabs and dialogs; dark theme; phone layout.\n\nh3. Acceptance criteria\n* No horizontal scrolling at phone width",
+      "labels": [
+        "autopilot",
+        "web-app"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "Chrome extension",
+      "summary": "Autopilot in a side panel, as another mode of the server",
+      "description": "The server's own engine drives the person's tab through a DevTools relay; runs appear on the hub.",
+      "labels": [
+        "autopilot",
+        "extension"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Chrome extension",
+      "summary": "Run a scenario on the open tab",
+      "description": "Paste a scenario and run it; follows new tabs; frames and shadow roots work.\n\nh3. Acceptance criteria\n* The run appears on the hub with video and report",
+      "labels": [
+        "autopilot",
+        "extension"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Chrome extension",
+      "summary": "Record, check, fix and edit",
+      "description": "Record a flow, check the replay, pick the right element for a failed step, edit and parameterise.\n\nh3. Acceptance criteria\n* Pause and undo while recording",
+      "labels": [
+        "autopilot",
+        "extension"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Chrome extension",
+      "summary": "Safety and setup",
+      "description": "Allowed sites, risky-step prompts, the debugging-bar note, hub sign-in.\n\nh3. Acceptance criteria\n* The panel asks before running on an unallowed site",
+      "labels": [
+        "autopilot",
+        "extension"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "Teams and security",
+      "summary": "Accounts, roles, SSO, projects, secrets",
+      "description": "Admin, tester and viewer roles; OpenID Connect SSO; projects keep teams apart; each person's own AI; secrets masked everywhere.",
+      "labels": [
+        "autopilot",
+        "security"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Teams and security",
+      "summary": "Accounts, roles and SSO",
+      "description": "Sign-in with roles; Okta, Entra ID, Google or Keycloak via OIDC.\n\nh3. Acceptance criteria\n* A viewer cannot change anything",
+      "labels": [
+        "autopilot",
+        "security"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Teams and security",
+      "summary": "Projects",
+      "description": "Runs, scripts and saved logins per project.\n\nh3. Acceptance criteria\n* Another project's runs are invisible",
+      "labels": [
+        "autopilot",
+        "security"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Teams and security",
+      "summary": "Secrets handling",
+      "description": "Masked in events, screenshots, video, reports and scripts; kept on the hub's vault or the agent's environment.\n\nh3. Acceptance criteria\n* No secret value appears in a hub file",
+      "labels": [
+        "autopilot",
+        "security"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "Integrations",
+      "summary": "Trackers, code and test-management tools",
+      "description": "Design test cases from a story and write results back.",
+      "labels": [
+        "autopilot",
+        "integrations"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Integrations",
+      "summary": "Test design from a story",
+      "description": "Positive, negative and boundary cases from a Jira or Azure DevOps story, or a pasted one, plus its code.\n\nh3. Acceptance criteria\n* Cases link to runs and results",
+      "labels": [
+        "autopilot",
+        "integrations"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Integrations",
+      "summary": "Write-back",
+      "description": "Results to Zephyr Scale, Xray, Azure DevOps and Jira (comment, transition, bugs).\n\nh3. Acceptance criteria\n* Each write-back is logged",
+      "labels": [
+        "autopilot",
+        "integrations"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Integrations",
+      "summary": "GitHub, local Git and Confluence",
+      "description": "Read code and docs for context.\n\nh3. Acceptance criteria\n* Tokens are stored encrypted",
+      "labels": [
+        "autopilot",
+        "integrations"
+      ]
+    },
+    {
+      "type": "Epic",
+      "epic_name": "Deployment and quality",
+      "summary": "Run it anywhere; prove it works on every OS",
+      "description": "One computer, Docker, a team server, agents; CI on Windows, macOS and Linux.",
+      "labels": [
+        "autopilot",
+        "ops"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Deployment and quality",
+      "summary": "Deployment modes",
+      "description": "start.sh / start.bat, Docker, team server with HTTPS, agents.\n\nh3. Acceptance criteria\n* One command per mode",
+      "labels": [
+        "autopilot",
+        "ops"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Deployment and quality",
+      "summary": "Cross-platform CI",
+      "description": "Hub, agents, browser matrix, extension, new steps and the web app on Windows, macOS and Linux; real-site scenarios.\n\nh3. Acceptance criteria\n* All three systems green",
+      "labels": [
+        "autopilot",
+        "ops"
+      ]
+    },
+    {
+      "type": "Story",
+      "epic": "Deployment and quality",
+      "summary": "Data and reporting",
+      "description": "SQLite with reporting views for SQL, spreadsheets and dashboards.\n\nh3. Acceptance criteria\n* Backup is a file copy",
+      "labels": [
+        "autopilot",
+        "ops"
+      ]
+    }
+  ]
+}

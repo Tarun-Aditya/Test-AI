@@ -1,0 +1,709 @@
+{
+  "parent": "Autopilot: AI test automation",
+  "assets_dir": "../site/assets",
+  "pages": [
+    {
+      "slug": "overview",
+      "title": "Autopilot: AI test automation",
+      "parent": null,
+      "file": "pages/overview.storage.html",
+      "source": "docs/overview.md"
+    },
+    {
+      "slug": "getting-started",
+      "title": "Getting started",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/getting-started.storage.html",
+      "source": "docs/getting-started.md"
+    },
+    {
+      "slug": "variant-web-app",
+      "title": "Variant 1: Web app (hub)",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/variant-web-app.storage.html",
+      "source": "docs/variant-web-app.md"
+    },
+    {
+      "slug": "user-guide",
+      "title": "User guide",
+      "parent": "Variant 1: Web app (hub)",
+      "file": "pages/user-guide.storage.html",
+      "source": "docs/user-guide.md"
+    },
+    {
+      "slug": "automation",
+      "title": "Automation: schedules, hooks, alerts, flaky tests",
+      "parent": "Variant 1: Web app (hub)",
+      "file": "pages/automation.storage.html",
+      "source": "docs/automation.md"
+    },
+    {
+      "slug": "machines",
+      "title": "Machines, agents and Docker",
+      "parent": "Variant 1: Web app (hub)",
+      "file": "pages/machines.storage.html",
+      "source": "docs/machines.md"
+    },
+    {
+      "slug": "variant-chrome-extension",
+      "title": "Variant 2: Chrome extension",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/variant-chrome-extension.storage.html",
+      "source": "docs/variant-chrome-extension.md"
+    },
+    {
+      "slug": "chrome-extension",
+      "title": "Chrome extension guide",
+      "parent": "Variant 2: Chrome extension",
+      "file": "pages/chrome-extension.storage.html",
+      "source": "docs/chrome-extension.md"
+    },
+    {
+      "slug": "variant-scripts-ci",
+      "title": "Variant 3: Scripts, CLI and CI",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/variant-scripts-ci.storage.html",
+      "source": "docs/variant-scripts-ci.md"
+    },
+    {
+      "slug": "api",
+      "title": "REST API",
+      "parent": "Variant 3: Scripts, CLI and CI",
+      "file": "pages/api.storage.html",
+      "source": "docs/api.md"
+    },
+    {
+      "slug": "reference",
+      "title": "Reference: step types and run options",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/reference.storage.html",
+      "source": "docs/reference.md"
+    },
+    {
+      "slug": "configuration",
+      "title": "Configuration (environment variables)",
+      "parent": "Reference: step types and run options",
+      "file": "pages/configuration.storage.html",
+      "source": "docs/configuration.md"
+    },
+    {
+      "slug": "database",
+      "title": "Database and reporting views",
+      "parent": "Reference: step types and run options",
+      "file": "pages/database.storage.html",
+      "source": "docs/database.md"
+    },
+    {
+      "slug": "architecture",
+      "title": "Architecture: how it works",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/architecture.storage.html",
+      "source": "docs/architecture.md"
+    },
+    {
+      "slug": "diagrams",
+      "title": "All diagrams",
+      "parent": "Architecture: how it works",
+      "file": "pages/diagrams.storage.html",
+      "source": "docs/diagrams.md"
+    },
+    {
+      "slug": "deployment",
+      "title": "Deployment: every mode",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/deployment.storage.html",
+      "source": "docs/deployment.md"
+    },
+    {
+      "slug": "integrations",
+      "title": "Integrations: Jira, Confluence, GitHub, test tools",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/integrations.storage.html",
+      "source": "docs/integrations.md"
+    },
+    {
+      "slug": "features",
+      "title": "Feature tour",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/features.storage.html",
+      "source": "docs/features.md"
+    },
+    {
+      "slug": "demo",
+      "title": "End-to-end demo (voice-over)",
+      "parent": "Feature tour",
+      "file": "pages/demo.storage.html",
+      "source": "docs/demo.md"
+    },
+    {
+      "slug": "gallery",
+      "title": "Videos and screenshots",
+      "parent": "Feature tour",
+      "file": "pages/gallery.storage.html",
+      "source": "docs/gallery.md"
+    },
+    {
+      "slug": "development",
+      "title": "Development and testing",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/development.storage.html",
+      "source": "docs/development.md"
+    },
+    {
+      "slug": "troubleshooting",
+      "title": "Troubleshooting",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/troubleshooting.storage.html",
+      "source": "docs/troubleshooting.md"
+    },
+    {
+      "slug": "whats-new",
+      "title": "What's new",
+      "parent": "Autopilot: AI test automation",
+      "file": "pages/whats-new.storage.html",
+      "source": "docs/whats-new.md"
+    }
+  ],
+  "attachments": [
+    {
+      "filename": "diagrams-architecture-1.png",
+      "asset": "diagrams/architecture-1.png",
+      "bytes": 26707
+    },
+    {
+      "filename": "diagrams-architecture-2.png",
+      "asset": "diagrams/architecture-2.png",
+      "bytes": 27847
+    },
+    {
+      "filename": "diagrams-architecture-3.png",
+      "asset": "diagrams/architecture-3.png",
+      "bytes": 90382
+    },
+    {
+      "filename": "diagrams-architecture-4.png",
+      "asset": "diagrams/architecture-4.png",
+      "bytes": 9547
+    },
+    {
+      "filename": "diagrams-architecture-5.png",
+      "asset": "diagrams/architecture-5.png",
+      "bytes": 9452
+    },
+    {
+      "filename": "diagrams-database-1.png",
+      "asset": "diagrams/database-1.png",
+      "bytes": 17761
+    },
+    {
+      "filename": "diagrams-deployment-1.png",
+      "asset": "diagrams/deployment-1.png",
+      "bytes": 27864
+    },
+    {
+      "filename": "diagrams-deployment-2.png",
+      "asset": "diagrams/deployment-2.png",
+      "bytes": 8747
+    },
+    {
+      "filename": "diagrams-deployment-3.png",
+      "asset": "diagrams/deployment-3.png",
+      "bytes": 20651
+    },
+    {
+      "filename": "diagrams-deployment-4.png",
+      "asset": "diagrams/deployment-4.png",
+      "bytes": 14497
+    },
+    {
+      "filename": "diagrams-deployment-5.png",
+      "asset": "diagrams/deployment-5.png",
+      "bytes": 50262
+    },
+    {
+      "filename": "diagrams-deployment-6.png",
+      "asset": "diagrams/deployment-6.png",
+      "bytes": 21942
+    },
+    {
+      "filename": "diagrams-deployment-7.png",
+      "asset": "diagrams/deployment-7.png",
+      "bytes": 16617
+    },
+    {
+      "filename": "diagrams-deployment-8.png",
+      "asset": "diagrams/deployment-8.png",
+      "bytes": 21453
+    },
+    {
+      "filename": "diagrams-diagrams-1.png",
+      "asset": "diagrams/diagrams-1.png",
+      "bytes": 16024
+    },
+    {
+      "filename": "diagrams-diagrams-10.png",
+      "asset": "diagrams/diagrams-10.png",
+      "bytes": 65408
+    },
+    {
+      "filename": "diagrams-diagrams-11.png",
+      "asset": "diagrams/diagrams-11.png",
+      "bytes": 46625
+    },
+    {
+      "filename": "diagrams-diagrams-12.png",
+      "asset": "diagrams/diagrams-12.png",
+      "bytes": 34758
+    },
+    {
+      "filename": "diagrams-diagrams-13.png",
+      "asset": "diagrams/diagrams-13.png",
+      "bytes": 39021
+    },
+    {
+      "filename": "diagrams-diagrams-14.png",
+      "asset": "diagrams/diagrams-14.png",
+      "bytes": 40507
+    },
+    {
+      "filename": "diagrams-diagrams-15.png",
+      "asset": "diagrams/diagrams-15.png",
+      "bytes": 21603
+    },
+    {
+      "filename": "diagrams-diagrams-16.png",
+      "asset": "diagrams/diagrams-16.png",
+      "bytes": 9744
+    },
+    {
+      "filename": "diagrams-diagrams-17.png",
+      "asset": "diagrams/diagrams-17.png",
+      "bytes": 16040
+    },
+    {
+      "filename": "diagrams-diagrams-18.png",
+      "asset": "diagrams/diagrams-18.png",
+      "bytes": 8024
+    },
+    {
+      "filename": "diagrams-diagrams-19.png",
+      "asset": "diagrams/diagrams-19.png",
+      "bytes": 9750
+    },
+    {
+      "filename": "diagrams-diagrams-2.png",
+      "asset": "diagrams/diagrams-2.png",
+      "bytes": 16425
+    },
+    {
+      "filename": "diagrams-diagrams-20.png",
+      "asset": "diagrams/diagrams-20.png",
+      "bytes": 25749
+    },
+    {
+      "filename": "diagrams-diagrams-3.png",
+      "asset": "diagrams/diagrams-3.png",
+      "bytes": 28127
+    },
+    {
+      "filename": "diagrams-diagrams-4.png",
+      "asset": "diagrams/diagrams-4.png",
+      "bytes": 15373
+    },
+    {
+      "filename": "diagrams-diagrams-5.png",
+      "asset": "diagrams/diagrams-5.png",
+      "bytes": 31347
+    },
+    {
+      "filename": "diagrams-diagrams-6.png",
+      "asset": "diagrams/diagrams-6.png",
+      "bytes": 28572
+    },
+    {
+      "filename": "diagrams-diagrams-7.png",
+      "asset": "diagrams/diagrams-7.png",
+      "bytes": 31932
+    },
+    {
+      "filename": "diagrams-diagrams-8.png",
+      "asset": "diagrams/diagrams-8.png",
+      "bytes": 37626
+    },
+    {
+      "filename": "diagrams-diagrams-9.png",
+      "asset": "diagrams/diagrams-9.png",
+      "bytes": 15487
+    },
+    {
+      "filename": "diagrams-overview-1.png",
+      "asset": "diagrams/overview-1.png",
+      "bytes": 9568
+    },
+    {
+      "filename": "diagrams-variant-chrome-extension-1.png",
+      "asset": "diagrams/variant-chrome-extension-1.png",
+      "bytes": 8022
+    },
+    {
+      "filename": "media-demo-e2e-demo-poster.jpg",
+      "asset": "media/demo/e2e-demo-poster.jpg",
+      "bytes": 70448
+    },
+    {
+      "filename": "media-demo-e2e-demo.mp4",
+      "asset": "media/demo/e2e-demo.mp4",
+      "bytes": 6564775
+    },
+    {
+      "filename": "media-demo-e2e-demo.srt",
+      "asset": "media/demo/e2e-demo.srt",
+      "bytes": 5153
+    },
+    {
+      "filename": "media-demo-e2e-demo.vtt",
+      "asset": "media/demo/e2e-demo.vtt",
+      "bytes": 4990
+    },
+    {
+      "filename": "media-extension-options.png",
+      "asset": "media/extension-options.png",
+      "bytes": 143437
+    },
+    {
+      "filename": "media-extension-panel-newtab.png",
+      "asset": "media/extension-panel-newtab.png",
+      "bytes": 295527
+    },
+    {
+      "filename": "media-extension-panel-signup.png",
+      "asset": "media/extension-panel-signup.png",
+      "bytes": 334734
+    },
+    {
+      "filename": "media-extension-recorder.png",
+      "asset": "media/extension-recorder.png",
+      "bytes": 215625
+    },
+    {
+      "filename": "media-extension-run-on-hub.png",
+      "asset": "media/extension-run-on-hub.png",
+      "bytes": 87872
+    },
+    {
+      "filename": "media-screens-admin-ai.png",
+      "asset": "media/screens/admin-ai.png",
+      "bytes": 197175
+    },
+    {
+      "filename": "media-screens-admin-integrations.png",
+      "asset": "media/screens/admin-integrations.png",
+      "bytes": 186076
+    },
+    {
+      "filename": "media-screens-admin-projects.png",
+      "asset": "media/screens/admin-projects.png",
+      "bytes": 98533
+    },
+    {
+      "filename": "media-screens-admin-sso.png",
+      "asset": "media/screens/admin-sso.png",
+      "bytes": 133604
+    },
+    {
+      "filename": "media-screens-admin-users.png",
+      "asset": "media/screens/admin-users.png",
+      "bytes": 127241
+    },
+    {
+      "filename": "media-screens-automation-alerts.png",
+      "asset": "media/screens/automation-alerts.png",
+      "bytes": 176529
+    },
+    {
+      "filename": "media-screens-automation-baselines.png",
+      "asset": "media/screens/automation-baselines.png",
+      "bytes": 176833
+    },
+    {
+      "filename": "media-screens-automation-flaky.png",
+      "asset": "media/screens/automation-flaky.png",
+      "bytes": 214649
+    },
+    {
+      "filename": "media-screens-automation-hooks.png",
+      "asset": "media/screens/automation-hooks.png",
+      "bytes": 177793
+    },
+    {
+      "filename": "media-screens-automation-schedule-form.png",
+      "asset": "media/screens/automation-schedule-form.png",
+      "bytes": 378688
+    },
+    {
+      "filename": "media-screens-automation-schedules-dark.png",
+      "asset": "media/screens/automation-schedules-dark.png",
+      "bytes": 230190
+    },
+    {
+      "filename": "media-screens-automation-schedules.png",
+      "asset": "media/screens/automation-schedules.png",
+      "bytes": 223186
+    },
+    {
+      "filename": "media-screens-getting-started.png",
+      "asset": "media/screens/getting-started.png",
+      "bytes": 323435
+    },
+    {
+      "filename": "media-screens-guided-steps.png",
+      "asset": "media/screens/guided-steps.png",
+      "bytes": 652333
+    },
+    {
+      "filename": "media-screens-library.png",
+      "asset": "media/screens/library.png",
+      "bytes": 99202
+    },
+    {
+      "filename": "media-screens-machines.png",
+      "asset": "media/screens/machines.png",
+      "bytes": 114544
+    },
+    {
+      "filename": "media-screens-my-ai.png",
+      "asset": "media/screens/my-ai.png",
+      "bytes": 176352
+    },
+    {
+      "filename": "media-screens-overview-default.png",
+      "asset": "media/screens/overview-default.png",
+      "bytes": 194517
+    },
+    {
+      "filename": "media-screens-overview-flaky-panel.png",
+      "asset": "media/screens/overview-flaky-panel.png",
+      "bytes": 373309
+    },
+    {
+      "filename": "media-screens-overview.png",
+      "asset": "media/screens/overview.png",
+      "bytes": 186166
+    },
+    {
+      "filename": "media-screens-paragraph-breakdown.png",
+      "asset": "media/screens/paragraph-breakdown.png",
+      "bytes": 245799
+    },
+    {
+      "filename": "media-screens-phone-overview.png",
+      "asset": "media/screens/phone-overview.png",
+      "bytes": 116283
+    },
+    {
+      "filename": "media-screens-phone-run.png",
+      "asset": "media/screens/phone-run.png",
+      "bytes": 124460
+    },
+    {
+      "filename": "media-screens-report-html.png",
+      "asset": "media/screens/report-html.png",
+      "bytes": 90110
+    },
+    {
+      "filename": "media-screens-run-code.png",
+      "asset": "media/screens/run-code.png",
+      "bytes": 220438
+    },
+    {
+      "filename": "media-screens-run-data.png",
+      "asset": "media/screens/run-data.png",
+      "bytes": 135348
+    },
+    {
+      "filename": "media-screens-run-failed.png",
+      "asset": "media/screens/run-failed.png",
+      "bytes": 177560
+    },
+    {
+      "filename": "media-screens-run-overview-dark.png",
+      "asset": "media/screens/run-overview-dark.png",
+      "bytes": 187422
+    },
+    {
+      "filename": "media-screens-run-overview.png",
+      "asset": "media/screens/run-overview.png",
+      "bytes": 189593
+    },
+    {
+      "filename": "media-screens-run-replay.png",
+      "asset": "media/screens/run-replay.png",
+      "bytes": 137027
+    },
+    {
+      "filename": "media-screens-run-report.png",
+      "asset": "media/screens/run-report.png",
+      "bytes": 161325
+    },
+    {
+      "filename": "media-screens-run-video.png",
+      "asset": "media/screens/run-video.png",
+      "bytes": 109369
+    },
+    {
+      "filename": "media-screens-runs.png",
+      "asset": "media/screens/runs.png",
+      "bytes": 135760
+    },
+    {
+      "filename": "media-screens-saved-logins.png",
+      "asset": "media/screens/saved-logins.png",
+      "bytes": 77712
+    },
+    {
+      "filename": "media-screens-sign-in.png",
+      "asset": "media/screens/sign-in.png",
+      "bytes": 35895
+    },
+    {
+      "filename": "media-screens-studio-finished.png",
+      "asset": "media/screens/studio-finished.png",
+      "bytes": 268051
+    },
+    {
+      "filename": "media-screens-studio-iterations.png",
+      "asset": "media/screens/studio-iterations.png",
+      "bytes": 206053
+    },
+    {
+      "filename": "media-screens-studio-live.png",
+      "asset": "media/screens/studio-live.png",
+      "bytes": 256691
+    },
+    {
+      "filename": "media-screens-test-design-full.png",
+      "asset": "media/screens/test-design-full.png",
+      "bytes": 292908
+    },
+    {
+      "filename": "media-screens-test-design.png",
+      "asset": "media/screens/test-design.png",
+      "bytes": 235817
+    },
+    {
+      "filename": "media-screens-visual-check.png",
+      "asset": "media/screens/visual-check.png",
+      "bytes": 338091
+    },
+    {
+      "filename": "media-videos-automation-hooks-alerts.gif",
+      "asset": "media/videos/automation-hooks-alerts.gif",
+      "bytes": 742895
+    },
+    {
+      "filename": "media-videos-automation-hooks-alerts.mp4",
+      "asset": "media/videos/automation-hooks-alerts.mp4",
+      "bytes": 269475
+    },
+    {
+      "filename": "media-videos-automation-schedules.gif",
+      "asset": "media/videos/automation-schedules.gif",
+      "bytes": 783855
+    },
+    {
+      "filename": "media-videos-automation-schedules.mp4",
+      "asset": "media/videos/automation-schedules.mp4",
+      "bytes": 267308
+    },
+    {
+      "filename": "media-videos-flaky-baselines.gif",
+      "asset": "media/videos/flaky-baselines.gif",
+      "bytes": 568595
+    },
+    {
+      "filename": "media-videos-flaky-baselines.mp4",
+      "asset": "media/videos/flaky-baselines.mp4",
+      "bytes": 257275
+    },
+    {
+      "filename": "media-videos-getting-started.gif",
+      "asset": "media/videos/getting-started.gif",
+      "bytes": 442517
+    },
+    {
+      "filename": "media-videos-getting-started.mp4",
+      "asset": "media/videos/getting-started.mp4",
+      "bytes": 160153
+    },
+    {
+      "filename": "media-videos-guided-steps.gif",
+      "asset": "media/videos/guided-steps.gif",
+      "bytes": 736102
+    },
+    {
+      "filename": "media-videos-guided-steps.mp4",
+      "asset": "media/videos/guided-steps.mp4",
+      "bytes": 265062
+    },
+    {
+      "filename": "media-videos-iterations.gif",
+      "asset": "media/videos/iterations.gif",
+      "bytes": 1098597
+    },
+    {
+      "filename": "media-videos-iterations.mp4",
+      "asset": "media/videos/iterations.mp4",
+      "bytes": 679976
+    },
+    {
+      "filename": "media-videos-machines.gif",
+      "asset": "media/videos/machines.gif",
+      "bytes": 457866
+    },
+    {
+      "filename": "media-videos-machines.mp4",
+      "asset": "media/videos/machines.mp4",
+      "bytes": 279888
+    },
+    {
+      "filename": "media-videos-run-page.gif",
+      "asset": "media/videos/run-page.gif",
+      "bytes": 1941003
+    },
+    {
+      "filename": "media-videos-run-page.mp4",
+      "asset": "media/videos/run-page.mp4",
+      "bytes": 1124467
+    },
+    {
+      "filename": "media-videos-run-recording.gif",
+      "asset": "media/videos/run-recording.gif",
+      "bytes": 135432
+    },
+    {
+      "filename": "media-videos-run-recording.mp4",
+      "asset": "media/videos/run-recording.mp4",
+      "bytes": 87386
+    },
+    {
+      "filename": "media-videos-studio-run.gif",
+      "asset": "media/videos/studio-run.gif",
+      "bytes": 1573265
+    },
+    {
+      "filename": "media-videos-studio-run.mp4",
+      "asset": "media/videos/studio-run.mp4",
+      "bytes": 759465
+    },
+    {
+      "filename": "media-videos-test-design.gif",
+      "asset": "media/videos/test-design.gif",
+      "bytes": 804976
+    },
+    {
+      "filename": "media-videos-test-design.mp4",
+      "asset": "media/videos/test-design.mp4",
+      "bytes": 414904
+    }
+  ]
+}

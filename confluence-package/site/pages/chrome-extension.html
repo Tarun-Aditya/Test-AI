@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome extension guide · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html" class=on>Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a> › <a href="variant-chrome-extension.html">Variant 2: Chrome extension</a></div><h1>Chrome extension guide</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#how-it-works">How it works</a></li><li style="margin-left:0px"><a href="#install">Install</a></li><li style="margin-left:0px"><a href="#use">Use</a></li><li style="margin-left:0px"><a href="#the-panel-from-a-persons-side">The panel, from a person&#x27;s side</a></li><li style="margin-left:0px"><a href="#record-a-flow-get-a-script">Record a flow, get a script</a></li><li style="margin-left:0px"><a href="#replay-from-the-app-and-from-the-extension">Replay from the app and from the extension</a></li><li style="margin-left:0px"><a href="#things-to-know">Things to know</a></li><li style="margin-left:0px"><a href="#tests">Tests</a></li></ul></div><p>The extension is <strong>another way to run the server</strong>. Open the website, paste a scenario (or record a flow) in the extension's side panel, press <strong>Run on this tab</strong>. The hub's own runner and Playwright engine then run it <strong>in your tab</strong>, with your logins, and follow new tabs. It is not a smaller copy of the engine: it is the same engine, so everything the server can do in a test, it does here.</p>
+<p><img alt="Side panel after a run that followed a new tab" src="../assets/media/extension-panel-newtab.png" /></p>
+<h2 id="how-it-works">How it works</h2>
+<pre><code> side panel ──► hub (parse, plan, queue, report) ──► the server's Runner + Playwright engine
+                                                              │  DevTools protocol
+ your Chrome tab ◄── extension (a thin bridge: Chrome's debugger API ⇄ WebSocket) ◄──┘
+</code></pre>
+<ul>
+<li>The extension attaches Chrome's debugger to the tab and relays DevTools-protocol messages over a WebSocket to the hub. The hub shows that to Playwright as an ordinary DevTools endpoint (<code>/cdp/&lt;token&gt;</code>), so Playwright connects to your tab the way it connects to any browser.</li>
+<li><strong>Nothing is re-implemented in the extension.</strong> Understanding the text, element finding and ranking, verification, self-healing, scroll search, the AI tie-break and vision fallback, uploads, drag and drop, dialogs, assertions, secrets and masking, reports, scripts: all the server's code.</li>
+<li>Tabs a step opens (target=_blank, <code>window.open</code>) are driven too, and the run continues in them.</li>
+<li>The run is a <strong>normal run on the hub</strong> (machine "Chrome extension"): it is in the run list, dashboards, stats and SQL views, has a live view while it runs, a screenshot per step, a <strong>video of the tab</strong>, <code>report.html</code>, <code>script.json</code>, generated Playwright and Selenium scripts. Secrets stay in the hub's vault.</li>
+</ul>
+<h2 id="install">Install</h2>
+<ol>
+<li>Start the hub (<code>./start.sh</code> or <code>start.bat</code>, see <a href="getting-started.html">Getting started</a>).</li>
+<li>Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong> and pick the <code>extension/</code> folder. (Or <code>python tools/build_extension.py --zip</code> → <code>dist/autopilot-extension.zip</code>.)</li>
+<li>Pin the extension and click its icon: the side panel opens.</li>
+<li>If your hub is not at <code>http://localhost:8000</code>, or it has accounts, open the gear (<strong>Settings</strong>): enter the address and sign in.</li>
+</ol>
+<p><img alt="Settings" src="../assets/media/extension-options.png" /></p>
+<p>Chrome 126 or newer (Edge and other Chromium browsers work too). Tested in real Chromium in CI on Windows, macOS and Linux. Platform notes: on macOS, Chrome driven by automation can't open a native <code>&lt;select&gt;</code> popup from the keyboard, so a recording made that way may not contain the <code>select</code> step (the recorder tests allow for it); everything else is identical on all three systems. Generated scripts are written as UTF-8 so they run on Windows consoles.</p>
+<h2 id="use">Use</h2>
+<ul>
+<li><strong>The tab is picked for you</strong>: the tab you were last on that is a normal website.</li>
+<li>Paste the scenario as a paragraph of business language or as steps. <strong>Preview steps</strong> shows how it was split, what was left out as background and what to double-check. <strong>Run</strong> runs it.</li>
+<li>Passwords and other secrets in the text are lifted out, masked and kept in the vault. The optional <strong>Data</strong> box takes <code>key=value</code> lines (<code>password*=...</code> marks a secret).</li>
+<li><strong>Stop</strong> cancels the run. Closing the panel does not stop it; reopening shows where it is.</li>
+<li>Every run links to its page on the hub: live view, steps with screenshots, video, report, replay, export.</li>
+</ul>
+<h2 id="the-panel-from-a-persons-side">The panel, from a person's side</h2>
+<ul>
+<li><strong>First run.</strong> If no hub is reachable, a <strong>Connect to your hub</strong> card asks for the address (with how to start one) and, for a hub with accounts, signs you in right there. A short <strong>Before you start</strong> card explains why the access is needed, what Chrome's "debugging this browser" bar is (don't press Cancel on it) and that Autopilot asks before touching a site. If you do press Cancel, the run stops and says why.</li>
+<li><strong>Safe by default.</strong> Autopilot asks once per site before it runs (this computer's own pages are always allowed; <strong>Always allow this site</strong> remembers it), and before a scenario that does things that are hard to undo (delete, pay, place an order, send). Settings → Sites switches this off or removes allowed sites.</li>
+<li><strong>Data.</strong> A table of names and values with a <strong>Secret</strong> toggle (secrets are hidden and kept in the hub's vault); <strong>Edit as text</strong> is still there.</li>
+<li><strong>Running.</strong> Name the run before it starts; untick steps to run only some; <strong>Run step by step</strong> pauses before every step (<strong>Next step</strong>); <strong>Pause / Resume</strong> any time; <strong>Stop</strong> works while paused. Results appear in the panel: a <strong>Watch the video</strong> player, the report link, <strong>Save as a script</strong>.</li>
+<li><strong>When a step fails</strong>, its screenshot opens right there with the reason. <strong>Pick the right element</strong> lets you click the correct element on the page; the step is rewritten with that element's locators and <strong>Run again from here</strong> continues from it. Show only failed steps and Show all screenshots keep long lists readable.</li>
+<li><strong>Your wording.</strong> A note such as "Check the wording: “Thanks, Asha”" is a link to that wording in your text; edit it and the steps are shown again a moment later.</li>
+<li><strong>History.</strong> From the hub lists saved scripts and past runs, with search and <strong>Show more</strong>.</li>
+<li><strong>Editing a recording</strong> (after you stop): edit a step's value or description, move steps up and down (buttons, so it works from the keyboard), turn a typed value into a <strong>data variable</strong>, add a <strong>check</strong> after any step, remove steps. While recording: <strong>Pause / Resume</strong> and <strong>Undo last</strong>.</li>
+<li><strong>Accessibility.</strong> Landmarks and headings, every control named, a live region announces progress and results, dialogs trap and restore focus (Esc closes), visible focus rings, no information by colour alone, dark theme and reduced motion follow your system, <strong>Ctrl/Cmd + Enter</strong> runs. Tested in <code>tests/test_extension_ux.py</code>.</li>
+</ul>
+<h2 id="record-a-flow-get-a-script">Record a flow, get a script</h2>
+<p>The point of recording (and of running in the extension) is the <strong>script</strong> you get out: Playwright and Selenium scripts that run on their own, in CI, without this tool. Switch the panel to <strong>Record a flow</strong>, press <strong>Record on this tab</strong> and use the site like a person.</p>
+<p><img alt="Recorded steps" src="../assets/media/extension-recorder.png" /></p>
+<p><strong>Everything you do is captured</strong>, in the order you did it:</p>
+<table>
+<thead>
+<tr>
+<th>You do</th>
+<th>It becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>click, double-click, right-click</td>
+<td><code>click</code> / <code>double_click</code> / <code>right_click</code></td>
+</tr>
+<tr>
+<td>type in a field, an editor (contenteditable), a date / number field</td>
+<td><code>type</code> with the final value</td>
+</tr>
+<tr>
+<td>move a slider, pick a colour</td>
+<td><code>type</code> (set by value)</td>
+</tr>
+<tr>
+<td>choose from a dropdown (one or several options)</td>
+<td><code>select</code></td>
+</tr>
+<tr>
+<td>tick / untick a checkbox or radio</td>
+<td><code>check</code> / <code>uncheck</code></td>
+</tr>
+<tr>
+<td>choose a file</td>
+<td><code>upload</code> (the file name goes to Data, set its path where the script runs)</td>
+</tr>
+<tr>
+<td>Enter, Escape, Tab, arrows in widgets, shortcuts (Ctrl+…)</td>
+<td><code>press</code></td>
+</tr>
+<tr>
+<td>rest the mouse on something that reveals a menu</td>
+<td><code>hover</code> (only hovers that revealed something)</td>
+</tr>
+<tr>
+<td>drag and drop (HTML5 or with the mouse)</td>
+<td><code>drag</code></td>
+</tr>
+<tr>
+<td>scroll the page</td>
+<td><code>scroll</code></td>
+</tr>
+<tr>
+<td>answer an alert / confirm / prompt</td>
+<td><code>dismiss</code> / <code>accept</code> the dialog, plus a check of its message</td>
+</tr>
+<tr>
+<td>open a link in a new tab, switch back</td>
+<td>followed on replay, <code>switch_tab</code> when you go back</td>
+</tr>
+<tr>
+<td>clicks inside iframes (also inside iframes in iframes, and cross-origin ones), inside shadow roots (nested too)</td>
+<td>locators that carry the frame and shadow chain</td>
+</tr>
+</tbody>
+</table>
+<p>Each step stores the element's role, name, label, text, test id and a list of locators (the engines' own fingerprint). Passwords are lifted into data (<code>${password}</code>), masked and left out when you save. Add a check while recording ("the page should show …", or highlight text and <strong>Use selected text</strong>): a click stream cannot know what the page was supposed to show.</p>
+<p>Then: <strong>Check replay</strong> (replays it right now on this tab with the server's engine and marks every step that does not reproduce, with why, before you save), <strong>Replay on this tab</strong>, <strong>Copy as English</strong>, <strong>Save to hub</strong> (the library: run it from the app, export Playwright / Selenium), or import a <strong>Chrome Recorder</strong> file instead (DevTools → Recorder → Export → JSON). A video file (webm / mp4) has no page structure in it, so it can't be turned into steps without a vision model.</p>
+<h3 id="the-scripts-run-on-their-own">The scripts run on their own</h3>
+<p>Runs and recordings both end as <code>script.json</code> plus generated <code>test_playwright.py</code> and <code>test_selenium.py</code> (with <code>autopilot_runtime.py</code>). They are checked in the test suite by copying them elsewhere and running them as plain scripts, without this tool on their path: the server's whole playground scenario run from the panel, and a full recorded human session on the same page (inputs, upload, hover menu, custom dropdown, dialogs, editor, drag and drop, nested shadow roots and iframes). Selenium scripts keep up to two more verified locators per step and try them in order.</p>
+<h3 id="what-happens-when-a-replayed-step-does-not-match">What happens when a replayed step does not match</h3>
+<p>The server's runner (the same one in the app and in the extension) works through these layers for every step:</p>
+<ol>
+<li>the <strong>stored locator</strong>, which must match exactly one element that still fits the step's description;</li>
+<li>the <strong>fallback locators</strong>; when one works, the element is described again and the script is rewritten with fresh, verified locators (the stale ones go);</li>
+<li><strong>late content</strong>: it scrolls and searches for lazy sections and virtualised lists;</li>
+<li><strong>heal by description</strong>: it re-finds the element from the step's English description (ranking, plus the AI tie-break if a key is set), verifies new locators and updates the script; the report counts the step as healed;</li>
+<li>the <strong>visual fallback</strong> for canvas-style UIs (AI);</li>
+<li>otherwise it <strong>fails clearly</strong>: when it has to pick from a description and two elements tie it says so and never guesses; a check never heals (different text is a finding); missing data fails with a clear message. The step is marked with the closest candidates and a screenshot.</li>
+</ol>
+<p>An optional click that was absent when the run happened ("Accept cookies if shown") has no locator, so its script looks for it by its words and clicks it if present.</p>
+<p>Tested in <code>tests/test_replay_strategy.py</code> (each layer, Playwright and Selenium), <code>tests/test_extension_check_replay.py</code>, <code>tests/test_extension_complex.py</code> (shadow roots three deep, shadow inside an iframe, an iframe inside a shadow root, the same label in two shadow roots, elements rebuilt on every click, late elements, identical rows) and <code>tests/test_extension_real_sites.py</code> (saucedemo checkout, the-internet shadow DOM / nested frames / iframe editor / alerts, selenium.dev shadow root, todomvc, the UI testing playground's dynamic ids and AJAX, and Amazon as far as the network lets it: from some networks Amazon answers searches with 503 or a CAPTCHA, so the full <code>examples/amazon_cart.txt</code> is for a machine it likes). Each real-site scenario runs from the panel, its generated Playwright and Selenium scripts run standalone, and the app replays it.</p>
+<h2 id="replay-from-the-app-and-from-the-extension">Replay from the app and from the extension</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>In the app (Playwright / Selenium)</th>
+<th>In the extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A run from the panel</td>
+<td><strong>Replay</strong> on its run page, or <code>POST /api/runs {replay_run_id}</code></td>
+<td>panel → <strong>From the hub</strong> → Recent runs → ▶</td>
+</tr>
+<tr>
+<td>A recording</td>
+<td>Save to hub, run from the library</td>
+<td>panel → <strong>From the hub</strong> → Saved scripts → ▶, or <strong>Replay on this tab</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A replay opens the page the run started on, then uses the stored locators. A replay is a run of its own, linked to the original (<code>source_run</code>). A saved script does not keep its secrets: the panel asks for them under Data; a past run's owner gets them back from the vault.</p>
+<h2 id="things-to-know">Things to know</h2>
+<ul>
+<li><strong>The hub is needed</strong> (it is the engine). If it runs on another machine, files for uploads must be on that machine.</li>
+<li>Chrome shows a "debugging this browser" bar while a run is active: that is the bridge.</li>
+<li><code>chrome://</code> pages and the Chrome Web Store cannot be driven; <code>file://</code> pages need <strong>Allow access to file URLs</strong> on the extension's page.</li>
+<li>Closed shadow roots are visible only if you tick <strong>Open closed shadow roots</strong> in Settings (reload the page after).</li>
+<li>One run per tab at a time; the machine is the one the hub runs on, so a hub on another computer still drives your tab (the connection is outbound from your browser).</li>
+</ul>
+<h2 id="tests">Tests</h2>
+<p><code>tests/test_extension.py</code> (panel, recorder, sign-in, errors), <code>tests/test_extension_ux.py</code> (setup, safety prompts, fixing a failed step, editing a recording, run controls, results, history, accessibility), <code>tests/test_run_controls.py</code> (pause and step-through in the runner), <code>tests/test_extension_recorder_scripts.py</code> (a whole session recorded, run by the app, and its Playwright and Selenium scripts run standalone), <code>tests/test_extension_server.py</code> (the server's own playground scenario run from the panel, virtualised lists, live events, screenshots, a video whose last frame shows the page, report, stats, replays by the app and the extension, recordings, secrets absent from the hub's files, failures) and <code>tests/test_recorder.py</code>.</p><div class="pager"><span>← <a href="variant-chrome-extension.html">Variant 2: Chrome extension</a></span><span><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

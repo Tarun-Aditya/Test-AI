@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment: every mode · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html" class=on>Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a></div><h1>Deployment: every mode</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#choose-a-mode">Choose a mode</a></li><li style="margin-left:0px"><a href="#mode-1-one-computer">Mode 1: one computer</a></li><li style="margin-left:0px"><a href="#mode-2-one-computer-in-docker">Mode 2: one computer in Docker</a></li><li style="margin-left:0px"><a href="#mode-3-a-hub-for-the-team-server-or-vm">Mode 3: a hub for the team (server or VM)</a></li><li style="margin-left:0px"><a href="#mode-4-a-hub-plus-agents-on-other-machines">Mode 4: a hub plus agents on other machines</a></li><li style="margin-left:0px"><a href="#installing-an-agent">Installing an agent</a></li><li style="margin-left:0px"><a href="#mode-5-cloud-and-selenium-grids">Mode 5: cloud and Selenium grids</a></li><li style="margin-left:0px"><a href="#network-and-ports">Network and ports</a></li><li style="margin-left:0px"><a href="#https-and-reverse-proxies">HTTPS and reverse proxies</a></li><li style="margin-left:0px"><a href="#configuration-checklist">Configuration checklist</a></li><li style="margin-left:0px"><a href="#upgrading-backing-up-moving">Upgrading, backing up, moving</a></li></ul></div><p>Pick the mode that fits, then follow its steps. Every mode uses the same hub, the same web app and the same
+database; you can start with one and grow into another without losing anything.</p>
+<ul>
+<li><a href="#choose-a-mode">Choose a mode</a></li>
+<li><a href="#mode-1-one-computer">Mode 1: one computer</a></li>
+<li><a href="#mode-2-one-computer-in-docker">Mode 2: one computer in Docker</a></li>
+<li><a href="#mode-3-a-hub-for-the-team-server-or-vm">Mode 3: a hub for the team (server or VM)</a></li>
+<li><a href="#mode-4-a-hub-plus-agents-on-other-machines">Mode 4: a hub plus agents on other machines</a></li>
+<li><a href="#installing-an-agent">Installing an agent</a> · <a href="#windows-agent">Windows</a> · <a href="#macos-agent">macOS</a> · <a href="#linux-agent">Linux</a> · <a href="#docker-agent">Docker</a></li>
+<li><a href="#mode-5-cloud-and-selenium-grids">Mode 5: cloud and Selenium grids</a></li>
+<li><a href="#network-and-ports">Network and ports</a></li>
+<li><a href="#https-and-reverse-proxies">HTTPS and reverse proxies</a></li>
+<li><a href="#configuration-checklist">Configuration checklist</a></li>
+<li><a href="#upgrading-backing-up-moving">Upgrading, backing up, moving</a></li>
+</ul>
+<h2 id="choose-a-mode">Choose a mode</h2>
+<p><img alt="Diagram 1" src="../assets/diagrams/deployment-1.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Runs tests on</th>
+<th>Parallel runs</th>
+<th>Sign-in</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong> One computer</td>
+<td>that computer</td>
+<td>2 (<code>AIAUTO_LOCAL_WORKERS</code>)</td>
+<td>optional</td>
+<td><code>./setup.sh</code>, <code>./start.sh</code></td>
+</tr>
+<tr>
+<td><strong>2</strong> Docker, one computer</td>
+<td>the container: Chromium, Chrome, Edge, Firefox, WebKit</td>
+<td>2 + agent slots</td>
+<td>optional</td>
+<td><code>docker compose up</code></td>
+</tr>
+<tr>
+<td><strong>3</strong> Team hub</td>
+<td>the server</td>
+<td>2–8 depending on the server</td>
+<td>accounts / SSO</td>
+<td>a VM, HTTPS, backups</td>
+</tr>
+<tr>
+<td><strong>4</strong> Hub + agents</td>
+<td>the hub and every agent: Windows, macOS (incl. Safari), Linux, Docker</td>
+<td>sum of all slots</td>
+<td>accounts / SSO</td>
+<td>Mode 3 + one command per machine</td>
+</tr>
+<tr>
+<td><strong>5</strong> Hub + grids</td>
+<td>BrowserStack, Sauce Labs, LambdaTest, Selenium Grid, Playwright server</td>
+<td>grid's slots</td>
+<td>accounts / SSO</td>
+<td>Mode 3 + a grid URL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mode-1-one-computer">Mode 1: one computer</h2>
+<p><img alt="Diagram 2" src="../assets/diagrams/deployment-2.png" /></p>
+<table>
+<thead>
+<tr>
+<th>macOS / Linux</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>./setup.sh</code> (add <code>--demo</code> for demo data)</td>
+<td><code>setup.bat</code> (add <code>--demo</code>)</td>
+</tr>
+<tr>
+<td><code>./start.sh</code></td>
+<td><code>start.bat</code></td>
+</tr>
+</tbody>
+</table>
+<p>Open http://localhost:8000. The first start prints a setup code in the window to create the admin; with demo data,
+sign in as <code>admin</code> / <code>autopilot-demo</code>. For no sign-in at all: <code>AIAUTO_AUTH=off ./start.sh</code>.</p>
+<p>Visible ("headed") runs open real browser windows on your desktop. Stop the hub with Ctrl+C; history stays in
+<code>aiauto.db</code> and <code>artifacts/</code> in the folder.</p>
+<h2 id="mode-2-one-computer-in-docker">Mode 2: one computer in Docker</h2>
+<p><img alt="Diagram 3" src="../assets/diagrams/deployment-3.png" /></p>
+<pre><code class="language-bash">docker compose up -d --build                     # hub on http://localhost:8000 + one agent
+docker compose logs hub | grep &quot;setup code&quot;       # first start: the code to create the admin
+docker compose up -d --scale agent=3              # more agents = more parallel runs (2 each)
+</code></pre>
+<p>Demo data instead of an empty start (before the first <code>up</code>, on a fresh volume):</p>
+<pre><code class="language-bash">docker compose run --rm hub python -m aiauto demo --db /data/aiauto.db --artifacts /data/artifacts
+docker compose up -d
+</code></pre>
+<p>Settings go in <code>docker-compose.yml</code> under <code>environment:</code> or in a <code>.env</code> file next to it (<code>AIAUTO_ADMIN_USER</code>,
+<code>AIAUTO_ADMIN_PASSWORD</code>, <code>AIAUTO_AGENT_TOKEN</code>, <code>ANTHROPIC_API_KEY</code>, …).</p>
+<h2 id="mode-3-a-hub-for-the-team-server-or-vm">Mode 3: a hub for the team (server or VM)</h2>
+<p><img alt="Diagram 4" src="../assets/diagrams/deployment-4.png" /></p>
+<ol>
+<li><strong>A machine</strong>: Linux VM with 2+ CPUs and 4 GB RAM (add ~1 GB per extra parallel test), 20 GB disk for runs.
+   Docker is simplest; Python works the same way as Mode 1.</li>
+<li><strong>Start it with an admin and its public address</strong>, e.g. in <code>.env</code> next to <code>docker-compose.yml</code>:</li>
+</ol>
+<p><code>bash
+   AIAUTO_ADMIN_USER=admin
+   AIAUTO_ADMIN_PASSWORD=&lt;a long password&gt;
+   AIAUTO_PUBLIC_URL=https://autopilot.example.com
+   DOMAIN=autopilot.example.com</code>
+   then <code>docker compose --profile https up -d --build</code>. Caddy gets a Let's Encrypt certificate (DNS must point at the
+   server; ports 80 and 443 open). Using your own proxy instead: see <a href="#https-and-reverse-proxies">HTTPS</a>.
+3. <strong>People</strong>: Admin → Users (username + password), or Admin → Sign-in for SSO (register
+   <code>https://autopilot.example.com/api/auth/sso/callback</code> as the redirect URI with your identity provider).
+4. <strong>Projects</strong> per team (Admin → Projects), <strong>AI</strong> (Admin → Organisation AI, or each person's My AI),
+   <strong>integrations</strong> per project (Admin → Integrations).
+5. <strong>Backups</strong> of <code>/data</code> (see <a href="#upgrading-backing-up-moving">Upgrading, backing up, moving</a>).
+6. Optional: <code>AIAUTO_DEMO_SITE=off</code> to remove the practice pages.</p>
+<h2 id="mode-4-a-hub-plus-agents-on-other-machines">Mode 4: a hub plus agents on other machines</h2>
+<p><img alt="Diagram 5" src="../assets/diagrams/deployment-5.png" /></p>
+<p>Agents <strong>connect out</strong> to the hub; the hub never connects to them. So an agent can sit behind NAT, on a laptop, in a
+different office or inside a VPN that only it can reach, as long as it can open <code>http(s)://HUB/ws/agent</code>. Each agent
+uses its own browsers, so tests run where the site under test is reachable. That includes <code>localhost</code> apps on a
+developer's machine.</p>
+<p>What the hub does with them: one queue; a run goes to the least-busy machine it may use with a free slot (see
+<a href="machines.html#parallel-runs">the picker</a>); live frames, screenshots and results stream back while it runs; the run
+folder uploads when it ends. A machine that drops off marks its running tests <em>interrupted</em> and comes back by itself.</p>
+<h2 id="installing-an-agent">Installing an agent</h2>
+<p>The same three steps on every OS:</p>
+<p><img alt="Diagram 6" src="../assets/diagrams/deployment-6.png" /></p>
+<ol>
+<li><strong>Token</strong>: on the hub, <strong>Machines → Agent tokens → New token</strong>, named after the machine. Copy it now: it is shown
+   once and stored only as a hash. Revoke it there to disconnect that machine.</li>
+<li><strong>Install</strong> on the machine: copy or clone the repository, then <code>./setup.sh</code> (macOS / Linux) or <code>setup.bat</code>
+   (Windows). No demo data. Add <code>--all-browsers</code> for Playwright's Firefox and WebKit.</li>
+<li><strong>Configure and start</strong>: copy <code>agent.env.example</code> to <code>agent.env</code> and fill it in:</li>
+</ol>
+<p><code>bash
+   AIAUTO_SERVER=https://autopilot.example.com     # the hub, as this machine reaches it
+   AIAUTO_AGENT_TOKEN=&lt;the token&gt;
+   AGENT_NAME=win-qa-01                            # how it shows in the machine list
+   AIAUTO_SLOTS=2                                  # tests at once (≈1 GB RAM each)</code>
+   then <code>./agent.sh</code> or <code>agent.bat</code>. It prints <code>connected to ... as 'win-qa-01' with 2 slot(s)</code> and appears under
+   <strong>Machines</strong> as <em>Online</em>. Options on the command line work too:
+   <code>agent.bat --server https://autopilot.example.com --token &lt;token&gt; --name win-qa-01 --slots 2</code>.</p>
+<p><img alt="Machines page with the hub and an agent online, and its token" src="../assets/media/screens/machines.png" /></p>
+<p>To start it automatically, use the section for its OS below.</p>
+<h3 id="windows-agent">Windows agent</h3>
+<p>Run it <strong>in the signed-in user's session</strong> so visible browsers can open on the desktop: a scheduled task at logon.</p>
+<pre><code class="language-bat">schtasks /Create /TN &quot;Autopilot agent&quot; /TR &quot;\&quot;C:\autopilot\agent.bat\&quot;&quot; /SC ONLOGON /RL LIMITED /F
+schtasks /Run /TN &quot;Autopilot agent&quot;
+</code></pre>
+<ul>
+<li>Set the PC to sign in automatically (or keep a session open) if it's a dedicated test machine.</li>
+<li>Headless-only machines can run it as a Windows service instead (e.g. with NSSM:
+  <code>nssm install AutopilotAgent C:\autopilot\agent.bat</code>), but services can't show browser windows.</li>
+<li>Edge and Chrome are found where they're installed; Firefox needs to be installed for Selenium.</li>
+<li>Allow outbound HTTPS to the hub in the firewall; nothing inbound is needed.</li>
+</ul>
+<h3 id="macos-agent">macOS agent</h3>
+<p>Run it as a <strong>LaunchAgent</strong> (in your login session, so Safari and visible browsers work). Save as
+<code>~/Library/LaunchAgents/com.autopilot.agent.plist</code>, with the path of your copy:</p>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;dict&gt;
+  &lt;key&gt;Label&lt;/key&gt;&lt;string&gt;com.autopilot.agent&lt;/string&gt;
+  &lt;key&gt;ProgramArguments&lt;/key&gt;&lt;array&gt;&lt;string&gt;/Users/qa/autopilot/agent.sh&lt;/string&gt;&lt;/array&gt;
+  &lt;key&gt;RunAtLoad&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;KeepAlive&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;StandardOutPath&lt;/key&gt;&lt;string&gt;/Users/qa/autopilot/agent.log&lt;/string&gt;
+  &lt;key&gt;StandardErrorPath&lt;/key&gt;&lt;string&gt;/Users/qa/autopilot/agent.log&lt;/string&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+</code></pre>
+<pre><code class="language-bash">launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.autopilot.agent.plist   # start now and at login
+launchctl bootout gui/$(id -u)/com.autopilot.agent                                  # stop and remove
+</code></pre>
+<ul>
+<li><strong>Safari</strong>: once, <code>sudo safaridriver --enable</code>, and in Safari: Settings → Advanced → <em>Show features for web
+  developers</em>, then Develop → <em>Allow Remote Automation</em>. Safari runs one test at a time: use <code>AIAUTO_SLOTS=1</code> on a
+  Mac that runs Safari.</li>
+<li>Keep the Mac awake (System Settings → Energy → prevent sleep) if it's a dedicated test machine.</li>
+</ul>
+<h3 id="linux-agent">Linux agent</h3>
+<p>A <strong>systemd</strong> service. Headed runs on a server need a virtual screen, so it starts through <code>xvfb-run</code>
+(<code>sudo apt install xvfb</code>); on a desktop with a screen, drop <code>xvfb-run -a</code>. Save as
+<code>/etc/systemd/system/autopilot-agent.service</code>:</p>
+<pre><code class="language-ini">[Unit]
+Description=Autopilot agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=autopilot
+WorkingDirectory=/opt/autopilot
+ExecStart=/usr/bin/xvfb-run -a -s &quot;-screen 0 1920x1080x24&quot; /opt/autopilot/agent.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<pre><code class="language-bash">sudo useradd --system --create-home autopilot                  # a user for it (once)
+sudo chown -R autopilot /opt/autopilot
+sudo -u autopilot /opt/autopilot/setup.sh                       # as that user
+sudo /opt/autopilot/.venv/bin/python -m playwright install-deps # browser libraries (once)
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now autopilot-agent
+journalctl -u autopilot-agent -f                                # its log
+</code></pre>
+<h3 id="docker-agent">Docker agent</h3>
+<p>On any machine with Docker. Build the image there (<code>docker build -t autopilot .</code> in the repository) or pull it from
+your registry, then:</p>
+<pre><code class="language-bash">HUB_URL=https://autopilot.example.com AGENT_TOKEN=&lt;token&gt; docker compose -f docker-compose.agent.yml up -d
+HUB_URL=... AGENT_TOKEN=... docker compose -f docker-compose.agent.yml up -d --scale agent=4   # 4 agents × 2 slots
+</code></pre>
+<p>or without compose:</p>
+<pre><code class="language-bash">docker run -d --name autopilot-agent --restart unless-stopped --shm-size=2g \
+  autopilot agent --server https://autopilot.example.com --token &lt;token&gt; --name docker-1 --slots 2
+</code></pre>
+<p>Each container has Chromium, Chrome, Edge, Firefox and WebKit for both engines and a virtual screen, and restarts
+with the machine. A hub on the same machine is reachable as <code>HUB_URL=http://host.docker.internal:8000</code>. Scaled agents
+name themselves after their container; give one agent a fixed name with <code>--name</code>.</p>
+<p>Moving the image to a machine without the repository: <code>docker save autopilot | ssh host docker load</code>, or push it to
+your registry and set <code>AUTOPILOT_IMAGE=registry.example.com/autopilot:latest</code>.</p>
+<h3 id="agent-settings">Agent settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th><code>agent.env</code> / environment</th>
+<th>Command line</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hub address</td>
+<td><code>AIAUTO_SERVER</code></td>
+<td><code>--server</code></td>
+<td><code>http://localhost:8000</code></td>
+</tr>
+<tr>
+<td>Token</td>
+<td><code>AIAUTO_AGENT_TOKEN</code></td>
+<td><code>--token</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Name</td>
+<td><code>AGENT_NAME</code></td>
+<td><code>--name</code></td>
+<td>the host name</td>
+</tr>
+<tr>
+<td>Parallel tests</td>
+<td><code>AIAUTO_SLOTS</code></td>
+<td><code>--slots</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Local copies of run folders</td>
+<td><code>AIAUTO_AGENT_ARTIFACTS</code></td>
+<td><code>--out</code></td>
+<td><code>agent_artifacts</code></td>
+</tr>
+<tr>
+<td>Its own AI (optional)</td>
+<td><code>ANTHROPIC_API_KEY</code>, or a logged-in Claude Code / Cursor / Copilot CLI</td>
+<td></td>
+<td>the hub answers its AI calls</td>
+</tr>
+<tr>
+<td>A specific browser or driver</td>
+<td><code>AIAUTO_CHROME_BINARY</code>, <code>AIAUTO_CHROMEDRIVER</code>, <code>AIAUTO_EDGEDRIVER</code>, <code>AIAUTO_GECKODRIVER</code>, …</td>
+<td></td>
+<td>found automatically</td>
+</tr>
+</tbody>
+</table>
+<p>Using it: pick the machine in Studio's machine picker (or several: <strong>Run on each</strong> / <strong>Share as pool</strong>), choose
+<strong>Run tests here</strong> on the Machines page, or send <code>"agent": "win-qa-01"</code> in the API.</p>
+<h2 id="mode-5-cloud-and-selenium-grids">Mode 5: cloud and Selenium grids</h2>
+<p><img alt="Diagram 7" src="../assets/diagrams/deployment-7.png" /></p>
+<p><strong>Machines → Add a grid…</strong>: name, URL, engine, browser, capabilities (JSON) and slots (sessions at once). It then
+appears in the machine picker like a machine.</p>
+<table>
+<thead>
+<tr>
+<th>Grid</th>
+<th>URL</th>
+<th>Capabilities example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selenium Grid</td>
+<td><code>http://grid.internal:4444/wd/hub</code></td>
+<td><code>{"platformName": "Windows 11"}</code></td>
+</tr>
+<tr>
+<td>BrowserStack</td>
+<td><code>https://USER:KEY@hub-cloud.browserstack.com/wd/hub</code></td>
+<td><code>{"bstack:options": {"os": "Windows", "osVersion": "11"}, "browserName": "Edge"}</code></td>
+</tr>
+<tr>
+<td>Sauce Labs</td>
+<td><code>https://USER:KEY@ondemand.eu-central-1.saucelabs.com/wd/hub</code></td>
+<td><code>{"platformName": "macOS 14", "browserName": "safari"}</code></td>
+</tr>
+<tr>
+<td>LambdaTest</td>
+<td><code>https://USER:KEY@hub.lambdatest.com/wd/hub</code></td>
+<td><code>{"LT:Options": {"platformName": "Windows 11"}}</code></td>
+</tr>
+<tr>
+<td>Playwright server</td>
+<td><code>ws://host:3000/</code></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Chrome DevTools</td>
+<td><code>http://host:9222</code></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Credentials in the URL stay on the hub and are shown masked. The cloud's browser must be able to reach the site under
+test (public staging, or the provider's tunnel). Generated scripts run on the same grids with
+<code>REMOTE_URL=... REMOTE_CAPS='{...}' python test_selenium.py</code>.</p>
+<h2 id="network-and-ports">Network and ports</h2>
+<p><img alt="Diagram 8" src="../assets/diagrams/deployment-8.png" /></p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Port</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People</td>
+<td>hub</td>
+<td>443 via the proxy (or 8000 directly)</td>
+<td>web app, API, live view (<code>/ws/ui</code> WebSocket)</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>hub</td>
+<td>the same</td>
+<td>jobs and events (<code>/ws/agent</code>), run uploads (<code>/api/agents/upload/…</code>), AI calls</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>tools, AI, grids, SSO</td>
+<td>443 outbound</td>
+<td>integrations, AI, remote browsers, sign-in</td>
+</tr>
+<tr>
+<td>Hub / agents</td>
+<td>the site under test</td>
+<td>whatever it uses</td>
+<td>the tests themselves</td>
+</tr>
+<tr>
+<td>Selenium (first run per browser)</td>
+<td>driver downloads</td>
+<td>443 outbound</td>
+<td>Selenium Manager fetches drivers; preset <code>AIAUTO_*DRIVER</code> paths if blocked</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing ever connects <em>to</em> an agent.</p>
+<h2 id="https-and-reverse-proxies">HTTPS and reverse proxies</h2>
+<p>The bundled option: <code>DOMAIN=autopilot.example.com docker compose --profile https up -d</code> (Caddy, automatic
+certificates). With your own proxy, forward everything to the hub and let WebSockets through. nginx:</p>
+<pre><code class="language-nginx">server {
+    listen 443 ssl http2;
+    server_name autopilot.example.com;
+    ssl_certificate     /etc/ssl/autopilot.crt;
+    ssl_certificate_key /etc/ssl/autopilot.key;
+    client_max_body_size 500m;                    # agents upload run folders (videos)
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;   # /ws/ui and /ws/agent
+        proxy_set_header Connection &quot;upgrade&quot;;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 3600s;                 # long-lived WebSockets
+    }
+}
+</code></pre>
+<p>Then set <code>AIAUTO_PUBLIC_URL=https://autopilot.example.com</code>. Cookies are marked <code>Secure</code> when the request arrived over
+HTTPS.</p>
+<h2 id="configuration-checklist">Configuration checklist</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Where</th>
+<th>Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admin account</td>
+<td>setup code, or <code>AIAUTO_ADMIN_USER</code> / <code>AIAUTO_ADMIN_PASSWORD</code></td>
+<td>all</td>
+</tr>
+<tr>
+<td>Public address</td>
+<td><code>AIAUTO_PUBLIC_URL</code></td>
+<td>3–5</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>Caddy profile or your proxy</td>
+<td>3–5</td>
+</tr>
+<tr>
+<td>Encryption key backed up</td>
+<td><code>aiauto.key</code> next to the DB, or <code>AIAUTO_SECRET_KEY</code></td>
+<td>all</td>
+</tr>
+<tr>
+<td>People and roles</td>
+<td>Admin → Users, or Admin → Sign-in (SSO)</td>
+<td>3–5</td>
+</tr>
+<tr>
+<td>Projects and members</td>
+<td>Admin → Projects</td>
+<td>3–5</td>
+</tr>
+<tr>
+<td>AI (optional)</td>
+<td>Admin → Organisation AI; each person's My AI</td>
+<td>all</td>
+</tr>
+<tr>
+<td>Tool connections</td>
+<td>Admin → Integrations (per project)</td>
+<td>as needed</td>
+</tr>
+<tr>
+<td>Agent tokens, one per machine</td>
+<td>Machines → Agent tokens</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Grids</td>
+<td>Machines → Add a grid</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Parallel runs on the hub</td>
+<td><code>AIAUTO_LOCAL_WORKERS</code></td>
+<td>all</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td><code>/data</code> or <code>aiauto.db</code> + key + <code>artifacts/</code></td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p>Every variable: <a href="configuration.html">Configuration</a>.</p>
+<h2 id="upgrading-backing-up-moving">Upgrading, backing up, moving</h2>
+<ul>
+<li><strong>Upgrade</strong>: <code>git pull</code>, then <code>./setup.sh</code> / <code>setup.bat</code> (Python), or <code>docker compose up -d --build</code> (Docker). The
+  database upgrades itself on start. Upgrade agents the same way; an agent a version behind keeps working, but upgrade
+  them together when you can.</li>
+<li><strong>Back up</strong>: <code>sqlite3 aiauto.db ".backup backup.db"</code> while running (or copy with the hub stopped), plus <code>aiauto.key</code>
+  and <code>artifacts/</code>. In Docker: <code>docker run --rm -v autopilot-data:/data -v "$PWD":/b alpine tar czf /b/autopilot.tgz /data</code>.</li>
+<li><strong>Move</strong> a hub: stop it, copy the database, key and <code>artifacts/</code> to the new machine, start it with the same
+  <code>AIAUTO_DB</code> / <code>AIAUTO_ARTIFACTS</code> (and <code>AIAUTO_SECRET_KEY</code> if set). Point agents' <code>AIAUTO_SERVER</code> at the new address.</li>
+</ul>
+<p>More in <a href="database.html#back-up-move-reset">Database</a> and <a href="troubleshooting.html">Troubleshooting</a>.</p><div class="pager"><span>← <a href="diagrams.html">All diagrams</a></span><span><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machines, agents and Docker · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html" class=on>Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a> › <a href="variant-web-app.html">Variant 1: Web app (hub)</a></div><h1>Machines, agents and Docker</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#three-ways-to-run-tests">Three ways to run tests</a></li><li style="margin-left:0px"><a href="#add-a-machine-agent">Add a machine (agent)</a></li><li style="margin-left:0px"><a href="#parallel-runs">Parallel runs</a></li><li style="margin-left:0px"><a href="#windows-and-macos">Windows and macOS</a></li><li style="margin-left:0px"><a href="#remote-browser-grids">Remote browser grids</a></li><li style="margin-left:0px"><a href="#docker">Docker</a></li><li style="margin-left:0px"><a href="#hosting-the-hub-for-a-team">Hosting the hub for a team</a></li></ul></div><p>Where tests run, and how to host the hub for a team. Step-by-step installs for every mode (agents on Windows, macOS,
+Linux and Docker with autostart, ports, HTTPS) are in <strong><a href="deployment.html">Deployment</a></strong>.</p>
+<ul>
+<li><a href="#three-ways-to-run-tests">Three ways to run tests</a></li>
+<li><a href="#add-a-machine-agent">Add a machine (agent)</a></li>
+<li><a href="#parallel-runs">Parallel runs</a></li>
+<li><a href="#windows-and-macos">Windows and macOS</a></li>
+<li><a href="#remote-browser-grids">Remote browser grids</a></li>
+<li><a href="#docker">Docker</a></li>
+<li><a href="#hosting-the-hub-for-a-team">Hosting the hub for a team</a></li>
+</ul>
+<h2 id="three-ways-to-run-tests">Three ways to run tests</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Set up</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The hub itself</strong> (<code>local</code>)</td>
+<td>Nothing: runs <code>AIAUTO_LOCAL_WORKERS</code> (2) tests at once</td>
+<td>Getting started, one machine</td>
+</tr>
+<tr>
+<td><strong>Agents</strong></td>
+<td><code>python -m aiauto agent ...</code> on any computer</td>
+<td>Windows / macOS / Linux machines, a visible browser on your desk, Docker boxes, your own Chrome profile</td>
+</tr>
+<tr>
+<td><strong>Grids</strong></td>
+<td>A URL under Machines → Remote browser grids</td>
+<td>Selenium Grid, BrowserStack, Sauce Labs, LambdaTest, a Playwright browser server</td>
+</tr>
+</tbody>
+</table>
+<p>Live view, highlight boxes, screenshots, video, report and generated scripts are the same wherever a test runs.</p>
+<h2 id="add-a-machine-agent">Add a machine (agent)</h2>
+<ol>
+<li>On the hub: <strong>Machines → Agent tokens → New token</strong>. Copy it (it is shown once).</li>
+<li>On the other machine: install as in <a href="getting-started.html#1-install">Getting started</a> (<code>./setup.sh</code> or
+   <code>setup.bat</code>; no demo data needed), then:</li>
+</ol>
+<p><code>bash
+   ./agent.sh --server http://HUB:8000 --name my-laptop --token &lt;token&gt; --slots 2
+   # Windows: agent.bat --server http://HUB:8000 --name my-laptop --token &lt;token&gt; --slots 2</code>
+   or put those in <code>agent.env</code> (copy <code>agent.env.example</code>) and run <code>./agent.sh</code> / <code>agent.bat</code> with no options.
+3. It appears in the machine picker and on the Machines page with its platform, engines, browsers and slots.</p>
+<p>The agent opens an <strong>outbound</strong> WebSocket to the hub, so it works behind NAT and firewalls: only the hub needs to be
+reachable. It reconnects by itself, streams live frames and step results, and uploads each run's folder when the run
+ends. Revoking its token disconnects it.</p>
+<h2 id="parallel-runs">Parallel runs</h2>
+<ul>
+<li><strong>Slots</strong>: <code>--slots 3</code> lets a machine run 3 tests at once, each in its own browser (any mix of Playwright and
+  Selenium). The hub never sends a machine more runs than it has free slots; the rest wait as <em>queued</em> and start as
+  soon as a slot frees up. The picker shows <code>running/slots</code>.</li>
+<li><strong>Machine picker</strong> (top bar): tick several machines, then <strong>Run on each</strong> (every run on every machine: the same
+  test on Windows, Mac and Linux at once) or <strong>Share as pool</strong> (iterations spread over them, first free slot wins).
+  <strong>Any free machine</strong> pools over every connected machine.</li>
+<li><strong>Engine: Both</strong> runs everything once per engine.</li>
+<li>API: <code>"agent": ["win-1", "mac-1"], "spread": "each" | "pool", "engines": ["playwright", "selenium"]</code>.</li>
+<li>A machine that disconnects marks its running tests <em>interrupted</em>; queued runs for "any" or a pool move to machines
+  still online, and runs pinned to it wait until it returns.</li>
+<li>Each parallel browser needs roughly 0.5–1 GB of memory.</li>
+</ul>
+<h2 id="windows-and-macos">Windows and macOS</h2>
+<p>Everything is cross-platform. On a Windows or Mac computer, run an agent (above) and pick it in the machine picker.</p>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Playwright</th>
+<th>Selenium</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chromium</td>
+<td>✓ (downloaded by setup)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Google Chrome</td>
+<td>✓ (installed Chrome)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Microsoft Edge</td>
+<td>✓ (<code>msedge</code>)</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>✓ (<code>setup --all-browsers</code>)</td>
+<td>✓ (installed Firefox)</td>
+</tr>
+<tr>
+<td>WebKit (Safari's engine)</td>
+<td>✓ on every OS (<code>setup --all-browsers</code>)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>–</td>
+<td>✓ on a Mac, after <code>sudo safaridriver --enable</code> once</td>
+</tr>
+</tbody>
+</table>
+<p>Safari notes: safaridriver allows one session at a time (use <code>--slots 1</code> on that Mac), and its page dialogs are
+answered in the page (Safari's WebDriver stalls while a native alert is open), still following the run's
+accept/dismiss setting and still recorded.</p>
+<p>Visible ("headed") runs open a real window on that machine. For SSO or MFA, run visible on your own machine with
+<code>Pause 90 seconds for SSO login</code> and save the login for later runs.</p>
+<p>The project's CI runs the whole real-website suite, visible and with AI off, on real Windows (Chrome, Edge), macOS
+(Chrome, WebKit, Safari) and Linux (Chrome, Firefox): <code>.github/workflows/real-sites.yml</code>.</p>
+<h2 id="remote-browser-grids">Remote browser grids</h2>
+<p><strong>Machines → Remote browser grids → Add</strong>: a name, the URL, the engine, the browser, capabilities and slots.</p>
+<table>
+<thead>
+<tr>
+<th>Grid</th>
+<th>URL</th>
+<th>Engine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your Selenium Grid</td>
+<td><code>http://grid:4444/wd/hub</code></td>
+<td>Selenium</td>
+</tr>
+<tr>
+<td>BrowserStack / Sauce Labs / LambdaTest</td>
+<td>their hub URL with your user and key</td>
+<td>Selenium (capabilities e.g. <code>{"platformName": "Windows 11", "bstack:options": {...}}</code>)</td>
+</tr>
+<tr>
+<td>Playwright browser server</td>
+<td><code>ws://host:3000/...</code></td>
+<td>Playwright</td>
+</tr>
+<tr>
+<td>Chrome DevTools endpoint</td>
+<td><code>http://host:9222</code></td>
+<td>Playwright</td>
+</tr>
+</tbody>
+</table>
+<p>A grid shows up in the machine picker like a machine, with its slots. The hub drives the remote browser. Credentials
+in the URL are stored on the hub and shown masked. Generated scripts run on a grid too:
+<code>REMOTE_URL=... REMOTE_CAPS='{"platformName": "Windows 11"}' python test_selenium.py</code>.</p>
+<h2 id="docker">Docker</h2>
+<p>One image runs either role. It is based on Microsoft's Playwright image and includes every browser both engines can
+drive on Linux, with matching drivers (Playwright: Chromium, Chrome, Edge, Firefox, WebKit; Selenium: Chromium,
+Chrome, Edge, Firefox) and a virtual screen for visible runs.</p>
+<pre><code class="language-bash">docker compose up --build                    # hub on :8000 + one agent with 2 slots
+docker compose up --build --scale agent=3    # hub + 3 agents = 6 tests at once
+</code></pre>
+<p>Or by hand:</p>
+<pre><code class="language-bash">docker build -t autopilot .
+docker run -d -p 8000:8000 -v autopilot-data:/data -e AIAUTO_AGENT_TOKEN=change-me autopilot hub
+docker run -d --shm-size=2g autopilot agent --server http://HUB:8000 --name docker-1 --token change-me --slots 2
+</code></pre>
+<ul>
+<li><strong>Data</strong>: the hub keeps its database and runs in <code>/data</code> (the <code>autopilot-data</code> volume).</li>
+<li><strong>Demo data</strong>: on a fresh volume, before the first start:</li>
+</ul>
+<p><code>bash
+  docker compose run --rm hub python -m aiauto demo --db /data/aiauto.db --artifacts /data/artifacts
+  docker compose up -d            # then sign in as admin / autopilot-demo</code>
+- <strong>First admin</strong>: set <code>AIAUTO_ADMIN_USER</code> / <code>AIAUTO_ADMIN_PASSWORD</code>, or read the setup code with
+  <code>docker compose logs hub</code>.
+- <strong><code>--shm-size</code></strong> matters: Chromium crashes with Docker's default 64 MB <code>/dev/shm</code> (about 1 GB per slot).
+- <strong>Visible runs</strong> in a container are drawn on a virtual screen; you watch them in the live view and video. To see a
+  window on your own monitor, run an agent on your computer.
+- <strong>Your Chrome profile</strong> isn't available inside Docker: use saved logins.
+- <strong>Windows or macOS in Docker</strong> is not possible here (Windows containers need a Windows host; macOS may only run on
+  Apple hardware). Use agents on real Windows / Mac machines, or a grid.
+- <strong>Behind a TLS-inspecting proxy</strong>: <code>docker build --secret id=ca,src=/path/to/ca-bundle.crt -t autopilot .</code> (used
+  during the build only).</p>
+<h3 id="your-ai-subscription-inside-docker">Your AI subscription inside Docker</h3>
+<ol>
+<li><strong>Agents use the hub's AI</strong>, no setup: an agent without AI of its own sends its AI calls to the hub, which answers
+   with its provider.</li>
+<li><strong>The CLIs in the image</strong> (hub in Docker): build with <code>--build-arg AI_CLIS=1</code> (adds Node, Claude Code and the
+   Copilot CLI) and log in with a token instead of a browser:
+   - Claude: run <code>claude setup-token</code> once on your computer and pass <code>-e CLAUDE_CODE_OAUTH_TOKEN=...</code>.
+   - Copilot: a GitHub token allowed to use Copilot as <code>-e COPILOT_GITHUB_TOKEN=...</code>.
+   - Cursor: install its CLI in your own image layer and pass <code>-e CURSOR_API_KEY=...</code>.</li>
+</ol>
+<p>Or mount an existing Linux login: <code>-v ~/.claude:/root/.claude</code>.</p>
+<p>An API key or LiteLLM also works (Admin → Organisation AI, or <code>-e ANTHROPIC_API_KEY=...</code>).</p>
+<h2 id="hosting-the-hub-for-a-team">Hosting the hub for a team</h2>
+<ol>
+<li>A server or VM (Linux is simplest) with Docker, or Python as in Getting started.</li>
+<li><strong>HTTPS</strong>: <code>DOMAIN=autopilot.example.com docker compose --profile https up -d</code> puts Caddy in front of the hub with
+   an automatic Let's Encrypt certificate (the domain's DNS must point at the server; ports 80 and 443 open). Behind
+   your own proxy, forward to port 8000 and pass the WebSocket upgrade for <code>/ws/</code>.</li>
+<li>Set <code>AIAUTO_PUBLIC_URL=https://autopilot.example.com</code> (SSO redirects, links in Jira).</li>
+<li>Create the admin, then add people (Admin → Users) or connect SSO (Admin → Sign-in). Make projects per team.</li>
+<li>Give each agent its own token. Keep <code>AIAUTO_AUTH</code> on.</li>
+<li>Back up <code>/data</code> (database, <code>aiauto.key</code>, artifacts) regularly: see <a href="database.html#back-up-move-reset">Database</a>.</li>
+<li>Turn the practice pages off if you don't want them: <code>AIAUTO_DEMO_SITE=off</code>.</li>
+</ol><div class="pager"><span>← <a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></span><span><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

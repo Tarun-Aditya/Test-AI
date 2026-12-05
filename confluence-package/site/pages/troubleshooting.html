@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html" class=on>Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a></div><h1>Troubleshooting</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#installing-and-starting">Installing and starting</a></li><li style="margin-left:0px"><a href="#running-tests">Running tests</a></li><li style="margin-left:0px"><a href="#ai">AI</a></li><li style="margin-left:0px"><a href="#accounts-and-integrations">Accounts and integrations</a></li><li style="margin-left:0px"><a href="#getting-help">Getting help</a></li></ul></div><h2 id="installing-and-starting">Installing and starting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Python 3.11 or newer is needed</code></td>
+<td>Install Python from <a href="https://www.python.org/downloads/">python.org</a> (Windows: tick <em>Add python.exe to PATH</em>), open a new terminal, run setup again. Or point at one: <code>PYTHON=/path/to/python3.12 ./setup.sh</code></td>
+</tr>
+<tr>
+<td><code>./setup.sh: Permission denied</code></td>
+<td><code>chmod +x setup.sh start.sh</code>, or <code>bash setup.sh</code></td>
+</tr>
+<tr>
+<td>Windows: <code>running scripts is disabled</code> in PowerShell</td>
+<td>Use <code>setup.bat</code> / <code>start.bat</code> (they are not PowerShell scripts), or run them from Command Prompt</td>
+</tr>
+<tr>
+<td>Linux: the browser won't start, <code>missing dependencies</code> or <code>libnss3</code></td>
+<td><code>sudo .venv/bin/python -m playwright install-deps</code></td>
+</tr>
+<tr>
+<td><code>Address already in use</code> / port 8000 busy</td>
+<td>Another hub is running, or another program uses the port: <code>PORT=9000 ./start.sh</code> (Windows: <code>set PORT=9000</code> then <code>start.bat</code>)</td>
+</tr>
+<tr>
+<td>I lost the setup code</td>
+<td>It is printed every time the hub starts while there are no users: restart and look again. Or start with <code>AIAUTO_ADMIN_USER=admin AIAUTO_ADMIN_PASSWORD=&lt;10+ chars&gt;</code></td>
+</tr>
+<tr>
+<td>I forgot the admin password</td>
+<td>Stop the hub, then <code>python -c "from aiauto.db import DB; from aiauto.server.auth import hash_password; d=DB('aiauto.db'); u=d.user_get(username='admin'); d.user_update(u['id'], pw_hash=hash_password('new-password-here'))"</code></td>
+</tr>
+<tr>
+<td><code>python -m aiauto demo</code> says the database has accounts</td>
+<td>It won't mix the demo into your data. Use another file (<code>--db demo.db --artifacts demo_artifacts</code>, then start with <code>AIAUTO_DB=demo.db AIAUTO_ARTIFACTS=demo_artifacts</code>) or <code>--force</code></td>
+</tr>
+<tr>
+<td>Demo replays fail with "connection refused"</td>
+<td>The demo runs point at port 8000. Run the hub on 8000, or rebuild the demo with <code>--port &lt;yours&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="running-tests">Running tests</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Some sentences were not understood" for a paragraph</td>
+<td>Rewrite just that sentence with one action ("The user enters ...", "Click ..."), or turn AI on. Background sentences are left out on their own; only a sentence that asks for an action nothing recognised is reported</td>
+</tr>
+<tr>
+<td>The breakdown has <code>${base_url}</code> and "no value for base_url"</td>
+<td>The text says "the sign up page" but not where it is: set <code>base_url</code> under Test data to that page's address</td>
+</tr>
+<tr>
+<td>A check from my paragraph fails although the page looks right</td>
+<td>The paragraph's wording differs from the page's ("age must be between 18 and 99" vs "Age must be 18-99"). Edit the check to the exact text; the <em>Check the wording</em> note marks these</td>
+</tr>
+<tr>
+<td><code>Could not identify element for '...'</code></td>
+<td>The error lists the closest candidates. Name the element as it appears on the page (its label, button text or placeholder), add its kind (<code>the Search button</code>), or an ordinal (<code>the second ...</code>). Check the step's screenshot: is the element on screen yet? Add <code>Wait for "..." to appear</code> before it</td>
+</tr>
+<tr>
+<td><code>Ambiguous '...': N different elements match equally well</code></td>
+<td>Be more specific: an ordinal (<code>the first "Add to cart" button</code>), context (<code>the View button for order 1002</code>), or the element's own text. With AI configured, ties are settled by the AI</td>
+</tr>
+<tr>
+<td>A check fails but the text is visible in the screenshot</td>
+<td>Text that appears late: add <code>Wait for "..." to appear</code>, or raise the step timeout (Studio → Settings). For text in a hover menu, the hover is held for the checks that follow it, so check right after the hover</td>
+</tr>
+<tr>
+<td>Passes on one browser, fails on another</td>
+<td>Compare the two runs' step screenshots. Firefox and WebKit lay out some pages differently; Safari can't run more than one session at a time (<code>--slots 1</code>)</td>
+</tr>
+<tr>
+<td>Selenium can't find a driver</td>
+<td>Selenium Manager downloads drivers on first use: allow network access to its download hosts, or set <code>AIAUTO_CHROMEDRIVER</code> / <code>AIAUTO_EDGEDRIVER</code> / <code>AIAUTO_GECKODRIVER</code></td>
+</tr>
+<tr>
+<td>Safari: <code>Allow remote automation</code> / session not created</td>
+<td>Once on that Mac: <code>sudo safaridriver --enable</code> (and in Safari: Develop → Allow Remote Automation)</td>
+</tr>
+<tr>
+<td>Visible run on Linux server: <code>cannot open display</code></td>
+<td>There is no screen: run headless, run inside Docker (virtual screen included), or <code>xvfb-run -a python -m aiauto agent ...</code></td>
+</tr>
+<tr>
+<td>A site shows a bot check / CAPTCHA</td>
+<td>Many sites block cloud and data-centre browsers. Run the test from your own machine as an agent, visible, with your Chrome profile or a saved login. Autopilot does not try to get around bot detection</td>
+</tr>
+<tr>
+<td>Video missing</td>
+<td>Videos need <code>imageio-ffmpeg</code> (in <code>requirements.txt</code>); check <code>pip show imageio-ffmpeg</code>. Turned off in Studio → Settings?</td>
+</tr>
+<tr>
+<td>Runs stay <em>queued</em></td>
+<td>No machine with a free slot can take them: check Machines (is the agent online? does it support that engine?), or raise <code>--slots</code> / <code>AIAUTO_LOCAL_WORKERS</code></td>
+</tr>
+<tr>
+<td>Runs show <em>interrupted</em></td>
+<td>The hub or the agent stopped while they ran. Run them again</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai">AI</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The AI chip says <em>off</em></td>
+<td>Nothing is configured, or nothing answered. Admin → Organisation AI → Test connection shows why</td>
+</tr>
+<tr>
+<td>Claude Code / Cursor / Copilot is installed but not used</td>
+<td>It must be logged in for the user the hub runs as: run <code>claude</code> (or <code>cursor-agent login</code>, <code>copilot</code>) once in that account. Or set the path: <code>AIAUTO_CLAUDE_CLI=/path/to/claude</code></td>
+</tr>
+<tr>
+<td>Out of credits / rate limited</td>
+<td>Auto skips that provider for the session and tries the next. Tests still run on rules when none answers</td>
+</tr>
+<tr>
+<td>I want reproducible runs</td>
+<td><code>AIAUTO_DISABLE_LLM=1</code>, or untick AI in Studio</td>
+</tr>
+</tbody>
+</table>
+<h2 id="accounts-and-integrations">Accounts and integrations</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Missing X-Requested-With header</code> from a script</td>
+<td>Add <code>-H "X-Requested-With: autopilot"</code> to every POST / PUT / DELETE</td>
+</tr>
+<tr>
+<td><code>You are not a member of project '...'</code></td>
+<td>An admin adds you in Admin → Projects</td>
+</tr>
+<tr>
+<td>SSO redirects to the wrong address</td>
+<td>Set <code>AIAUTO_PUBLIC_URL</code> to the address people use, and register <code>&lt;that&gt;/api/auth/sso/callback</code> with the identity provider</td>
+</tr>
+<tr>
+<td><code>could not decrypt a stored secret</code> in the log</td>
+<td><code>AIAUTO_SECRET_KEY</code> changed or <code>aiauto.key</code> was replaced. Restore the old key, or enter the tokens again in Admin</td>
+</tr>
+<tr>
+<td>Jira / GitHub <code>401</code> on Test connection</td>
+<td>Jira Cloud wants your e-mail + an API token; Data Center wants a personal access token. GitHub's fine-grained token needs read access to Contents and Pull requests on that repository</td>
+</tr>
+</tbody>
+</table>
+<h2 id="getting-help">Getting help</h2>
+<p>Collect the hub's console output, the run's <code>report.html</code> (Runs → the run → Report → download), and the step
+screenshot of the failing step. Run the hub with <code>python -m aiauto -v server</code> for more detail.</p><div class="pager"><span>← <a href="development.html">Development and testing</a></span><span><a href="whats-new.html">What&#x27;s new</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

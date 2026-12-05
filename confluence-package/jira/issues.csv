@@ -1,0 +1,192 @@
+Issue Type,Summary,Description,Labels,Epic Name,Epic Link
+Epic,Write tests in plain English or by recording,"Testers describe a test as sentences or a business paragraph, or record it by clicking; Autopilot turns it into steps.",autopilot authoring,Writing tests,
+Story,English and business paragraphs become steps,"Sentences, step lists and free paragraphs are split into actions, targets and values by built-in rules (AI optional).
+
+h3. Acceptance criteria
+* The step kinds in the Reference can be written in English
+* A paragraph with a password lifts the password into masked data
+* Unparsed sentences are reported by name",autopilot authoring,,Writing tests
+Story,"Test data, secrets and iterations","`${name}` placeholders, secret values, and one run per data row with its own browser.
+
+h3. Acceptance criteria
+* Secrets are masked in live view, screenshots, video, reports and scripts
+* Iterations run in parallel and are grouped as one launch",autopilot authoring,,Writing tests
+Story,Editable step breakdown,"Review and edit what was understood before running; guided fields for API, mock, visual and accessibility steps.
+
+h3. Acceptance criteria
+* Edits survive until the text changes
+* Guided fields write the same JSON the API accepts",autopilot authoring,,Writing tests
+Story,Recorder that captures everything,"Click, type, select, hover that reveals something, drag and drop, upload, sliders, rich-text editors, keys, scrolling, dialogs, frames of any origin.
+
+h3. Acceptance criteria
+* Events are kept in the order they happened
+* Secrets typed while recording become masked data
+* Chrome Recorder JSON can be imported",autopilot authoring,,Writing tests
+Epic,"Run on Playwright and Selenium, any browser, any machine","One engine layer drives Playwright and Selenium with their native locators on real browsers, locally, on agents or on grids.",autopilot engine,Running tests,
+Story,Playwright and Selenium side by side,"Chromium, Chrome, Edge, Firefox, WebKit and Safari, visible or headless; both engines at once.
+
+h3. Acceptance criteria
+* A run can use both engines in parallel
+* Each engine uses its native locator strategies",autopilot engine,,Running tests
+Story,Hard pages,"Shadow roots (also closed), nested and cross-origin iframes, virtualised lists, dialogs, drag and drop, custom dropdowns, canvas with AI.
+
+h3. Acceptance criteria
+* Nested shadow roots and iframes in shadow roots work on both engines
+* Look-alike elements are never guessed silently",autopilot engine,,Running tests
+Story,"Live view, video and screenshots","Every element is framed in green while the run is live; each step has a screenshot; a video is kept.
+
+h3. Acceptance criteria
+* Secrets never appear in the live view or the video
+* A failed step gets a screenshot and a red frame",autopilot engine,,Running tests
+Story,"Pause, resume and step through","Hold a run before each step, let one step through, resume or stop.
+
+h3. Acceptance criteria
+* A stopped run keeps its report and video",autopilot engine,,Running tests
+Story,"Machines, agents and grids","Windows, macOS, Linux and Docker agents connect out to the hub with a token; cloud grids plug in.
+
+h3. Acceptance criteria
+* A run can target one machine, any free machine, several, or a pool
+* Agents work behind firewalls",autopilot engine,,Running tests
+Epic,"Replay scripts fast, repair them when the page changes",Stored native locators are replayed without AI; broken ones are repaired from the step's description; checks never heal.,autopilot replay,Replay and self-healing,
+Story,Script mode replay,"Replay uses the stored locators, then fallbacks, then re-finds by description, then a visual fallback, then fails clearly.
+
+h3. Acceptance criteria
+* Assertions never heal
+* A healed step is flagged and the new locators are saved in a new script",autopilot replay,,Replay and self-healing
+Story,Locator refresh,"When a stored semantic locator matched only loosely, it is replaced by a fresh, exact one.
+
+h3. Acceptance criteria
+* Playwright and Selenium agree on the element",autopilot replay,,Replay and self-healing
+Story,Check replay,"Replay a recording at once and mark every step that does not reproduce.
+
+h3. Acceptance criteria
+* Each failing step names its reason",autopilot replay,,Replay and self-healing
+Epic,Generated Playwright and Selenium scripts and exported projects,Every run and replay leaves plain scripts that need neither Autopilot nor AI.,autopilot scripts,Scripts that run on their own,
+Story,Standalone scripts,"test_playwright.py and test_selenium.py with one runtime file, report, video, screenshots and JUnit XML.
+
+h3. Acceptance criteria
+* A script runs when copied to another folder
+* Secrets are read from AIAUTO_SECRET_* variables",autopilot scripts,,Scripts that run on their own
+Story,Exported project,"A zip for CI with run.py, tests, data files, requirements and an env example.
+
+h3. Acceptance criteria
+* It runs with only Playwright or Selenium installed",autopilot scripts,,Scripts that run on their own
+Story,Robust element lookup in scripts,"Alternates, optional steps, custom dropdowns, shadow roots, and elements whose id is new on every load.
+
+h3. Acceptance criteria
+* A Selenium script finds a shadow-root element by its visible text when its id is gone",autopilot scripts,,Scripts that run on their own
+Epic,"API calls, network mocks, accessibility, visual checks, one-time passwords","Checks beyond clicking and typing, working in English, the editor, the API and the generated scripts.",autopilot steps,More kinds of steps,
+Story,API call steps,"Call an endpoint, check status, text and JSON, and save values for later steps.
+
+h3. Acceptance criteria
+* `${name}` of a saved value works in later steps",autopilot steps,,More kinds of steps
+Story,Network mocks and blocks,"Answer or block the page's fetch and XHR calls by URL.
+
+h3. Acceptance criteria
+* The newest rule for a URL wins
+* Clear removes all rules",autopilot steps,,More kinds of steps
+Story,Accessibility scan,"Built-in rules (names, labels, alt text, language, title, duplicate ids) at a chosen impact level.
+
+h3. Acceptance criteria
+* The failure lists each issue with its rule and element",autopilot steps,,More kinds of steps
+Story,Visual comparison,"Compare the page with a baseline picture within a tolerance; accept a change on purpose.
+
+h3. Acceptance criteria
+* The first run saves the baseline
+* A failure shows baseline, picture and difference",autopilot steps,,More kinds of steps
+Story,One-time passwords and inbox codes,"`${totp:seed}` and `${code:inbox}` in any value.
+
+h3. Acceptance criteria
+* The code is masked like the secret it comes from",autopilot steps,,More kinds of steps
+Epic,"Schedules, CI hooks, alerts and flaky-test detection","The hub starts runs by itself, tells people when they fail, and shows which tests cannot be trusted.",autopilot automation,Automation on the hub,
+Story,Scheduled runs,"Cron schedules per saved script with a next-run preview, the hub's time zone and a history of launches.
+
+h3. Acceptance criteria
+* A schedule fires once in its minute, even across a restart
+* A schedule that cannot start records why",autopilot automation,,Automation on the hub
+Story,CI hook URLs,"A private URL per script that a pipeline calls after a deploy.
+
+h3. Acceptance criteria
+* The secret is shown once
+* Optional data overrides in the call",autopilot automation,,Automation on the hub
+Story,Alerts,"Slack, Teams, webhook or email when a run fails, passes again, or always; try a channel before saving.
+
+h3. Acceptance criteria
+* A channel that is down never affects a run",autopilot automation,,Automation on the hub
+Story,Flaky-test detection,"Tests ranked by how unstable their recent results are.
+
+h3. Acceptance criteria
+* A test that broke and stayed broken is failing, not flaky",autopilot automation,,Automation on the hub
+Story,Baselines page,"View, delete and accept visual baselines.
+
+h3. Acceptance criteria
+* Accepting from a failed run updates the baseline",autopilot automation,,Automation on the hub
+Epic,The hub's web application,"Overview, Test design, Studio, Runs, Library, Saved logins, Automation, Machines and Admin.",autopilot web-app,Web app,
+Story,Studio,"Describe, break down, run live, edit, keep the script.
+
+h3. Acceptance criteria
+* Engine and machine can be chosen per run",autopilot web-app,,Web app
+Story,Runs and the run page,"Every run grouped by launch with report, video, scripts, data and replay.
+
+h3. Acceptance criteria
+* Replay on another engine, browser or machine",autopilot web-app,,Web app
+Story,Library,"Reusable scripts; upload, run, schedule.
+
+h3. Acceptance criteria
+* A script can be uploaded as script.json or a generated test file",autopilot web-app,,Web app
+Story,Getting started and accessibility,"A first-use checklist; keyboard-operable tabs and dialogs; dark theme; phone layout.
+
+h3. Acceptance criteria
+* No horizontal scrolling at phone width",autopilot web-app,,Web app
+Epic,"Autopilot in a side panel, as another mode of the server",The server's own engine drives the person's tab through a DevTools relay; runs appear on the hub.,autopilot extension,Chrome extension,
+Story,Run a scenario on the open tab,"Paste a scenario and run it; follows new tabs; frames and shadow roots work.
+
+h3. Acceptance criteria
+* The run appears on the hub with video and report",autopilot extension,,Chrome extension
+Story,"Record, check, fix and edit","Record a flow, check the replay, pick the right element for a failed step, edit and parameterise.
+
+h3. Acceptance criteria
+* Pause and undo while recording",autopilot extension,,Chrome extension
+Story,Safety and setup,"Allowed sites, risky-step prompts, the debugging-bar note, hub sign-in.
+
+h3. Acceptance criteria
+* The panel asks before running on an unallowed site",autopilot extension,,Chrome extension
+Epic,"Accounts, roles, SSO, projects, secrets","Admin, tester and viewer roles; OpenID Connect SSO; projects keep teams apart; each person's own AI; secrets masked everywhere.",autopilot security,Teams and security,
+Story,"Accounts, roles and SSO","Sign-in with roles; Okta, Entra ID, Google or Keycloak via OIDC.
+
+h3. Acceptance criteria
+* A viewer cannot change anything",autopilot security,,Teams and security
+Story,Projects,"Runs, scripts and saved logins per project.
+
+h3. Acceptance criteria
+* Another project's runs are invisible",autopilot security,,Teams and security
+Story,Secrets handling,"Masked in events, screenshots, video, reports and scripts; kept on the hub's vault or the agent's environment.
+
+h3. Acceptance criteria
+* No secret value appears in a hub file",autopilot security,,Teams and security
+Epic,"Trackers, code and test-management tools",Design test cases from a story and write results back.,autopilot integrations,Integrations,
+Story,Test design from a story,"Positive, negative and boundary cases from a Jira or Azure DevOps story, or a pasted one, plus its code.
+
+h3. Acceptance criteria
+* Cases link to runs and results",autopilot integrations,,Integrations
+Story,Write-back,"Results to Zephyr Scale, Xray, Azure DevOps and Jira (comment, transition, bugs).
+
+h3. Acceptance criteria
+* Each write-back is logged",autopilot integrations,,Integrations
+Story,"GitHub, local Git and Confluence","Read code and docs for context.
+
+h3. Acceptance criteria
+* Tokens are stored encrypted",autopilot integrations,,Integrations
+Epic,Run it anywhere; prove it works on every OS,"One computer, Docker, a team server, agents; CI on Windows, macOS and Linux.",autopilot ops,Deployment and quality,
+Story,Deployment modes,"start.sh / start.bat, Docker, team server with HTTPS, agents.
+
+h3. Acceptance criteria
+* One command per mode",autopilot ops,,Deployment and quality
+Story,Cross-platform CI,"Hub, agents, browser matrix, extension, new steps and the web app on Windows, macOS and Linux; real-site scenarios.
+
+h3. Acceptance criteria
+* All three systems green",autopilot ops,,Deployment and quality
+Story,Data and reporting,"SQLite with reporting views for SQL, spreadsheets and dashboards.
+
+h3. Acceptance criteria
+* Backup is a file copy",autopilot ops,,Deployment and quality

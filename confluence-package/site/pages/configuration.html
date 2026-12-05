@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration (environment variables) · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html" class=on>Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a> › <a href="reference.html">Reference: step types and run options</a></div><h1>Configuration (environment variables)</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#hub">Hub</a></li><li style="margin-left:0px"><a href="#accounts-and-security">Accounts and security</a></li><li style="margin-left:0px"><a href="#ai">AI</a></li><li style="margin-left:0px"><a href="#running-tests">Running tests</a></li><li style="margin-left:0px"><a href="#agents">Agents</a></li><li style="margin-left:0px"><a href="#generated-scripts-and-exported-projects">Generated scripts and exported projects</a></li></ul></div><p>Everything is set with environment variables (and the web app's Admin pages). Nothing needs a config file. Set a
+variable before starting the hub:</p>
+<pre><code class="language-bash">AIAUTO_LOCAL_WORKERS=4 ./start.sh                          # macOS / Linux, one start
+export AIAUTO_PUBLIC_URL=https://autopilot.example.com     # macOS / Linux, this terminal
+set AIAUTO_LOCAL_WORKERS=4                                 # Windows Command Prompt, this window
+$env:AIAUTO_LOCAL_WORKERS = &quot;4&quot;                            # Windows PowerShell, this window
+</code></pre>
+<p>In Docker, put them under <code>environment:</code> in <code>docker-compose.yml</code> or pass <code>-e NAME=value</code>.</p>
+<h2 id="hub">Hub</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AIAUTO_DB</code></td>
+<td><code>aiauto.db</code></td>
+<td>SQLite database file (<a href="database.html">Database</a>)</td>
+</tr>
+<tr>
+<td><code>AIAUTO_ARTIFACTS</code></td>
+<td><code>artifacts</code></td>
+<td>Folder for run folders (reports, videos, screenshots, scripts)</td>
+</tr>
+<tr>
+<td><code>AIAUTO_LOCAL_WORKERS</code></td>
+<td><code>2</code></td>
+<td>Tests the hub runs at the same time itself</td>
+</tr>
+<tr>
+<td><code>AIAUTO_LOCAL_NAME</code></td>
+<td><code>local</code></td>
+<td>Name of the hub's own runner in the machine list</td>
+</tr>
+<tr>
+<td><code>AIAUTO_DEMO_SITE</code></td>
+<td><code>on</code></td>
+<td>Serve the practice pages (<code>examples/</code>) at <code>/demo/</code>. <code>off</code> removes them</td>
+</tr>
+<tr>
+<td><code>AIAUTO_LIBRARY</code>, <code>AIAUTO_SESSIONS</code></td>
+<td><code>library</code>, <code>sessions</code></td>
+<td>Folders of an older version's file-based library and logins, imported once on start</td>
+</tr>
+</tbody>
+</table>
+<p>The port and address are command-line options: <code>python -m aiauto server --host 0.0.0.0 --port 8000</code>
+(<code>start.sh</code> / <code>start.bat</code> read <code>PORT</code>).</p>
+<h2 id="accounts-and-security">Accounts and security</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AIAUTO_AUTH</code></td>
+<td><code>on</code></td>
+<td><code>off</code> = single user, no sign-in (only on a machine nobody else can reach)</td>
+</tr>
+<tr>
+<td><code>AIAUTO_ADMIN_USER</code>, <code>AIAUTO_ADMIN_PASSWORD</code></td>
+<td>–</td>
+<td>Create this admin on first start instead of using the setup code (password ≥ 10 characters)</td>
+</tr>
+<tr>
+<td><code>AIAUTO_SESSION_HOURS</code></td>
+<td><code>168</code></td>
+<td>How long a sign-in lasts (7 days)</td>
+</tr>
+<tr>
+<td><code>AIAUTO_PUBLIC_URL</code></td>
+<td>–</td>
+<td>The hub's external URL, e.g. <code>https://autopilot.example.com</code>: used for SSO redirects and links in Jira comments and bugs</td>
+</tr>
+<tr>
+<td><code>AIAUTO_SECRET_KEY</code></td>
+<td>key file</td>
+<td>Key that encrypts stored secrets. Without it, a key is generated in <code>aiauto.key</code> next to the database. Changing it makes stored tokens unreadable</td>
+</tr>
+<tr>
+<td><code>AIAUTO_AGENT_TOKEN</code></td>
+<td>–</td>
+<td>A shared token every agent may present (per-machine tokens from Machines → Agent tokens are better)</td>
+</tr>
+</tbody>
+</table>
+<p>SSO (OpenID Connect issuer, client id and secret, allowed domains, default role) is set in <strong>Admin → Sign-in</strong>.</p>
+<h2 id="ai">AI</h2>
+<p>All optional: without AI the built-in rules and heuristics do the work. These can also be set in <strong>Admin →
+Organisation AI</strong> (stored in the database, keys encrypted); each person can set their own in <strong>My AI</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AIAUTO_AI_PROVIDER</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code> (try each below in order), <code>claude-code</code>, <code>cursor</code>, <code>copilot</code>, <code>anthropic</code>, <code>litellm</code></td>
+</tr>
+<tr>
+<td><code>AIAUTO_MODEL</code></td>
+<td><code>claude-opus-5-5</code></td>
+<td>Model for the chosen provider</td>
+</tr>
+<tr>
+<td><code>AIAUTO_EFFORT</code></td>
+<td><code>low</code></td>
+<td>Reasoning effort for parsing and tie-breaks (<code>low</code> is fast and enough)</td>
+</tr>
+<tr>
+<td><code>AIAUTO_AI_TIMEOUT</code></td>
+<td><code>180</code></td>
+<td>Seconds to wait for one AI answer</td>
+</tr>
+<tr>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td>–</td>
+<td>Anthropic API key</td>
+</tr>
+<tr>
+<td><code>AIAUTO_LITELLM_MODEL</code>, <code>AIAUTO_LITELLM_BASE</code>, <code>AIAUTO_LITELLM_KEY</code></td>
+<td>–</td>
+<td>Any model through LiteLLM (<code>pip install litellm</code>): model (<code>openai/gpt-4o</code>, <code>gemini/gemini-2.5-pro</code>, …), optional base URL (a gateway or proxy), key</td>
+</tr>
+<tr>
+<td><code>AIAUTO_CLAUDE_CLI</code>, <code>AIAUTO_CURSOR_CLI</code>, <code>AIAUTO_COPILOT_CLI</code></td>
+<td>on <code>PATH</code></td>
+<td>Path to the subscription CLI if it isn't on <code>PATH</code></td>
+</tr>
+<tr>
+<td><code>AIAUTO_DISABLE_LLM</code></td>
+<td>–</td>
+<td><code>1</code> = never use AI, whatever is configured (reproducible CI)</td>
+</tr>
+<tr>
+<td><code>CLAUDE_CODE_OAUTH_TOKEN</code>, <code>COPILOT_GITHUB_TOKEN</code>, <code>CURSOR_API_KEY</code></td>
+<td>–</td>
+<td>Log the subscription CLIs in without a browser (Docker; see <a href="machines.html#your-ai-subscription-inside-docker">Machines</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="running-tests">Running tests</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AIAUTO_NO_TEXT_SETTLE</code></td>
+<td><code>2.0</code></td>
+<td>Seconds a "does not contain" check waits for a late message</td>
+</tr>
+<tr>
+<td><code>AIAUTO_SECRET_&lt;KEY&gt;</code></td>
+<td>–</td>
+<td>A secret's value on the machine that runs it, e.g. <code>AIAUTO_SECRET_USER_PASSWORD</code> for <code>${user.password}</code></td>
+</tr>
+<tr>
+<td><code>AIAUTO_CHROME_BINARY</code></td>
+<td>Playwright's</td>
+<td>A specific Chromium / Chrome to use</td>
+</tr>
+<tr>
+<td><code>AIAUTO_CHROMEDRIVER</code></td>
+<td>Selenium Manager</td>
+<td>A specific chromedriver</td>
+</tr>
+<tr>
+<td><code>AIAUTO_GOOGLE_CHROME</code>, <code>AIAUTO_GOOGLE_CHROMEDRIVER</code></td>
+<td>found</td>
+<td>Google Chrome (as opposed to Chromium) and its driver</td>
+</tr>
+<tr>
+<td><code>AIAUTO_EDGE_BINARY</code>, <code>AIAUTO_EDGEDRIVER</code></td>
+<td>found</td>
+<td>Microsoft Edge and its driver</td>
+</tr>
+<tr>
+<td><code>AIAUTO_FIREFOX_BINARY</code>, <code>AIAUTO_GECKODRIVER</code></td>
+<td>found</td>
+<td>Firefox and geckodriver</td>
+</tr>
+</tbody>
+</table>
+<p>Per-run options (engine, browser, visible/headless, step timeout, video, screenshots, highlight, self-heal, dialogs,
+viewport, saved login, Chrome profile, …) are chosen in Studio or sent with the run (<code>config</code> in the API). They are
+the fields of <code>RunConfig</code> in <code>aiauto/models.py</code>.</p>
+<h2 id="agents">Agents</h2>
+<table>
+<thead>
+<tr>
+<th>Variable / option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--server</code> / <code>AIAUTO_SERVER</code></td>
+<td><code>http://localhost:8000</code></td>
+<td>The hub's URL</td>
+</tr>
+<tr>
+<td><code>--token</code> / <code>AIAUTO_AGENT_TOKEN</code></td>
+<td>–</td>
+<td>Agent token (Machines → Agent tokens)</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>the host name</td>
+<td>Name in the machine list</td>
+</tr>
+<tr>
+<td><code>--slots</code> / <code>AIAUTO_SLOTS</code></td>
+<td><code>1</code></td>
+<td>Tests this machine runs at the same time</td>
+</tr>
+<tr>
+<td><code>--out</code> / <code>AIAUTO_AGENT_ARTIFACTS</code></td>
+<td><code>agent_artifacts</code></td>
+<td>Local copies of run folders</td>
+</tr>
+</tbody>
+</table>
+<p>An agent uses its own logged-in AI CLI or <code>ANTHROPIC_API_KEY</code> if it has one, otherwise the hub answers its AI calls.</p>
+<h2 id="generated-scripts-and-exported-projects">Generated scripts and exported projects</h2>
+<p>Read by <code>test_playwright.py</code>, <code>test_selenium.py</code> and <code>run.py</code>, not by the hub:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BROWSER</code></td>
+<td><code>chromium</code>, <code>chrome</code>, <code>msedge</code>, <code>firefox</code>, <code>webkit</code>, <code>safari</code></td>
+</tr>
+<tr>
+<td><code>HEADLESS</code></td>
+<td><code>1</code> or <code>0</code></td>
+</tr>
+<tr>
+<td><code>RESULTS_DIR</code></td>
+<td>Where the report, video, screenshots, <code>summary.json</code> and <code>junit.xml</code> go</td>
+</tr>
+<tr>
+<td><code>STEP_TIMEOUT</code></td>
+<td>Per-step timeout in ms</td>
+</tr>
+<tr>
+<td><code>NO_VIDEO</code>, <code>HIGHLIGHT</code></td>
+<td><code>NO_VIDEO=1</code> skips the video; <code>HIGHLIGHT=0</code> hides the boxes</td>
+</tr>
+<tr>
+<td><code>REMOTE_URL</code>, <code>REMOTE_CAPS</code></td>
+<td>Run on a grid: Selenium hub URL or Playwright <code>ws://</code> endpoint; capabilities as JSON</td>
+</tr>
+<tr>
+<td><code>STORAGE_STATE</code>, <code>CHROME_PROFILE_DIR</code>, <code>CHROME_PROFILE_NAME</code></td>
+<td>Start signed in</td>
+</tr>
+<tr>
+<td><code>AIAUTO_SECRET_&lt;KEY&gt;</code></td>
+<td>Secret values (an exported project reads them from <code>.env</code>)</td>
+</tr>
+<tr>
+<td><code>AIAUTO_CHROME_BINARY</code>, <code>AIAUTO_CHROMEDRIVER</code></td>
+<td>A specific browser or driver</td>
+</tr>
+</tbody>
+</table><div class="pager"><span>← <a href="reference.html">Reference: step types and run options</a></span><span><a href="database.html">Database and reporting views</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

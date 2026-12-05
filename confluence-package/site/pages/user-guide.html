@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html" class=on>User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a> › <a href="variant-web-app.html">Variant 1: Web app (hub)</a></div><h1>User guide</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#the-pages">The pages</a></li><li style="margin-left:0px"><a href="#writing-tests">Writing tests</a></li><li style="margin-left:0px"><a href="#test-data-iterations-and-secrets">Test data, iterations and secrets</a></li><li style="margin-left:0px"><a href="#running-engines-browsers-machines-options">Running: engines, browsers, machines, options</a></li><li style="margin-left:0px"><a href="#reading-a-run">Reading a run</a></li><li style="margin-left:0px"><a href="#replay-self-healing-and-the-library">Replay, self-healing and the library</a></li><li style="margin-left:0px"><a href="#generated-scripts-and-exported-projects">Generated scripts and exported projects</a></li><li style="margin-left:0px"><a href="#logins-sso-and-browser-profiles">Logins, SSO and browser profiles</a></li><li style="margin-left:0px"><a href="#accounts-roles-and-projects">Accounts, roles and projects</a></li><li style="margin-left:0px"><a href="#how-elements-are-found">How elements are found</a></li><li style="margin-left:0px"><a href="#the-command-line">The command line</a></li></ul></div><p>How to use Autopilot day to day. New here? Start with <a href="getting-started.html">Getting started</a>.</p>
+<ul>
+<li><a href="#the-pages">The pages</a></li>
+<li><a href="#writing-tests">Writing tests</a></li>
+<li><a href="#test-data-iterations-and-secrets">Test data, iterations and secrets</a></li>
+<li><a href="#running-engines-browsers-machines-options">Running: engines, browsers, machines, options</a></li>
+<li><a href="#reading-a-run">Reading a run</a></li>
+<li><a href="#replay-self-healing-and-the-library">Replay, self-healing and the library</a></li>
+<li><a href="#generated-scripts-and-exported-projects">Generated scripts and exported projects</a></li>
+<li><a href="#logins-sso-and-browser-profiles">Logins, SSO and browser profiles</a></li>
+<li><a href="#accounts-roles-and-projects">Accounts, roles and projects</a></li>
+<li><a href="#how-elements-are-found">How elements are found</a></li>
+<li><a href="#the-command-line">The command line</a></li>
+</ul>
+<h2 id="the-pages">The pages</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overview</strong></td>
+<td>Pass rate, runs in progress with live progress, a 14-day trend, recent runs, coverage of each story. <em>Everyone / Mine</em> filter</td>
+</tr>
+<tr>
+<td><strong>Test design</strong></td>
+<td>Stories and bugs → test cases → runs → results back to your tools (<a href="integrations.html">Integrations</a>)</td>
+</tr>
+<tr>
+<td><strong>Studio</strong></td>
+<td>Write a test (or pick one from the library), set its data and options, run it and watch it live</td>
+</tr>
+<tr>
+<td><strong>Runs</strong></td>
+<td>Every run, grouped by launch, with filters. Open one for its steps, video, report, scripts, replay and export</td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td>Saved and uploaded scripts. Run them on any engine, browser or machine</td>
+</tr>
+<tr>
+<td><strong>Saved logins</strong></td>
+<td>Cookies and local storage a run can start with (skip the login, or SSO)</td>
+</tr>
+<tr>
+<td><strong>Machines</strong></td>
+<td>Computers and browser grids that run tests, their slots, and agent tokens</td>
+</tr>
+<tr>
+<td><strong>Admin</strong></td>
+<td>Organisation AI, integrations, sign-in (SSO), users, projects (admins only)</td>
+</tr>
+<tr>
+<td><strong>My AI</strong> (user menu)</td>
+<td>Your own AI subscription or key, used for your runs</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Overview" src="../assets/media/screens/overview.png" /></p>
+<p>The top bar always shows the project, engine, machine and visible/headless browser. Each run carries a badge:
+<strong>AI</strong> (the AI wrote the steps), <strong>Rules</strong> (the built-in parser did), <strong>Edited</strong> (you changed the steps) or <strong>Script</strong>
+(a replay).</p>
+<h2 id="writing-tests">Writing tests</h2>
+<p>Write the test the way you'd describe it to a colleague. Either free-form:</p>
+<pre><code>Go to ${base_url}/index.html, search for a ${product} and open the first ${brand} result.
+Add ${qty} of them to the cart, then go to the cart and make sure it shows ${brand}.
+</code></pre>
+<p>or one step per line:</p>
+<pre><code>Open https://www.saucedemo.com/
+Type &quot;standard_user&quot; into Username
+Type ${password} into Password
+Click Login
+Click the first &quot;Add to cart&quot; button
+Click the shopping cart link
+Verify page contains &quot;Your Cart&quot;
+</code></pre>
+<p><strong>Break down into steps</strong> shows how the text was understood: one row per step with the phrase it came from and the
+value it will use with your data. You can edit steps before running.</p>
+<p>What you can say:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigate</td>
+<td><code>Open &lt;url&gt;</code>, <code>Go back</code>, <code>Refresh</code>, <code>Switch to the new tab</code></td>
+</tr>
+<tr>
+<td>Click</td>
+<td><code>Click Login</code>, <code>Click the "Pay now" button</code>, <code>Double-click the row</code>, <code>Right-click the file</code></td>
+</tr>
+<tr>
+<td>Type</td>
+<td><code>Type "x" into Email</code>, <code>Enter ${password} in password</code>, <code>Append " more" to Notes</code>, <code>Press Enter</code></td>
+</tr>
+<tr>
+<td>Choose</td>
+<td><code>Select "India" from Country</code>, <code>Check Remember me</code>, <code>Uncheck checkbox 2</code>, <code>Upload "resume.txt" to Resume</code></td>
+</tr>
+<tr>
+<td>Pointer</td>
+<td><code>Hover over Products</code>, <code>Drag box A to box B</code>, <code>Scroll to the footer</code></td>
+</tr>
+<tr>
+<td>Which one</td>
+<td><code>the first / second / last ...</code>, <code>checkbox 1</code>, <code>the View button for order 1002</code>, <code>the first result containing "Logitech"</code></td>
+</tr>
+<tr>
+<td>Check</td>
+<td><code>Verify page contains "..."</code>, <code>I should see "..."</code>, <code>Verify "Delete" is visible</code>, <code>Verify the URL contains "/cart"</code>, <code>Verify the title is "..."</code></td>
+</tr>
+<tr>
+<td>Negative check</td>
+<td><code>Verify page does not contain "Error"</code>, <code>I should not see "Account created"</code>, <code>Verify the Username field does not contain "..."</code></td>
+</tr>
+<tr>
+<td>Dialogs</td>
+<td><code>Accept the next dialog</code>, <code>Dismiss the next dialog</code>, <code>Verify the dialog says "Are you sure?"</code></td>
+</tr>
+<tr>
+<td>Waiting</td>
+<td><code>Wait for "Hello World!" to appear</code>, <code>Wait 2 seconds</code>, <code>Pause 90 seconds for SSO login</code></td>
+</tr>
+<tr>
+<td>Optional</td>
+<td><code>Click Accept cookies if shown</code>: skipped when it isn't there</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-business-paragraph-instead-of-steps">A business paragraph instead of steps</h3>
+<p>You don't have to write steps. Paste the scenario the way an analyst writes it: third person, present tense, no quotes,
+several fields in one sentence, expected results in business words. <strong>Break down into steps</strong> splits it, with or
+without AI (the built-in rules handle this on their own):</p>
+<blockquote>
+<p>The visitor lands on the sign up page and enters a valid email address test.user@example.com, a username testuser, age 30
+and a password of at least 8 characters, then submits the registration form. The system should confirm that the account
+was created successfully.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What it understood</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>navigate</code> to <code>${base_url}</code>: the text names a page but gives no address, so you set <code>base_url</code> under Test data</td>
+</tr>
+<tr>
+<td>2–4</td>
+<td><code>type</code> <code>test.user@example.com</code> into Email, <code>testuser</code> into Username, <code>30</code> into Age</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>type</code> <code>${password}</code> into Password: the text only describes it, so a value is made up and <strong>masked</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>click</code> the submit button</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>assert_text</code> <code>account created</code>: "the system should confirm that the account was created successfully" becomes the short text the page shows</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="A business paragraph split into steps, with what to check before running" src="../assets/media/screens/paragraph-breakdown.png" /></p>
+<p>What it does with ordinary business writing:</p>
+<ul>
+<li><strong>Drops the framing.</strong> User stories ("As a customer I want to ..."), <code>Scenario:</code> / <code>Feature:</code> titles and other background
+  are left out and listed as <em>Left out as background</em>, so nothing disappears unseen.</li>
+<li><strong>Reads who does what.</strong> "The visitor lands on", "User opens", "I choose", "The administrator signs in", Given / When / Then
+  / And keywords, numbered lists and bullets. "At checkout the customer enters ..." works too.</li>
+<li><strong>Pulls values out of the sentence.</strong> <code>username alice and password secret</code>, <code>age 30</code>, <code>the shipping address 12 Main Street,
+  city Pune, zip code 411001 and phone number 9876543210</code>, <code>picks India as the country</code>, <code>the amount 500 and the payee name Asha</code>.
+  Known fields (email, username, password, name, age, phone, address, city, zip, country, date of birth, card number,
+  quantity, ...) and any "field value" pair are typed into the field with that name.</li>
+<li><strong>Turns expectations into checks.</strong> "should show 2 items", "greets the user with a welcome message for alice",
+  "the Laptops page is shown", "no account should be created" (a check that the success text is <em>not</em> there). Both
+  "the system should confirm that X" and "an error message stating X must be displayed" become a check for X.</li>
+<li><strong>Masks secrets by itself.</strong> A password, PIN, CVV or card number written into the text never stays in a step: it moves to
+  Test data as a masked <strong>Secret</strong> (<code>${password}</code>), so it is hidden in screenshots, videos, reports and generated scripts.
+  This holds whether the rules or the AI wrote the steps.</li>
+</ul>
+<p>What it can't know, it says instead of guessing. The <strong>Check before you run</strong> box lists:</p>
+<ul>
+<li>a page without an address ("lands on the sign up page"): fill in <code>base_url</code> (add the path if it isn't the home page);</li>
+<li>wording that was paraphrased ("an error message stating that age must be between 18 and 99": the page may say
+  "Age must be 18-99"): edit the check to the exact message;</li>
+<li>expectations that name no concrete text ("the product name should be displayed", "the balance should not be
+  negative"): <em>Not checked</em>, add the text the page should show;</li>
+<li>"signs in" with no credentials: it adds <code>${username}</code> and <code>${password}</code> steps and asks you for the values (a real login's
+  password is never invented), and a password that is only described ("at least 8 characters") gets a made-up one;</li>
+<li>an item in a list of fields it couldn't use ("a captcha"): <em>Not typed</em>.</li>
+</ul>
+<p>With <strong>AI</strong> on, the model reads the same paragraph (it is told how business wording works, and what not to invent), so
+looser or longer text works better; the notes, the masking of secrets and the review step are the same.</p>
+<p>Negative checks wait a moment (2 s, <code>AIAUTO_NO_TEXT_SETTLE</code>) so a late message still fails the step.
+Put values (text to type, choose, upload or check for) in quotes; element names need none (<code>Click Add to Cart</code>).
+<code>${name}</code> placeholders work with or without quotes. Apostrophes inside a word (<code>"Let's go"</code>, <code>O'Brien</code>) are fine.
+The table above is the step-by-step style. Business paragraphs work too (next section), with or without AI.</p>
+<h2 id="test-data-iterations-and-secrets">Test data, iterations and secrets</h2>
+<ul>
+<li><strong><code>${name}</code> is a placeholder</strong>, replaced by the value called <em>name</em> under <strong>Test data</strong>. Nested keys work:
+  <code>${user.email}</code>.</li>
+<li><strong>Single run</strong>: a key/value table (dotted keys for nesting) or JSON. <strong>Keys from test</strong> adds a row per placeholder.</li>
+<li><strong>Iterations</strong>: a grid where each enabled row is its own run with its own data and <strong>browser</strong>. Shared values apply
+  to every row. <strong>Columns from test</strong> adds a column per placeholder. <strong>Template (CSV)</strong> downloads the grid; <strong>Upload CSV
+  / JSON</strong> loads it back. In a CSV header, <code>password [secret]</code> (or <code>password*</code>) marks a secret column, and optional
+  <code>run</code> (yes/no) and <code>browser</code> columns set each row. In JSON: <code>{"rows": [{..., "__browser": "firefox"}, ...]}</code>.</li>
+<li>
+<p><strong>Secrets</strong> (lock icon, <code>{"value": "...", "sensitive": true}</code>, or <code>--sensitive key</code> on the CLI) are masked
+  everywhere: live view, screenshots and video (the field shows dots), reports, <code>data.json</code>, <code>script.json</code>, generated
+  scripts. The hub keeps the real values encrypted so <strong>Replay with the same data</strong> works. Scripts read them from
+  <code>AIAUTO_SECRET_&lt;KEY&gt;</code> (e.g. <code>AIAUTO_SECRET_USER_PASSWORD</code>). Secrets are never stored in your browser.
+<img alt="Iterations in Studio's Test data tab" src="../assets/media/screens/studio-iterations.png" /></p>
+</li>
+<li>
+<p>Leave the test name empty and it's named from what it does, with the run's values
+  (<code>Search "wireless mouse" → first Logitech result → Cart · #1 Logitech, qty 2</code>).</p>
+</li>
+</ul>
+<h2 id="running-engines-browsers-machines-options">Running: engines, browsers, machines, options</h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Engine</strong></td>
+<td>Playwright, Selenium, or <strong>Both</strong> (every run once per engine, side by side)</td>
+</tr>
+<tr>
+<td><strong>Browser</strong></td>
+<td>Chromium, Chrome, Edge, Firefox, WebKit (Playwright), Safari (Selenium on a Mac)</td>
+</tr>
+<tr>
+<td><strong>Visible or headless</strong></td>
+<td>Visible opens a real window on the machine that runs it (on a server, a virtual screen)</td>
+</tr>
+<tr>
+<td><strong>Machine</strong></td>
+<td>The hub (<code>local</code>), any agent or grid, several at once: <strong>Run on each</strong> or <strong>Share as pool</strong>, or <strong>Any free machine</strong></td>
+</tr>
+<tr>
+<td><strong>Options</strong> (Studio → Settings)</td>
+<td>Step timeout, video, full-page screenshots, highlight, self-heal, answer to dialogs, viewport, ambiguity policy</td>
+</tr>
+</tbody>
+</table>
+<p>One click can fan out: 3 iterations × 2 engines × 2 machines = 12 runs, in parallel as far as the machines' slots
+allow. The rest wait as <em>queued</em>.</p>
+<p><strong>Stop</strong> is on every queued or running run (and <strong>Stop all</strong>). A queued run leaves the queue; a running one stops
+after its current step, closes its browser, keeps its screenshots, video and report, and is marked <em>cancelled</em>.</p>
+<h2 id="reading-a-run">Reading a run</h2>
+<p>Open a run from <strong>Runs</strong> or <strong>Overview</strong>:</p>
+<ul>
+<li><strong>Overview</strong>: counts, then every step with its screenshot, the native locator, how it was found
+  (<code>element: heuristic / AI / script locator / fallback</code>), who wrote the step (<code>step: AI / rules / edited</code>), any dialog
+  it answered, and the error for a failed step.</li>
+<li><strong>Code &amp; files</strong>: the run folder: file tree, search, syntax-highlighted scripts.</li>
+<li><strong>Video</strong>, <strong>Report</strong> (a single HTML file with the screenshots and video embedded; share it as is).</li>
+<li><strong>Data &amp; config</strong>: the data used (secrets masked) and every option.</li>
+<li><strong>Replay</strong>, <strong>Export project</strong>, <strong>Save to library</strong>, <strong>Delete</strong>.</li>
+</ul>
+<p><img alt="A run's page" src="../assets/media/screens/run-overview.png" /></p>
+<p>The highlight boxes: dashed green <em>"Step N · click"</em> when the element is found, solid green <em>"✓ Step N · clicked"</em>
+after the action (this is what the step screenshot shows), red when it fails. They are overlays: they never change the
+page, its text or its locators.</p>
+<h2 id="replay-self-healing-and-the-library">Replay, self-healing and the library</h2>
+<p><strong>Replay</strong> runs the run's generated script in <strong>Script mode</strong>: no parsing, the stored native locators, so it is fast
+and needs no AI. Choose the same data (secrets included), edited or new JSON data, or Studio's data (every Iterations
+row, each with its browser), and any machine, engine, browser and visible/headless.</p>
+<p>If a stored locator no longer matches, <strong>self-healing</strong> tries the fallbacks, then finds the element again from the
+step's description, marks the step <em>self-healed</em> and writes a new script with the repaired locator. Turn it off in
+Replay to make broken locators fail instead.</p>
+<p><img alt="Replay options" src="../assets/media/screens/run-replay.png" /></p>
+<p><strong>Library</strong>: <strong>Save to library</strong> keeps a run's script under a name; you can also upload a <code>script.json</code> or generated
+<code>.py</code>. Library scripts run in Studio or from the API (<code>"library": "name"</code>).</p>
+<h2 id="generated-scripts-and-exported-projects">Generated scripts and exported projects</h2>
+<p>Every run writes <code>test_playwright.py</code>, <code>test_selenium.py</code> and <code>autopilot_runtime.py</code>: plain Playwright / Selenium code
+with native locators (<code>get_by_role</code>, <code>get_by_label</code>, <code>frame_locator</code>, … / <code>By.ID</code>, <code>By.LINK_TEXT</code>, <code>switch_to.frame</code>,
+<code>shadow_root</code>, …) and a small standalone runtime. No AI, no self-healing, no dependency on the hub. Running one gives
+the same output as a run in the app: highlight boxes, a screenshot per step, a video, <code>report.html</code>, <code>summary.json</code> and
+<code>junit.xml</code>.</p>
+<pre><code class="language-bash">python test_selenium.py new_data.json                   # other data; secrets from AIAUTO_SECRET_&lt;KEY&gt;
+RESULTS_DIR=out BROWSER=chrome HEADLESS=0 python test_playwright.py
+REMOTE_URL=http://grid:4444 REMOTE_CAPS='{&quot;platformName&quot;: &quot;Windows 11&quot;}' python test_selenium.py
+</code></pre>
+<p>Also honoured: <code>HIGHLIGHT=0</code>, <code>NO_VIDEO=1</code>, <code>STEP_TIMEOUT</code> (ms), <code>STORAGE_STATE</code>, <code>CHROME_PROFILE_DIR</code>.</p>
+<p><strong>Export project</strong> (run details) downloads a runnable project for the run, or for every iteration of its batch:
+the scripts and runtime, <code>config.json</code>, each iteration's data file, <code>.env.example</code> for the secrets, the original
+instructions, <code>run.sh</code> / <code>run.bat</code> and a README. <code>run.py</code> writes <code>results/iteration_N/</code> and a <code>results/index.html</code>
+linking them all.</p>
+<pre><code class="language-bash">cd my-test &amp;&amp; pip install -r requirements.txt &amp;&amp; python -m playwright install chromium
+cp .env.example .env            # fill in the masked secrets
+python run.py                   # every iteration with its recorded engine and browser
+python run.py --engine selenium --browser firefox --headed --only 2
+</code></pre>
+<p>Exported projects drop into any CI: they exit non-zero on failure and write JUnit XML.</p>
+<h2 id="logins-sso-and-browser-profiles">Logins, SSO and browser profiles</h2>
+<ul>
+<li><strong>Saved logins</strong> (cookies + local storage, Playwright <code>storage_state</code> format) work in both engines on any machine.
+  Capture one by running visible with <code>Pause 90 seconds for SSO login</code> and <em>Save session after run as</em>, or import a
+  <code>storage_state.json</code>. Later runs use <em>Start with saved session</em>. Saved logins are private to their owner.</li>
+<li><strong>Chrome profile</strong>: point at a user-data-dir (and profile name) on the machine that runs the test to reuse its saved
+  passwords and signed-in sites. Chrome must not already be open on that profile, and recent Chrome refuses to automate
+  its <em>default</em> profile folder, so make a dedicated automation profile.</li>
+</ul>
+<h2 id="accounts-roles-and-projects">Accounts, roles and projects</h2>
+<ul>
+<li><strong>Sign-in</strong>: built-in accounts and/or company SSO over OpenID Connect (Okta, Microsoft Entra ID, Google Workspace,
+  Keycloak, Auth0, …) under Admin → Sign-in. You can restrict SSO to e-mail domains and create accounts on first
+  sign-in, or only for people an admin added.</li>
+<li><strong>Roles</strong>: <strong>admin</strong> (users, sign-in, AI, integrations, machines, projects) · <strong>tester</strong> (create, run, replay, library,
+  their own saved logins) · <strong>viewer</strong> (runs, reports, videos; read-only). Changing someone's role or password, or
+  disabling them, signs them out at once.</li>
+<li><strong>Ownership</strong>: runs, library scripts and saved logins record who made them. Everyone in a project sees its runs; only
+  the owner or an admin can delete or stop them, and a replay reuses stored secrets only for the owner.</li>
+<li><strong>Projects</strong> keep each team's runs, reports, files, library, saved logins, designs and connections apart. Members
+  see their projects plus <strong>Default</strong>; admins see all. Switch at the top of the sidebar. Deleting a project moves its
+  work to Default. Machines, grids and the organisation AI are shared.</li>
+<li><strong>My AI</strong>: anyone can attach their own Claude, Copilot or Cursor subscription, or an API key; it's used for their
+  runs only, on whatever machine runs them.</li>
+</ul>
+<h2 id="how-elements-are-found">How elements are found</h2>
+<p>For each step that targets an element, at the moment it runs (see <a href="architecture.html#finding-the-element-for-a-step">Architecture</a>
+for the full picture):</p>
+<ol>
+<li><strong>Candidates</strong> come from the live page: Playwright's accessibility snapshot (real roles and names, through shadow
+   DOM and iframes) with a DOM walk for what has no role; for Selenium a DOM walk in one script call, refined with
+   Chrome's accessibility tree.</li>
+<li><strong>Ranking</strong> scores each on the step's words, the kind of element the step names, whether it fits the action,
+   exact names, context ("for order 1002") and ordinals ("the second").</li>
+<li>A <strong>tie</strong> goes to the next source, then to the AI if configured. Otherwise the step fails and lists the tied
+   elements: it never guesses silently (<code>on_ambiguous</code>, default <code>fail</code>).</li>
+<li><strong>Native locators</strong> are built and each is verified to find exactly that element; the best one plus two fallbacks are
+   kept, at least one of which Selenium can run.</li>
+</ol>
+<p>Handled: open and closed shadow roots at any depth, nested and cross-origin iframes, late and re-rendered elements,
+lazy and virtualised lists (scrolled and searched), custom-skinned selects and checkboxes, look-alike buttons with
+shuffled classes, labels laid out beside a field, non-breaking spaces, hovers that must stay held while a later check
+reads what they revealed, and native alerts (also on Safari). Canvas-only controls need AI (it finds them on a
+screenshot). Out of reach: browser plugins and native OS dialogs.</p>
+<p>Typical time to find an element: about 0.1 s on a normal page on the first run and 0.01–0.03 s on replay; about
+0.4–0.9 s on a very large page (9,000 DOM nodes).</p>
+<h2 id="the-command-line">The command line</h2>
+<pre><code class="language-bash">python -m aiauto run -f examples/shop_cart.txt --data examples/shop_data.json --engine selenium
+python -m aiauto run -f test.txt --sensitive user.password --headed --save-session corp-sso
+python -m aiauto replay artifacts/&lt;run&gt;/test_playwright.py --engine selenium --data new.json
+python -m aiauto parse &quot;Open example.com then click More information&quot;
+python -m aiauto server --port 8000
+python -m aiauto agent --server http://HUB:8000 --name my-laptop --token &lt;token&gt; --slots 2
+python -m aiauto demo
+</code></pre>
+<p><code>run</code> options: <code>--data</code> (file, inline JSON or <code>k=v;k2=v2</code>), <code>--sensitive KEY</code> (repeatable), <code>--engine</code>, <code>--browser</code>,
+<code>--headed</code>, <code>--no-video</code>, <code>--full-page</code>, <code>--no-llm</code>, <code>--timeout</code> (ms), <code>--dialogs accept|dismiss</code>, <code>--profile-dir</code>,
+<code>--profile-name</code>, <code>--session</code>, <code>--save-session</code>, <code>--out</code>. <code>replay</code> adds <code>--no-heal</code>. Run folders go to <code>./artifacts</code>.</p><div class="pager"><span>← <a href="variant-web-app.html">Variant 1: Web app (hub)</a></span><span><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

@@ -1,0 +1,383 @@
+<ac:structured-macro ac:name="toc"><ac:parameter ac:name="minLevel">2</ac:parameter><ac:parameter ac:name="maxLevel">3</ac:parameter></ac:structured-macro><p>Everything the web app does goes through this REST API, so CI pipelines and scripts can do the same: start runs,
+wait for them, fetch reports. The hub also serves interactive docs at <strong><code>/docs</code></strong> (Swagger UI) and the OpenAPI
+schema at <code>/openapi.json</code>.</p>
+<ul>
+<li><a href="#signing-in-from-a-script">Signing in from a script</a></li>
+<li><a href="#example-run-a-test-from-ci-and-fail-the-build-if-it-fails">Example: run a test from CI and fail the build if it fails</a></li>
+<li><a href="#endpoints">Endpoints</a></li>
+<li><a href="#live-events">Live events</a></li>
+</ul>
+<h2 id="signing-in-from-a-script">Signing in from a script</h2>
+<p>With accounts on (the default), sign in once and keep the cookie:</p>
+<ac:structured-macro ac:name="code"><ac:parameter ac:name="language">bash</ac:parameter><ac:plain-text-body><![CDATA[curl -c jar -H "X-Requested-With: autopilot" -H "Content-Type: application/json" \
+     -d '{"username":"ci-bot","password":"..."}' http://localhost:8000/api/auth/login
+curl -b jar http://localhost:8000/api/runs]]></ac:plain-text-body></ac:structured-macro>
+<ul>
+<li>Every request that changes something (<code>POST</code>, <code>PUT</code>, <code>DELETE</code>) needs the header <strong><code>X-Requested-With: autopilot</code></strong>.</li>
+<li>To work in a project other than Default, send <strong><code>X-Project: &lt;key&gt;</code></strong> (or <code>?project=&lt;key&gt;</code>).</li>
+<li>Give CI its own account with the <strong>tester</strong> role (Admin → Users).</li>
+<li>With <code>AIAUTO_AUTH=off</code> no sign-in is needed (the header is still required on writes).</li>
+</ul>
+<h2 id="example-run-a-test-from-ci-and-fail-the-build-if-it-fails">Example: run a test from CI and fail the build if it fails</h2>
+<ac:structured-macro ac:name="code"><ac:parameter ac:name="language">python</ac:parameter><ac:plain-text-body><![CDATA[import sys, time, httpx
+
+HUB, USER, PASSWORD = "https://autopilot.example.com", "ci-bot", "..."
+c = httpx.Client(base_url=HUB, timeout=60, headers={"X-Requested-With": "autopilot", "X-Project": "shop"})
+c.post("/api/auth/login", json={"username": USER, "password": PASSWORD}).raise_for_status()
+
+# a library script, on both engines, on any free machine
+ids = c.post("/api/runs", json={"library": "shop-cart", "engines": ["playwright", "selenium"], "agent": "any",
+                                "config": {"headless": True}}).json()["run_ids"]
+while True:
+    runs = [c.get(f"/api/runs/{i}").json() for i in ids]
+    if not any(r["live"] for r in runs):
+        break
+    time.sleep(5)
+for r in runs:
+    print(r["status"], r["test_name"], f"{HUB}/artifacts/{r['run_id']}/report.html")
+sys.exit(0 if all(r["status"] == "passed" for r in runs) else 1)]]></ac:plain-text-body></ac:structured-macro>
+<p>Or skip the hub in CI: export the project once (run details → Export project), commit it, and run
+<code>python run.py</code> in the pipeline. It writes JUnit XML to <code>results/</code>.</p>
+<h2 id="endpoints">Endpoints</h2>
+<h3 id="runs">Runs</h3>
+<table>
+<thead>
+<tr>
+<th>Method &amp; path</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/runs</code></td>
+<td>Start runs. Body: one of <code>text</code> (plain English), <code>steps</code> (edited steps), <code>library</code> (a library script's name) or <code>replay_run_id</code>; plus <code>name</code>, <code>data</code> (object, JSON string or <code>k=v;k2=v2</code>), <code>sensitive</code> (keys), <code>iterations</code> (<code>[{data, browser, engine, label}]</code>), <code>config</code> (run options, see <code>RunConfig</code>), <code>agent</code> (<code>"local"</code>, <code>"any"</code>, a machine name or a list), <code>spread</code> (<code>each</code> or <code>pool</code>), <code>engines</code> (<code>["playwright", "selenium"]</code>), <code>reuse_secrets</code>. Returns <code>{run_ids, batch_id, ...}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/parse</code></td>
+<td>English → steps without running: <code>{text, data, sensitive, use_llm}</code>. Returns <code>test</code> (steps, and <code>data</code> / <code>sensitive</code> including values lifted out of the text, such as a masked <code>password</code>), <code>parser</code> (<code>rules</code> or <code>llm:…</code>), <code>unparsed</code> (sentences nothing understood), <code>ignored</code> (background sentences left out), <code>notes</code> (things to check) and <code>data_added</code></td>
+</tr>
+<tr>
+<td><code>POST /api/ext/bridge</code> · <code>WS /ws/ext</code> · <code>POST /api/ext/session</code> · <code>WS /cdp/{token}</code></td>
+<td>The Chrome extension as a browser: it asks for a link, connects its WebSocket, and a session gives a DevTools endpoint for one tab. <code>POST /api/runs</code> with <code>ext_session</code> and <code>start_url</code> then runs a scenario in that tab with the server's engine</td>
+</tr>
+<tr>
+<td><code>GET /api/ext/replay/run/{id}</code> · <code>GET /api/ext/replay/library/{name}</code></td>
+<td>A past run's or a saved script's steps for the extension to replay; <code>needs</code> lists secrets it must be given (a run's owner gets them back from the vault)</td>
+</tr>
+<tr>
+<td><code>POST /api/runs/{id}/control</code></td>
+<td>Pause a running test before its next step, resume it, or let one step through: <code>{action: "pause" \| "resume" \| "step"}</code>. <code>config.start_paused</code> starts a run held</td>
+</tr>
+<tr>
+<td><code>POST /api/record/step-from-element</code></td>
+<td>A step plus the element the person picked on the page → the step with that element's locators (the panel's "Pick the right element")</td>
+</tr>
+<tr>
+<td><code>POST /api/record/compile</code></td>
+<td>Recorder events from the Chrome extension → steps (stored locators, secrets lifted): <code>{events, name, data, sensitive}</code> → <code>{test, notes}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/record/import-chrome</code></td>
+<td>A Chrome DevTools Recorder JSON export → the same steps: <code>{recording, name}</code> → <code>{test, notes}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/library</code></td>
+<td>Save a test to the library: <code>{name, test}</code> (secret values are not stored)</td>
+</tr>
+<tr>
+<td><code>GET /api/runs</code></td>
+<td>Run list, newest first. Query: <code>limit</code>, <code>status</code>, <code>q</code> (search), <code>mine</code></td>
+</tr>
+<tr>
+<td><code>GET /api/runs/{id}</code></td>
+<td>One run: steps, data (secrets masked), config, batch, <code>live</code>, <code>has_secrets</code></td>
+</tr>
+<tr>
+<td><code>GET /api/stats</code></td>
+<td>Overview numbers: totals, pass/fail, in progress, average time, 14-day trend</td>
+</tr>
+<tr>
+<td><code>POST /api/runs/{id}/cancel</code></td>
+<td>Stop one run</td>
+</tr>
+<tr>
+<td><code>POST /api/runs/cancel</code></td>
+<td>Stop several: <code>{run_ids: [...]}</code> or <code>{batch_id}</code></td>
+</tr>
+<tr>
+<td><code>DELETE /api/runs/{id}</code></td>
+<td>Delete a run and its folder (owner or admin)</td>
+</tr>
+<tr>
+<td><code>GET /api/runs/{id}/files</code></td>
+<td>The run folder's file tree</td>
+</tr>
+<tr>
+<td><code>GET /artifacts/{id}/{path}</code></td>
+<td>Any file of a run: <code>report.html</code>, <code>video.webm</code>, <code>screenshots/…</code>, <code>test_playwright.py</code>, <code>summary.json</code></td>
+</tr>
+<tr>
+<td><code>GET /api/runs/{id}/script</code></td>
+<td>The run's <code>script.json</code></td>
+</tr>
+<tr>
+<td><code>GET /api/runs/{id}/export</code></td>
+<td>Runnable project zip (the run, or every iteration of its batch)</td>
+</tr>
+<tr>
+<td><code>GET /api/runs/{id}/download</code></td>
+<td>The raw run folder as a zip</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schedules-ci-hooks-notifications-flaky-tests">Schedules, CI hooks, notifications, flaky tests</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET/PUT /api/schedules</code>, <code>DELETE /api/schedules/{id}</code></td>
+<td>Run a library script on a cron schedule. Body: <code>{library, cron, name, enabled, data, config, agent, engines}</code>. <code>cron</code> is five fields (<code>30 2 * * *</code>, <code>*/15 9-17 * * mon-fri</code>) or <code>@daily</code>/<code>@hourly</code>/<code>@weekly</code>; the hub's clock decides</td>
+</tr>
+<tr>
+<td><code>POST /api/schedules/{id}/run</code></td>
+<td>Run a schedule now</td>
+</tr>
+<tr>
+<td><code>GET /api/schedules/preview?cron=...&amp;count=5</code></td>
+<td>The next times a cron expression fires</td>
+</tr>
+<tr>
+<td><code>GET/POST /api/hooks</code>, <code>DELETE /api/hooks/{id}</code></td>
+<td>CI hooks. <code>POST /api/hooks</code> <code>{library, data, config}</code> returns a <code>url</code> once; <strong><code>POST /api/hooks/run/{token}</code></strong> (no sign-in, the token is the credential) starts that script. A JSON body <code>{"data": {...}}</code> overrides data for that run</td>
+</tr>
+<tr>
+<td><code>GET/PUT /api/notifications</code>, <code>DELETE /api/notifications/{id}</code>, <code>POST /api/notifications/{id}/test</code></td>
+<td>Channels told when a run finishes (admin). <code>{kind: slack\|teams\|webhook\|email, url\|to, on: failed\|always\|recovered, project}</code>. Email uses <code>AIAUTO_SMTP_HOST/PORT/USER/PASSWORD/FROM</code>; <code>AIAUTO_PUBLIC_URL</code> puts a link to the run in the message</td>
+</tr>
+<tr>
+<td><code>POST /api/notifications/test</code></td>
+<td>Try a channel (same body) without saving it</td>
+</tr>
+<tr>
+<td><code>GET /api/baselines</code>, <code>GET /api/baselines/{test}/{name}.png</code>, <code>DELETE /api/baselines/{test}/{name}</code></td>
+<td>Saved baseline pictures of visual checks</td>
+</tr>
+<tr>
+<td><code>GET /api/runs/{id}/visual</code></td>
+<td>A run's visual checks: its picture, the baseline and the difference</td>
+</tr>
+<tr>
+<td><code>POST /api/baselines/approve</code></td>
+<td><code>{run_id, name}</code>: the run's picture becomes the baseline</td>
+</tr>
+<tr>
+<td><code>GET /api/flaky?window=20&amp;only=true</code></td>
+<td>Tests ranked by how unstable their recent results are (<code>flaky</code>, <code>pass_rate</code>, <code>flips</code>, <code>history</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="library-and-saved-logins">Library and saved logins</h3>
+<table>
+<thead>
+<tr>
+<th>Method &amp; path</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/library</code> · <code>GET /api/library/{name}</code> · <code>DELETE /api/library/{name}</code></td>
+<td>List, read, delete scripts</td>
+</tr>
+<tr>
+<td><code>POST /api/library/from-run</code></td>
+<td>Save a run's script: <code>{run_id, name}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/library/upload</code></td>
+<td>Upload a <code>script.json</code> or generated <code>.py</code> (multipart: <code>file</code>, <code>name</code>)</td>
+</tr>
+<tr>
+<td><code>GET /api/sessions</code> · <code>POST /api/sessions/{name}</code> · <code>DELETE /api/sessions/{name}</code></td>
+<td>Saved logins; upload a <code>storage_state.json</code> (multipart <code>file</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-design-and-integrations">Test design and integrations</h3>
+<table>
+<thead>
+<tr>
+<th>Method &amp; path</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/integrations/catalog</code></td>
+<td>Every supported tool and its settings</td>
+</tr>
+<tr>
+<td><code>GET /api/connections</code> · <code>PUT/DELETE /api/connections/{kind}</code> · <code>POST /api/connections/{kind}/test</code></td>
+<td>The project's tool connections (<code>{settings, secrets}</code>; secrets come back masked)</td>
+</tr>
+<tr>
+<td><code>GET /api/requirements?q=</code> · <code>GET /api/requirements/{key}</code></td>
+<td>Search the tracker; one story's context pack</td>
+</tr>
+<tr>
+<td><code>POST /api/designs</code></td>
+<td>Design test cases: <code>{issue_key}</code> from the tracker, or <code>{story: {text, title, key, type, notes}}</code> pasted; <code>use_ai</code></td>
+</tr>
+<tr>
+<td><code>GET /api/designs</code> · <code>GET/PUT/DELETE /api/designs/{id}</code></td>
+<td>List, read, edit cases, delete</td>
+</tr>
+<tr>
+<td><code>POST /api/designs/{id}/status</code></td>
+<td>Approve / reject / draft cases: <code>{case_ids, status}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/designs/{id}/run</code></td>
+<td>Run the approved cases: <code>{base_url, case_ids, data, sensitive, config, agent, engines}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/designs/{id}/push</code> · <code>/publish</code> · <code>/link</code> · <code>/refresh</code> · <code>PUT /settings</code></td>
+<td>Push cases to the test tool, publish results, link to a tracker key, re-check the story, auto-send results</td>
+</tr>
+<tr>
+<td><code>GET /api/designs/{id}/runs</code> · <code>/log</code> · <code>GET /api/sync-log</code></td>
+<td>Runs per case; what was sent to the tools</td>
+</tr>
+</tbody>
+</table>
+<h3 id="accounts-projects-machines-ai-admin-unless-noted">Accounts, projects, machines, AI (admin unless noted)</h3>
+<table>
+<thead>
+<tr>
+<th>Method &amp; path</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/auth/login</code> · <code>/logout</code> · <code>GET /api/auth/me</code></td>
+<td>Sign in and out (anyone); who am I</td>
+</tr>
+<tr>
+<td><code>POST /api/auth/setup</code></td>
+<td>Create the first admin with the setup code</td>
+</tr>
+<tr>
+<td><code>POST /api/me/password</code> · <code>GET/PUT /api/me/ai</code> · <code>POST /api/me/ai/test</code></td>
+<td>Your password and <strong>My AI</strong> (anyone signed in)</td>
+</tr>
+<tr>
+<td><code>GET/POST /api/users</code> · <code>PUT/DELETE /api/users/{id}</code></td>
+<td>Users: <code>{username, name, email, role, password, disabled}</code></td>
+</tr>
+<tr>
+<td><code>GET/PUT /api/auth/sso-config</code> · <code>GET /api/auth/sso/start</code> · <code>/callback</code></td>
+<td>SSO settings and the OpenID Connect flow</td>
+</tr>
+<tr>
+<td><code>GET /api/projects</code> · <code>PUT/DELETE /api/projects/{key}</code></td>
+<td>Projects: <code>{name, description, members: [usernames]}</code></td>
+</tr>
+<tr>
+<td><code>GET /api/agents</code> · <code>DELETE /api/agents/{name}</code></td>
+<td>Machines; forget one</td>
+</tr>
+<tr>
+<td><code>GET/POST /api/agent-tokens</code> · <code>DELETE /api/agent-tokens/{id}</code></td>
+<td>Per-machine agent tokens (shown once)</td>
+</tr>
+<tr>
+<td><code>GET /api/grids</code> · <code>PUT/DELETE /api/grids/{name}</code></td>
+<td>Remote browser grids: <code>{url, engine, browser, caps, slots}</code></td>
+</tr>
+<tr>
+<td><code>GET/PUT /api/ai</code> · <code>POST /api/ai/test</code></td>
+<td>Organisation AI</td>
+</tr>
+<tr>
+<td><code>GET /api/health</code></td>
+<td>Up? (anyone)</td>
+</tr>
+</tbody>
+</table>
+<p>Agents use <code>WS /ws/agent</code>, <code>POST /api/agents/upload/{run_id}</code> and <code>POST /api/ai/call</code> with their token; see
+<ac:link ac:anchor="machines-the-hub-agents-and-grids"><ri:page ri:content-title="Architecture: how it works"/><ac:link-body>Architecture → Machines</ac:link-body></ac:link>.</p>
+<h2 id="live-events">Live events</h2>
+<p><code>WS /ws/ui</code> streams what the web app shows live, filtered to the projects you can see. Each message is JSON with a
+<code>type</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>When</th>
+<th>Main fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_started</code></td>
+<td>A run opened its browser</td>
+<td><code>run_id</code>, <code>total</code>, <code>agent</code>, <code>engine</code></td>
+</tr>
+<tr>
+<td><code>step_started</code></td>
+<td>A step begins</td>
+<td><code>run_id</code>, <code>index</code>, <code>raw</code>, <code>action</code>, <code>target</code>, <code>value</code> (masked)</td>
+</tr>
+<tr>
+<td><code>step_finished</code></td>
+<td>A step ends</td>
+<td><code>run_id</code>, <code>index</code>, <code>status</code>, <code>locator</code>, <code>error</code>, <code>screenshot</code>, <code>duration_ms</code>, <code>healed</code>, <code>picked_by</code></td>
+</tr>
+<tr>
+<td><code>step_shot</code></td>
+<td>The step's screenshot (streamed, not stored)</td>
+<td><code>run_id</code>, <code>index</code>, image data</td>
+</tr>
+<tr>
+<td><code>live_frame</code></td>
+<td>A frame of the browser (streamed, not stored)</td>
+<td><code>run_id</code>, image data</td>
+</tr>
+<tr>
+<td><code>healing</code></td>
+<td>A stored locator broke and is being repaired</td>
+<td><code>run_id</code>, <code>index</code></td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td>A manual pause (e.g. SSO login)</td>
+<td><code>run_id</code>, seconds</td>
+</tr>
+<tr>
+<td><code>run_finished</code></td>
+<td>Done</td>
+<td><code>run_id</code>, <code>status</code>, <code>error</code></td>
+</tr>
+<tr>
+<td><code>runs_changed</code>, <code>agents_changed</code>, <code>session_saved</code>, <code>ai_changed</code></td>
+<td>Lists to refresh</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ac:structured-macro ac:name="code"><ac:parameter ac:name="language">python</ac:parameter><ac:plain-text-body><![CDATA[import asyncio, json, websockets
+
+async def watch():
+    async with websockets.connect("ws://localhost:8000/ws/ui") as ws:     # add the sign-in cookie with accounts on
+        async for msg in ws:
+            ev = json.loads(msg)
+            if ev["type"] in ("step_finished", "run_finished"):
+                print(ev["type"], ev.get("run_id"), ev.get("index"), ev.get("status"))
+
+asyncio.run(watch())]]></ac:plain-text-body></ac:structured-macro>

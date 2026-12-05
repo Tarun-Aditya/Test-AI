@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference: step types and run options · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html" class=on>Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a></div><h1>Reference: step types and run options</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#step-types">Step types</a></li><li style="margin-left:0px"><a href="#data-in-steps">Data in steps</a></li><li style="margin-left:0px"><a href="#engines-and-browsers">Engines and browsers</a></li><li style="margin-left:0px"><a href="#run-options">Run options</a></li><li style="margin-left:0px"><a href="#where-each-option-lives">Where each option lives</a></li></ul></div><p><em>Generated from the code (<code>aiauto/models.py</code>) by <code>tools/confluence_package/build.py</code>: the lists below are always the ones the product has.</em></p>
+<h2 id="step-types">Step types</h2>
+<p>Every step is one of these actions. In English, write the sentence; in the editor and the API, set <code>action</code>, <code>target</code> (the element, in words, or an address) and <code>value</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+<th>Example in English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>navigate</code></td>
+<td>–</td>
+<td>Open https://example.com/login</td>
+</tr>
+<tr>
+<td><code>click</code></td>
+<td>–</td>
+<td>Click Sign in</td>
+</tr>
+<tr>
+<td><code>double_click</code></td>
+<td>–</td>
+<td>Double-click the row Invoice 42</td>
+</tr>
+<tr>
+<td><code>right_click</code></td>
+<td>–</td>
+<td>Right-click the file report.pdf</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>clear + fill</td>
+<td>Type "${user.email}" into Email</td>
+</tr>
+<tr>
+<td><code>append</code></td>
+<td>type without clearing</td>
+<td>Append " (copy)" to Name</td>
+</tr>
+<tr>
+<td><code>press</code></td>
+<td>keyboard key, e.g. Enter</td>
+<td>Press Enter</td>
+</tr>
+<tr>
+<td><code>hover</code></td>
+<td>–</td>
+<td>Hover over Products</td>
+</tr>
+<tr>
+<td><code>select</code></td>
+<td>&lt;select&gt; option (value may be "A/B" for multi-select)</td>
+<td>Select "India" from Country</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>–</td>
+<td>Check Remember me</td>
+</tr>
+<tr>
+<td><code>uncheck</code></td>
+<td>–</td>
+<td>Uncheck Newsletter</td>
+</tr>
+<tr>
+<td><code>drag</code></td>
+<td>target = source element, value = destination element description</td>
+<td>Drag the card Todo to the column Done</td>
+</tr>
+<tr>
+<td><code>scroll</code></td>
+<td>–</td>
+<td>Scroll down 600</td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td>seconds, or until target visible</td>
+<td>Wait for 3 seconds · Wait until the spinner disappears</td>
+</tr>
+<tr>
+<td><code>pause</code></td>
+<td>headed runs: give a human N seconds (e.g. SSO / MFA login)</td>
+<td>Pause 90 seconds for SSO login</td>
+</tr>
+<tr>
+<td><code>assert_text</code></td>
+<td>page / element contains text</td>
+<td>Verify the page shows "Welcome"</td>
+</tr>
+<tr>
+<td><code>assert_no_text</code></td>
+<td>page / element does NOT contain text (stays absent while the page settles)</td>
+<td>Verify the page does not show "Error"</td>
+</tr>
+<tr>
+<td><code>assert_visible</code></td>
+<td>–</td>
+<td>Verify the Checkout button is visible</td>
+</tr>
+<tr>
+<td><code>assert_url</code></td>
+<td>–</td>
+<td>Verify the URL contains "/cart"</td>
+</tr>
+<tr>
+<td><code>assert_title</code></td>
+<td>–</td>
+<td>Verify the title contains "Cart"</td>
+</tr>
+<tr>
+<td><code>assert_dialog</code></td>
+<td>last alert/confirm/prompt text contains value</td>
+<td>Verify the alert says "Saved"</td>
+</tr>
+<tr>
+<td><code>dialog</code></td>
+<td>value accept/dismiss  -&gt; policy for the next dialogs</td>
+<td>Accept the next alert</td>
+</tr>
+<tr>
+<td><code>screenshot</code></td>
+<td>–</td>
+<td>Take a screenshot named cart</td>
+</tr>
+<tr>
+<td><code>back</code></td>
+<td>–</td>
+<td>Go back</td>
+</tr>
+<tr>
+<td><code>refresh</code></td>
+<td>–</td>
+<td>Refresh the page</td>
+</tr>
+<tr>
+<td><code>upload</code></td>
+<td>–</td>
+<td>Upload "cv.pdf" to Resume</td>
+</tr>
+<tr>
+<td><code>switch_tab</code></td>
+<td>value: index (0 = first) or "last"</td>
+<td>Switch to the new tab</td>
+</tr>
+<tr>
+<td><code>assert_visual</code></td>
+<td>the page looks like its baseline screenshot; value: name[:tolerance%]</td>
+<td>Verify the page looks the same as home within 0.5%</td>
+</tr>
+<tr>
+<td><code>assert_accessible</code></td>
+<td>no accessibility issues at or above the level in value (default serious)</td>
+<td>Verify the page has no serious accessibility issues</td>
+</tr>
+<tr>
+<td><code>api</code></td>
+<td>target "GET https://..."; value: JSON {headers, body, expect_status, expect_contains, expect_json, save}</td>
+<td>Call GET /api/health expecting status 200 containing "ok"</td>
+</tr>
+<tr>
+<td><code>mock</code></td>
+<td>target: URL pattern; value: JSON {status, body, block, method, delay, clear}</td>
+<td>Mock /api/cart to return 500 · Block requests to analytics · Stop mocking</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-in-steps">Data in steps</h2>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>${name}</code> or <code>{{name}}</code></td>
+<td>The value called <code>name</code> from the test data (dotted paths like <code>${user.email}</code>)</td>
+</tr>
+<tr>
+<td><code>${totp:seed}</code></td>
+<td>The current one-time password for the authenticator secret in <code>seed</code> (RFC 6238, 6 digits)</td>
+</tr>
+<tr>
+<td><code>${code:inbox}</code></td>
+<td>A 4-8 digit code read from the inbox URL in <code>inbox</code> (a mail catcher or webhook inbox), waiting up to 30 s</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>Mark a value as secret (the <code>*</code> in <code>password* = ...</code>, a checkbox in the UI, <code>sensitive</code> in the API): masked in live view, screenshots, video, reports and scripts; scripts read it from <code>AIAUTO_SECRET_&lt;NAME&gt;</code></td>
+</tr>
+<tr>
+<td>Iterations</td>
+<td>A list of rows: one run per row, each with its own values and optional browser</td>
+</tr>
+</tbody>
+</table>
+<h2 id="engines-and-browsers">Engines and browsers</h2>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Browsers</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Playwright</td>
+<td>Chromium, Chrome, Edge, Firefox, WebKit</td>
+<td>Native locators: <code>get_by_role</code>, <code>get_by_label</code>, <code>get_by_test_id</code>, and so on</td>
+</tr>
+<tr>
+<td>Selenium</td>
+<td>Chrome, Edge, Firefox, Safari</td>
+<td>Native locators: <code>By.ID</code>, <code>By.NAME</code>, CSS, XPath, link text; shadow roots and iframes entered explicitly</td>
+</tr>
+<tr>
+<td>Both</td>
+<td>Any of the above</td>
+<td>Every run once per engine, in parallel</td>
+</tr>
+</tbody>
+</table>
+<p>Visible or headless. Remote browsers: a Selenium Grid / BrowserStack / Sauce Labs / LambdaTest URL, or a Playwright browser server.</p>
+<h2 id="run-options">Run options</h2>
+<p>These are the options of a run (<code>config</code> in <code>POST /api/runs</code>, the Settings tab in Studio, command-line flags). Defaults are shown.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>engine</code></td>
+<td><code>"playwright"</code></td>
+<td>playwright / selenium</td>
+</tr>
+<tr>
+<td><code>headless</code></td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>browser</code></td>
+<td><code>"chromium"</code></td>
+<td>chromium / chrome / msedge / firefox / webkit</td>
+</tr>
+<tr>
+<td><code>remote_url</code></td>
+<td><code>–</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remote_caps</code></td>
+<td><code>{}</code></td>
+<td>Selenium capabilities (platformName, bstack:options, ...)</td>
+</tr>
+<tr>
+<td><code>update_baselines</code></td>
+<td><code>false</code></td>
+<td>visual checks: accept what the page looks like now as the new baseline</td>
+</tr>
+<tr>
+<td><code>baselines_dir</code></td>
+<td><code>–</code></td>
+<td>where baseline screenshots live (default: next to the artifacts, per test)</td>
+</tr>
+<tr>
+<td><code>start_paused</code></td>
+<td><code>false</code></td>
+<td>hold before the first step: the person steps through (Next step) or resumes</td>
+</tr>
+<tr>
+<td><code>remote_attach</code></td>
+<td><code>false</code></td>
+<td>remote_url is the Chrome extension's DevTools relay: drive the person's own tab, don't open a browser</td>
+</tr>
+<tr>
+<td><code>ext_token</code></td>
+<td><code>–</code></td>
+<td>that relay's session (set by the hub, never by a client)</td>
+</tr>
+<tr>
+<td><code>record_video</code></td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>screenshot_each_step</code></td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>full_page_screenshots</code></td>
+<td><code>false</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timeout_ms</code></td>
+<td><code>10000</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewport_width</code></td>
+<td><code>1366</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>viewport_height</code></td>
+<td><code>900</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_llm</code></td>
+<td><code>true</code></td>
+<td>use Claude for parsing / locator disambiguation if a key is available</td>
+</tr>
+<tr>
+<td><code>self_heal</code></td>
+<td><code>true</code></td>
+<td>when replaying, re-resolve broken locators</td>
+</tr>
+<tr>
+<td><code>dialogs</code></td>
+<td><code>"accept"</code></td>
+<td>default answer to alert/confirm/prompt: accept / dismiss</td>
+</tr>
+<tr>
+<td><code>slow_mo_ms</code></td>
+<td><code>0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>live_view</code></td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>highlight</code></td>
+<td><code>true</code></td>
+<td>green box on the element: dashed when located, solid once the action is done</td>
+</tr>
+<tr>
+<td><code>highlight_ms</code></td>
+<td><code>300</code></td>
+<td>how long the "located" box is shown before acting (visible in video / live view)                # stream live frames + per-step screenshots to the web UI</td>
+</tr>
+<tr>
+<td><code>live_fps</code></td>
+<td><code>1.5</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_ax_tree</code></td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>use_playwright_snapshot</code></td>
+<td><code>true</code></td>
+<td>Playwright: candidates from page.aria_snapshot + Playwright's locator generator</td>
+</tr>
+<tr>
+<td><code>open_closed_shadow_roots</code></td>
+<td><code>true</code></td>
+<td>inject a script that creates shadow roots open (closed ones are otherwise invisible)</td>
+</tr>
+<tr>
+<td><code>visual_fallback</code></td>
+<td><code>true</code></td>
+<td>element not in DOM/accessibility tree (canvas…): ask Claude on a screenshot (needs AI)</td>
+</tr>
+<tr>
+<td><code>on_ambiguous</code></td>
+<td><code>"fail"</code></td>
+<td>two different elements tie and nothing settles it: "fail" (say which) / "best"              # Selenium on Chrome/Edge: take roles + accessible names from the CDP accessibility tree</td>
+</tr>
+<tr>
+<td><code>profile_dir</code></td>
+<td><code>–</code></td>
+<td>Chrome user-data-dir to reuse (saved passwords, SSO cookies)</td>
+</tr>
+<tr>
+<td><code>profile_name</code></td>
+<td><code>–</code></td>
+<td>e.g. "Default", "Profile 1"</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td><code>–</code></td>
+<td>name of a saved session (cookies + localStorage) to load</td>
+</tr>
+<tr>
+<td><code>save_session</code></td>
+<td><code>–</code></td>
+<td>save the session at the end of the run under this name</td>
+</tr>
+<tr>
+<td><code>session_state</code></td>
+<td><code>–</code></td>
+<td>injected by the hub / CLI, never persisted</td>
+</tr>
+<tr>
+<td><code>user_agent</code></td>
+<td><code>–</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td><code>–</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-each-option-lives">Where each option lives</h2>
+<table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run one test now</td>
+<td>Studio, the extension panel, <code>python -m aiauto run</code>, or <code>POST /api/runs</code></td>
+</tr>
+<tr>
+<td>Run a saved script</td>
+<td>Library → Run, <code>POST /api/runs {library}</code>, a hook URL, a schedule</td>
+</tr>
+<tr>
+<td>Run on another machine</td>
+<td><code>agent</code> in <code>POST /api/runs</code>; the machine picker in Studio</td>
+</tr>
+<tr>
+<td>Run with different data</td>
+<td>Iterations in Studio, <code>iterations</code> in the API, <code>--data</code> on the command line</td>
+</tr>
+<tr>
+<td>Start logged in</td>
+<td>A saved login: <code>session</code> / <code>save_session</code> in the config</td>
+</tr>
+<tr>
+<td>Accept a changed visual baseline</td>
+<td><code>update_baselines</code> in the config, or <strong>Accept the new look</strong> on the run's page</td>
+</tr>
+</tbody>
+</table><h2 id="child-pages">Pages in this section</h2><div class="children"><a href="configuration.html"><b>Configuration (environment variables)</b></a><a href="database.html"><b>Database and reporting views</b></a></div><div class="pager"><span>← <a href="api.html">REST API</a></span><span><a href="configuration.html">Configuration (environment variables)</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

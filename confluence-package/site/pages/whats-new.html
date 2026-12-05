@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#x27;s new · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html" class=on>What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a></div><h1>What&#x27;s new</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#automation-on-the-hub-automation">Automation on the hub (Automation)</a></li><li style="margin-left:0px"><a href="#more-kinds-of-steps">More kinds of steps</a></li><li style="margin-left:0px"><a href="#the-chrome-extension-as-a-mode-of-the-server-chrome-extension">The Chrome extension as a mode of the server (Chrome extension)</a></li><li style="margin-left:0px"><a href="#scripts-that-run-on-their-own">Scripts that run on their own</a></li><li style="margin-left:0px"><a href="#web-app">Web app</a></li><li style="margin-left:0px"><a href="#platforms">Platforms</a></li></ul></div><p>The latest additions, newest areas first. Each links to the guide that explains it.</p>
+<h2 id="automation-on-the-hub-automation">Automation on the hub (<a href="automation.html">Automation</a>)</h2>
+<ul>
+<li><strong>Schedules</strong>: run a saved script on a cron schedule (<code>30 2 * * *</code>, <code>*/15 9-17 * * mon-fri</code>, <code>@daily</code>). The hub's clock and time zone are shown; each schedule remembers its last ten launches.</li>
+<li><strong>CI hook URLs</strong>: a private URL per script; a pipeline calls it after a deploy. The secret is shown once.</li>
+<li><strong>Alerts</strong>: Slack, Microsoft Teams, any webhook, or email, when a run fails, after every run, or when a failing test passes again. Try a channel before saving it.</li>
+<li><strong>Flaky-test detection</strong>: tests ranked by how unstable their recent results are; a test that broke and stayed broken is failing, not flaky.</li>
+<li><strong>Baselines</strong>: the pictures visual checks compare with, viewable in the app; a failed check shows the baseline, the picture and the difference, with <strong>Accept the new look</strong>.</li>
+</ul>
+<h2 id="more-kinds-of-steps">More kinds of steps</h2>
+<ul>
+<li><strong>API calls</strong> with checks on status, text and JSON, and values saved for later steps.</li>
+<li><strong>Network mocks and blocks</strong> for the page's fetch / XHR calls.</li>
+<li><strong>Accessibility scan</strong> at a chosen impact level.</li>
+<li><strong>Visual comparison</strong> against baseline screenshots with a tolerance.</li>
+<li><strong>One-time passwords</strong> (<code>${totp:seed}</code>) and <strong>codes from an inbox</strong> (<code>${code:inbox}</code>).</li>
+</ul>
+<p>All of them work from English, in the editor (with guided fields), through the API, and in the generated Playwright and Selenium scripts.</p>
+<h2 id="the-chrome-extension-as-a-mode-of-the-server-chrome-extension">The Chrome extension as a mode of the server (<a href="chrome-extension.html">Chrome extension</a>)</h2>
+<ul>
+<li>The extension runs the <strong>server's own engine</strong> in your tab through a DevTools relay; runs appear on the hub with live view, video, report, stats and replay.</li>
+<li><strong>Recorder</strong> that captures everything: hover that reveals something, drag and drop, uploads, sliders, rich-text editors, keys and shortcuts, scrolling, native dialogs, frames of any origin, in the order they happened.</li>
+<li><strong>Check replay</strong>, step-by-step runs, pick-the-right-element fixes, editing and parameterising a recording, setup card with sign-in, allowed sites, accessibility and dark theme.</li>
+</ul>
+<h2 id="scripts-that-run-on-their-own">Scripts that run on their own</h2>
+<ul>
+<li>Scripts from runs <strong>and replays</strong> run standalone on both engines, including custom dropdowns, shadow roots, iframes in shadow roots, optional steps, and elements whose id is new on every page load.</li>
+<li>Replay refreshes a script's locators when a stored one matched only loosely.</li>
+</ul>
+<h2 id="web-app">Web app</h2>
+<ul>
+<li><strong>Automation</strong> page, <strong>Getting started</strong> checklist, a styled confirmation dialog, keyboard-operable tabs, summaries and status dots, guided fields for API / mock / visual / accessibility steps.</li>
+</ul>
+<h2 id="platforms">Platforms</h2>
+<ul>
+<li>CI on Windows, macOS and Linux covers the hub, agents, the browser matrix, the extension in real Chromium, the new steps and the web app.</li>
+</ul><div class="pager"><span>← <a href="troubleshooting.html">Troubleshooting</a></span><span></span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

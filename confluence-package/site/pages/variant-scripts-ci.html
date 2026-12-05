@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant 3: Scripts, CLI and CI · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html" class=on>Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a></div><h1>Variant 3: Scripts, CLI and CI</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#the-generated-scripts">The generated scripts</a></li><li style="margin-left:0px"><a href="#exported-project">Exported project</a></li><li style="margin-left:0px"><a href="#command-line">Command line</a></li><li style="margin-left:0px"><a href="#from-ci">From CI</a></li><li style="margin-left:0px"><a href="#checks-that-need-nothing-but-the-script">Checks that need nothing but the script</a></li></ul></div><p>You do not need the web app to benefit from Autopilot. Every run produces scripts that run on their own, and the hub has a REST API, hook URLs
+and a command line for pipelines.</p>
+<h2 id="the-generated-scripts">The generated scripts</h2>
+<p>Each run leaves, next to its report:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_playwright.py</code>, <code>test_selenium.py</code></td>
+<td>The test as a plain script with each engine's <strong>native locators</strong>, the same steps, highlight boxes, screenshots and report</td>
+</tr>
+<tr>
+<td><code>autopilot_runtime.py</code></td>
+<td>One standalone file the scripts import (browser setup, report, video, JUnit). No dependency on Autopilot</td>
+</tr>
+<tr>
+<td><code>script.json</code></td>
+<td>The machine-readable test: steps, locators, fallbacks. What replays use</td>
+</tr>
+<tr>
+<td><code>report.html</code>, <code>video.webm</code>, <code>summary.json</code>, <code>junit.xml</code></td>
+<td>Results</td>
+</tr>
+</tbody>
+</table>
+<p>Copy <code>test_playwright.py</code> and <code>autopilot_runtime.py</code> anywhere with Playwright installed and run <code>python test_playwright.py</code>; same for Selenium.
+Secrets are read from environment variables (<code>AIAUTO_SECRET_&lt;NAME&gt;</code>), never stored in the script. Override anything with environment variables:
+<code>BROWSER</code>, <code>HEADLESS=1</code>, <code>NO_VIDEO=1</code>, <code>STEP_TIMEOUT</code>, <code>RESULTS_DIR</code>, <code>STORAGE_STATE</code>, <code>REMOTE_URL</code>, <code>BASELINES_DIR</code>, <code>UPDATE_BASELINES</code>.</p>
+<h2 id="exported-project">Exported project</h2>
+<p><code>GET /api/runs/{id}/export</code> (or the <strong>Export</strong> button) downloads a zip with <code>run.py</code>, <code>tests/</code>, the data files, <code>requirements.txt</code>, a README and an
+<code>.env.example</code>: a project that runs in any CI with only Playwright or Selenium installed.</p>
+<h2 id="command-line">Command line</h2>
+<pre><code class="language-bash">python -m aiauto run -f examples/shop_cart.txt --data examples/shop_data.json --engine selenium   # run English
+python -m aiauto replay artifacts/&lt;run&gt;/test_playwright.py --engine selenium --data new.json      # replay a script
+python -m aiauto parse -f examples/shop_cart.txt                                                   # show the parsed steps
+python -m aiauto server --port 8000                                                                # the hub
+python -m aiauto agent --server http://HUB:8000 --token &lt;token&gt; --slots 2                          # a machine that runs tests
+</code></pre>
+<h2 id="from-ci">From CI</h2>
+<ul>
+<li><strong>Hook URL</strong>: create one for a saved script (Automation → CI hooks, or <code>POST /api/hooks</code>). Your pipeline calls <code>POST /api/hooks/run/&lt;token&gt;</code>
+  after a deploy, with optional <code>{"data": {...}}</code>. No sign-in: the secret is the URL.</li>
+<li><strong>REST API</strong>: <code>POST /api/runs</code> starts runs, <code>GET /api/runs/{id}</code> tells you the result. See <a href="api.html">API</a>, with a CI example that fails the build.</li>
+<li><strong>Schedules</strong>: a cron expression per saved script, run by the hub (<a href="automation.html">Automation</a>).</li>
+<li><strong>Alerts</strong>: Slack, Teams, webhook or email when a run fails, or when a failing test passes again.</li>
+</ul>
+<pre><code class="language-yaml"># GitHub Actions
+- run: |
+    id=$(curl -s -X POST &quot;$HUB/api/hooks/run/$HOOK_TOKEN&quot; | python -c &quot;import sys,json;print(json.load(sys.stdin)['run_ids'][0])&quot;)
+    while :; do s=$(curl -s &quot;$HUB/api/runs/$id&quot; | python -c &quot;import sys,json;print(json.load(sys.stdin)['status'])&quot;); [ &quot;$s&quot; = passed ] &amp;&amp; exit 0; [ &quot;$s&quot; = failed ] &amp;&amp; exit 1; sleep 5; done
+</code></pre>
+<h2 id="checks-that-need-nothing-but-the-script">Checks that need nothing but the script</h2>
+<p>The scripts support every step kind: API calls, network mocks, accessibility scan, visual comparison (baselines in <code>./baselines</code>), and one-time
+passwords (<code>${totp:seed}</code>). A Selenium script finds an element inside a shadow root by its recorded locator, then its alternates, then its
+visible text, so ids that change on every page load do not break it.</p><h2 id="child-pages">Pages in this section</h2><div class="children"><a href="api.html"><b>REST API</b></a></div><div class="pager"><span>← <a href="chrome-extension.html">Chrome extension guide</a></span><span><a href="api.html">REST API</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

@@ -1,0 +1,315 @@
+<ac:structured-macro ac:name="toc"><ac:parameter ac:name="minLevel">2</ac:parameter><ac:parameter ac:name="maxLevel">3</ac:parameter></ac:structured-macro><p>How Autopilot is put together, and what happens when you press <strong>Run</strong>. Read <ac:link><ri:page ri:content-title="Getting started"/><ac:link-body>Getting started</ac:link-body></ac:link>
+first if you haven't run it yet.</p>
+<ul>
+<li><a href="#the-big-picture">The big picture</a></li>
+<li><a href="#the-parts">The parts</a></li>
+<li><a href="#life-of-a-run">Life of a run</a></li>
+<li><a href="#finding-the-element-for-a-step">Finding the element for a step</a></li>
+<li><a href="#ai-where-it-is-used-and-where-it-is-not">AI: where it is used and where it is not</a></li>
+<li><a href="#first-run-replay-generated-script-exported-project">First run, replay, generated script, exported project</a></li>
+<li><a href="#machines-the-hub-agents-and-grids">Machines: the hub, agents and grids</a></li>
+<li><a href="#storage">Storage</a></li>
+<li><a href="#security-model">Security model</a></li>
+<li><a href="#test-design-and-write-back">Test design and write-back</a></li>
+<li><a href="#code-map">Code map</a></li>
+</ul>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Everything lives in one Python package (<code>aiauto</code>) plus a React web app (<code>web/</code>, built into the package).
+One process, the <strong>hub</strong>, serves the web app and the API, keeps the database and runs tests. Other computers can join
+as <strong>agents</strong> to run tests too.</p>
+<p><ac:image ac:width="900" ac:alt="Diagram 1"><ri:attachment ri:filename="diagrams-architecture-1.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="the-parts">The parts</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Web app</strong></td>
+<td>Overview, Test design, Studio, Runs, Library, Saved logins, Machines, Admin, My AI. Talks only to the hub's API and the <code>/ws/ui</code> live feed</td>
+<td><code>web/src</code> (React + Vite), built into <code>aiauto/server/static/app</code></td>
+</tr>
+<tr>
+<td><strong>Hub</strong></td>
+<td>Web server, REST API, sign-in, run queue, dispatcher, local workers, live-event fan-out, database writer</td>
+<td><code>aiauto/server/app.py</code>, <code>auth.py</code>, <code>integrations_api.py</code></td>
+</tr>
+<tr>
+<td><strong>Parser</strong></td>
+<td>Plain English → steps (action, target, value, ordinal, optional). AI if configured, else built-in rules</td>
+<td><code>aiauto/nlp/parser.py</code>, <code>rules.py</code>, <code>prose.py</code>, <code>llm.py</code></td>
+</tr>
+<tr>
+<td><strong>Runner</strong></td>
+<td>Executes one test on one engine: resolves elements, acts, checks, records, writes artifacts</td>
+<td><code>aiauto/runner.py</code></td>
+</tr>
+<tr>
+<td><strong>Engines</strong></td>
+<td>Playwright and Selenium behind one interface: start a browser, snapshot candidates, verify locators, act, screenshot, video</td>
+<td><code>aiauto/engines/</code></td>
+</tr>
+<tr>
+<td><strong>Locator scoring</strong></td>
+<td>Ranks candidate elements against a step's words, kind and context; builds native locators</td>
+<td><code>aiauto/locators.py</code></td>
+</tr>
+<tr>
+<td><strong>Script generator</strong></td>
+<td>Turns a finished run into <code>test_playwright.py</code> / <code>test_selenium.py</code> with native locators</td>
+<td><code>aiauto/scriptgen.py</code></td>
+</tr>
+<tr>
+<td><strong>Script runtime</strong></td>
+<td>The small standalone library the generated scripts import (<code>autopilot_runtime.py</code>): browser start, highlight, screenshots, video, report</td>
+<td><code>aiauto/script_runtime.py</code></td>
+</tr>
+<tr>
+<td><strong>Report / export</strong></td>
+<td><code>report.html</code> per run; a runnable project zip for a run or a batch</td>
+<td><code>aiauto/report.py</code>, <code>aiauto/export.py</code></td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>Joins a hub over an outbound WebSocket, runs jobs with its own browsers, streams events, uploads artifacts</td>
+<td><code>aiauto/agent.py</code></td>
+</tr>
+<tr>
+<td><strong>Integrations</strong></td>
+<td>Trackers, docs, code and test tools over tokens; context packs; rule-based test design; write-back</td>
+<td><code>aiauto/integrations/</code></td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>SQLite: runs, steps, users, projects, library, logins, designs, connections, machines; reporting views</td>
+<td><code>aiauto/db.py</code> (see <ac:link><ri:page ri:content-title="Database and reporting views"/><ac:link-body>Database</ac:link-body></ac:link>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="life-of-a-run">Life of a run</h2>
+<p><ac:image ac:width="900" ac:alt="Diagram 2"><ri:attachment ri:filename="diagrams-architecture-2.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<ol>
+<li><strong>Submit.</strong> The web app (or the CLI, or CI through the API) posts the test: plain English, already-edited steps, a
+   library script, or <code>replay_run_id</code> for a replay. With it come the data, iterations, engine(s), browser, options
+   and target machines.</li>
+<li><strong>Parse.</strong> On the hub, <code>nlp/parser.py</code> turns the English into <code>Step</code>s. With an AI provider configured, the AI reads
+   the whole description; otherwise the rule parser splits prose into clauses and expands common intents ("log in",
+   "add to cart", "make sure it shows"). <code>${name}</code> placeholders stay in the steps and are filled per iteration.</li>
+<li><strong>Fan out.</strong> One run is created per iteration × engine × machine (3 iterations × both engines × 2 machines = 12 runs).
+   Each gets a row in <code>runs</code> with status <code>queued</code> and the same <code>batch_id</code>.</li>
+<li><strong>Dispatch.</strong> <code>_pump()</code> walks the queue in order and starts each job on the least-loaded machine it may use that
+   has a free slot: the hub's own worker threads (<code>AIAUTO_LOCAL_WORKERS</code>), a browser grid (the hub drives the remote
+   browser), or an agent (sent as a <code>job</code> message). Runs wait as <code>queued</code> until a slot frees up.</li>
+<li><strong>Execute.</strong> The runner opens the browser and, step by step, substitutes the data, finds the element, shows the
+   highlight box, acts, waits for the page to settle and takes the step screenshot. Every change is an event.</li>
+<li><strong>Live.</strong> Events go to the hub, which writes them to SQLite on a single writer thread (so a run's updates never apply
+   out of order) and forwards them to the browsers watching that project. <code>live_frame</code> and <code>step_shot</code> are streamed
+   but never stored.</li>
+<li><strong>Finish.</strong> The runner writes the run folder (report, video, scripts, <code>summary.json</code>). Agents upload it as a zip.
+   The hub then makes the database match <code>summary.json</code> (the authoritative record) and, if the run came from a test
+   design, sends results to the connected tools.</li>
+</ol>
+<p>A run's status moves <code>queued → dispatched → running → passed | failed | cancelled</code>. Runs that were in flight when the
+hub stopped become <code>interrupted</code> on the next start.</p>
+<h2 id="finding-the-element-for-a-step">Finding the element for a step</h2>
+<p>This is the core of the tool. For each step that targets an element, at the moment the step runs:</p>
+<p><ac:image ac:width="900" ac:alt="Diagram 3"><ri:attachment ri:filename="diagrams-architecture-3.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<ul>
+<li><strong>Candidates.</strong> Playwright's accessibility snapshot gives real roles and accessible names, shadow DOM and iframes. A
+  DOM walk covers what has no role (custom-skinned controls, plain <code>div</code>s). Selenium uses one in-page script for the
+  DOM walk (so a step costs one round trip, not dozens) and refines the top candidates with Chrome's accessibility
+  tree over CDP.</li>
+<li><strong>Ranking</strong> scores each candidate on the step's words in its name, label, placeholder, test id, id and classes; on
+  whether the element is the kind the step names ("button", "checkbox", "link") and fits the action (you type into a
+  text box, never into its label); on context words; and on numbers, which must match exactly.</li>
+<li><strong>Locators</strong> are native to each engine: <code>get_by_role("button", name="Pay now")</code>, <code>frame_locator(...)</code> chains,
+  <code>By.ID</code>, <code>By.LINK_TEXT</code>, <code>shadow_root</code> + CSS. Each one is verified against the page before it is kept.</li>
+<li><strong>Hard cases</strong> handled: open and closed shadow roots at any depth, nested and cross-origin iframes, late and
+  re-rendered elements, virtualised lists, look-alike buttons, non-breaking spaces, canvas (AI on a screenshot).</li>
+</ul>
+<h2 id="ai-where-it-is-used-and-where-it-is-not">AI: where it is used and where it is not</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>With AI</th>
+<th>Without AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English → steps</td>
+<td>The AI reads the whole description</td>
+<td>Rule parser</td>
+</tr>
+<tr>
+<td>Which element</td>
+<td>Heuristics; the AI breaks ties</td>
+<td>Heuristics; a tie fails with the tied elements listed</td>
+</tr>
+<tr>
+<td>Canvas / pixels only</td>
+<td>The AI finds it on a screenshot</td>
+<td>Fails, saying it is a canvas</td>
+</tr>
+<tr>
+<td>Running a step</td>
+<td>No AI: native engine calls</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Replay, self-healing</td>
+<td>Stored locators → fallbacks → re-identify (AI breaks ties)</td>
+<td>same, heuristics only</td>
+</tr>
+<tr>
+<td>Generated scripts, exported projects</td>
+<td><strong>No AI at all</strong></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Test design from a story</td>
+<td>Rules; optional "AI ideas"</td>
+<td>Rules</td>
+</tr>
+</tbody>
+</table>
+<p>Providers (<code>aiauto/nlp/providers.py</code>), tried in order on <strong>Auto</strong>: the Claude Code CLI you are logged into, Cursor
+CLI, GitHub Copilot CLI, an Anthropic API key, any model through LiteLLM. Each person can set their own (<strong>My AI</strong>);
+otherwise the organisation AI applies. Agents send AI calls back to the hub, which answers with the run owner's
+settings, so nobody's login is used for anyone else.</p>
+<p>Subscription mode drives the official CLI that someone installed and logged into themselves. If you build a product
+on Autopilot for other people, use API keys (or LiteLLM) instead: Anthropic doesn't allow third-party products to
+offer Claude.ai login without approval.</p>
+<h2 id="first-run-replay-generated-script-exported-project">First run, replay, generated script, exported project</h2>
+<p><ac:image ac:width="900" ac:alt="Diagram 4"><ri:attachment ri:filename="diagrams-architecture-4.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<ul>
+<li><strong>First run</strong> ("AI mode", even with AI off): the description is resolved against the live page.</li>
+<li><strong>Replay</strong> ("Script mode"): the stored locators run directly; if one no longer matches, the engine tries the
+  fallbacks, then re-identifies the element from the step's description, marks the step <em>self-healed</em> and writes a new
+  script.</li>
+<li><strong>Generated scripts</strong> are plain Playwright / Selenium code plus <code>autopilot_runtime.py</code>. They never self-heal: they
+  pass or fail, like any hand-written test, and still produce a report, video, screenshots and <code>junit.xml</code>.</li>
+<li><strong>Exported project</strong>: everything needed to run without the hub, for one run or every iteration of a batch.</li>
+</ul>
+<h2 id="machines-the-hub-agents-and-grids">Machines: the hub, agents and grids</h2>
+<table>
+<thead>
+<tr>
+<th>Where a test runs</th>
+<th>How it connects</th>
+<th>Parallel</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The hub itself</strong> ("local")</td>
+<td>Worker threads in the hub process</td>
+<td><code>AIAUTO_LOCAL_WORKERS</code> (2)</td>
+<td>One machine, quick start</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td><code>python -m aiauto agent --server URL</code> opens an <strong>outbound</strong> WebSocket (<code>/ws/agent</code>), so it works behind NAT and firewalls</td>
+<td><code>--slots N</code></td>
+<td>Windows / macOS / Linux machines, a headed browser on your desk, Docker boxes</td>
+</tr>
+<tr>
+<td><strong>Grid</strong></td>
+<td>The hub drives a remote browser: Selenium Grid, BrowserStack, Sauce Labs, LambdaTest, a Playwright browser server</td>
+<td>grid's <code>slots</code></td>
+<td>Many browsers and OSes without your own machines</td>
+</tr>
+</tbody>
+</table>
+<p>Agent protocol, in short: the agent sends <code>hello</code> (name, token, platform, engines, browsers, slots); the hub answers
+<code>welcome</code>, then sends <code>job</code> messages (test, config, mode, saved login, the owner's AI settings) up to the agent's free
+slots, and <code>cancel</code> to stop one. The agent streams each runner event back as <code>event</code>, sends <code>session</code> when a run saves
+a login, and uploads the run folder to <code>POST /api/agents/upload/{run_id}</code>. If an agent disconnects, its running tests
+become <code>interrupted</code> and queued runs for "any machine" move to machines still online.</p>
+<h2 id="storage">Storage</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs, steps, users, projects, library, logins, designs, connections, machines, settings</td>
+<td><strong>SQLite</strong> (<code>AIAUTO_DB</code>, default <code>./aiauto.db</code>, WAL mode)</td>
+<td>Survives restarts. See <ac:link><ri:page ri:content-title="Database and reporting views"/><ac:link-body>Database</ac:link-body></ac:link></td>
+</tr>
+<tr>
+<td>Encryption key for secrets at rest</td>
+<td><code>aiauto.key</code> next to the database, or <code>AIAUTO_SECRET_KEY</code></td>
+<td>Back it up with the database; without it, stored tokens can't be read</td>
+</tr>
+<tr>
+<td>Run folders: report, video, screenshots, scripts, data, summary</td>
+<td><code>AIAUTO_ARTIFACTS</code> (default <code>./artifacts/&lt;run_id&gt;/</code>)</td>
+<td>The DB keeps metadata and paths only</td>
+</tr>
+<tr>
+<td>Agent's own copies of run folders</td>
+<td><code>agent_artifacts/</code> on the agent</td>
+<td>Uploaded to the hub when each run ends</td>
+</tr>
+</tbody>
+</table>
+<p>On start the hub marks in-flight runs <code>interrupted</code>, imports run folders that have no row yet, and creates the
+reporting views.</p>
+<h2 id="security-model">Security model</h2>
+<ul>
+<li><strong>Sign-in</strong>: built-in accounts (scrypt-hashed passwords, lockout after repeated failures) and/or OpenID Connect SSO.
+  Sessions are random tokens in an <code>HttpOnly</code> cookie; only their SHA-256 hash is stored.</li>
+<li><strong>Roles</strong>: <code>admin</code> (everything), <code>tester</code> (create and run), <code>viewer</code> (read-only). Enforced on the API, not only
+  in the UI.</li>
+<li><strong>Projects</strong> isolate runs, reports, files, library scripts, logins, designs and live events; another project's run
+  is "not found".</li>
+<li><strong>Writes</strong> need the <code>X-Requested-With: autopilot</code> header, so another site can't make your browser change things.</li>
+<li><strong>Secrets at rest</strong> (AI keys, tool tokens, SSO client secret, replay secrets) are Fernet-encrypted. Tokens are never
+  sent back to the browser.</li>
+<li><strong>Secrets in test data</strong> are masked in live events, screenshots (fields rendered as dots), reports, <code>data.json</code>,
+  <code>script.json</code> and generated scripts. Scripts read them from <code>AIAUTO_SECRET_&lt;KEY&gt;</code>.</li>
+<li><strong>Agents</strong> present a per-machine token (stored as a hash, revocable) or the shared <code>AIAUTO_AGENT_TOKEN</code>.</li>
+<li><strong>The practice pages</strong> at <code>/demo/</code> are static files with no data (<code>AIAUTO_DEMO_SITE=off</code> removes them).</li>
+</ul>
+<h2 id="test-design-and-write-back">Test design and write-back</h2>
+<p><ac:image ac:width="900" ac:alt="Diagram 5"><ri:attachment ri:filename="diagrams-architecture-5.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p>The context pack (<code>integrations/context.py</code>) gathers the story's acceptance criteria, the Confluence pages around it
+and, from GitHub or a local Git clone, the commits that mention its key, their diffs and the form fields in the UI
+files they touch (labels, <code>required</code>, lengths, ranges, patterns). <code>integrations/design.py</code> writes cases from that with
+rules: required fields left empty, invalid formats, values just inside and outside each limit. <code>integrations/sync.py</code>
+sends results back when runs finish (or when you press Publish for a pasted story). Every write is listed in the
+design's sync log.</p>
+<h2 id="code-map">Code map</h2>
+<ac:structured-macro ac:name="code"><ac:parameter ac:name="language">none</ac:parameter><ac:plain-text-body><![CDATA[aiauto/
+  __main__.py, cli.py     command line: run, replay, parse, server, agent, demo
+  models.py               Step, TestCase, RunConfig, StepResult, RunSummary (pydantic)
+  data.py                 test data: ${var} substitution, iterations, sensitive values, masking
+  nlp/                    parser.py (front door) · rules.py, prose.py (no AI) · llm.py, providers.py (AI)
+  runner.py               runs a TestCase: resolve → act → record; replay and self-healing
+  locators.py             candidate scoring, ordinals, kinds, choosing a winner
+  engines/                base.py (interface, video) · playwright_engine.py · selenium_engine.py · aria.py · ax.py
+  scriptgen.py            generated Playwright / Selenium scripts
+  script_runtime.py       autopilot_runtime.py, shipped next to every generated script
+  report.py, export.py    report.html, exported project
+  sessions.py             saved logins (storage_state)
+  agent.py                remote execution agent
+  db.py                   SQLite schema, migrations, reporting views
+  demo.py                 demo data from real runs
+  integrations/           jira, confluence, github, local, zephyr, xray, azure, custom · context, design, sync
+  server/                 app.py (hub) · auth.py (accounts, SSO) · integrations_api.py · static/app (built UI)
+web/                      React source of the web app (npm run build → aiauto/server/static/app)
+examples/                 practice pages and example tests (served at /demo/)
+tests/                    pytest suite; fake_tools.py serves fake Jira/Confluence/GitHub/Zephyr/Xray
+tools/real_sites.py       the real-website suite (first run, replay, exported project) with a report
+docker/, Dockerfile, docker-compose.yml   images for hub and agents]]></ac:plain-text-body></ac:structured-macro><h2>Pages in this section</h2><ac:structured-macro ac:name="children"><ac:parameter ac:name="all">false</ac:parameter></ac:structured-macro>

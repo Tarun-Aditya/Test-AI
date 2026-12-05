@@ -21,3 +21,5 @@ tools/demo_video/_work/
 parout/
 chkout/
 dist/
+tools/confluence_package/_cache/
+tools/confluence_package/_diagrams/

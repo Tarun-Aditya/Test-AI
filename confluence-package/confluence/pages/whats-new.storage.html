@@ -1,0 +1,37 @@
+<ac:structured-macro ac:name="toc"><ac:parameter ac:name="minLevel">2</ac:parameter><ac:parameter ac:name="maxLevel">3</ac:parameter></ac:structured-macro><p>The latest additions, newest areas first. Each links to the guide that explains it.</p>
+<h2 id="automation-on-the-hub-automation">Automation on the hub (<ac:link><ri:page ri:content-title="Automation: schedules, hooks, alerts, flaky tests"/><ac:link-body>Automation</ac:link-body></ac:link>)</h2>
+<ul>
+<li><strong>Schedules</strong>: run a saved script on a cron schedule (<code>30 2 * * *</code>, <code>*/15 9-17 * * mon-fri</code>, <code>@daily</code>). The hub's clock and time zone are shown; each schedule remembers its last ten launches.</li>
+<li><strong>CI hook URLs</strong>: a private URL per script; a pipeline calls it after a deploy. The secret is shown once.</li>
+<li><strong>Alerts</strong>: Slack, Microsoft Teams, any webhook, or email, when a run fails, after every run, or when a failing test passes again. Try a channel before saving it.</li>
+<li><strong>Flaky-test detection</strong>: tests ranked by how unstable their recent results are; a test that broke and stayed broken is failing, not flaky.</li>
+<li><strong>Baselines</strong>: the pictures visual checks compare with, viewable in the app; a failed check shows the baseline, the picture and the difference, with <strong>Accept the new look</strong>.</li>
+</ul>
+<h2 id="more-kinds-of-steps">More kinds of steps</h2>
+<ul>
+<li><strong>API calls</strong> with checks on status, text and JSON, and values saved for later steps.</li>
+<li><strong>Network mocks and blocks</strong> for the page's fetch / XHR calls.</li>
+<li><strong>Accessibility scan</strong> at a chosen impact level.</li>
+<li><strong>Visual comparison</strong> against baseline screenshots with a tolerance.</li>
+<li><strong>One-time passwords</strong> (<code>${totp:seed}</code>) and <strong>codes from an inbox</strong> (<code>${code:inbox}</code>).</li>
+</ul>
+<p>All of them work from English, in the editor (with guided fields), through the API, and in the generated Playwright and Selenium scripts.</p>
+<h2 id="the-chrome-extension-as-a-mode-of-the-server-chrome-extension">The Chrome extension as a mode of the server (<ac:link><ri:page ri:content-title="Chrome extension guide"/><ac:link-body>Chrome extension</ac:link-body></ac:link>)</h2>
+<ul>
+<li>The extension runs the <strong>server's own engine</strong> in your tab through a DevTools relay; runs appear on the hub with live view, video, report, stats and replay.</li>
+<li><strong>Recorder</strong> that captures everything: hover that reveals something, drag and drop, uploads, sliders, rich-text editors, keys and shortcuts, scrolling, native dialogs, frames of any origin, in the order they happened.</li>
+<li><strong>Check replay</strong>, step-by-step runs, pick-the-right-element fixes, editing and parameterising a recording, setup card with sign-in, allowed sites, accessibility and dark theme.</li>
+</ul>
+<h2 id="scripts-that-run-on-their-own">Scripts that run on their own</h2>
+<ul>
+<li>Scripts from runs <strong>and replays</strong> run standalone on both engines, including custom dropdowns, shadow roots, iframes in shadow roots, optional steps, and elements whose id is new on every page load.</li>
+<li>Replay refreshes a script's locators when a stored one matched only loosely.</li>
+</ul>
+<h2 id="web-app">Web app</h2>
+<ul>
+<li><strong>Automation</strong> page, <strong>Getting started</strong> checklist, a styled confirmation dialog, keyboard-operable tabs, summaries and status dots, guided fields for API / mock / visual / accessibility steps.</li>
+</ul>
+<h2 id="platforms">Platforms</h2>
+<ul>
+<li>CI on Windows, macOS and Linux covers the hub, agents, the browser matrix, the extension in real Chromium, the new steps and the web app.</li>
+</ul>

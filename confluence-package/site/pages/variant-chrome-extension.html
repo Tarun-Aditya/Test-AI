@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant 2: Chrome extension · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html" class=on>Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a></div><h1>Variant 2: Chrome extension</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#what-you-can-do">What you can do</a></li><li style="margin-left:0px"><a href="#how-it-fits-together">How it fits together</a></li><li style="margin-left:0px"><a href="#setup">Setup</a></li><li style="margin-left:0px"><a href="#screens">Screens</a></li></ul></div><p>The extension puts Autopilot in a side panel next to the page you are testing. It is <strong>another mode of the server</strong>: the page is driven by the
+hub's own engine through Chrome's debugging protocol, so a test runs exactly as it would on the hub, with the same locators, healing, scripts,
+reports and videos. Every run it starts appears on the hub as a normal run.</p>
+<h2 id="what-you-can-do">What you can do</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Run a scenario</strong></td>
+<td>Paste a scenario (English, a paragraph) and run it on the tab you have open; it follows new tabs, and works through iframes and shadow roots</td>
+</tr>
+<tr>
+<td><strong>Record a flow</strong></td>
+<td>Click through the page; every click, entry, choice, hover, drag, upload, dialog, scroll and key becomes a step in the same format. Pause, undo, add a check</td>
+</tr>
+<tr>
+<td><strong>Check replay</strong></td>
+<td>Replays a recording now, on the tab, and marks every step that does not reproduce</td>
+</tr>
+<tr>
+<td><strong>Fix a step</strong></td>
+<td>Pick the right element on the page when a step fails</td>
+</tr>
+<tr>
+<td><strong>Edit a recording</strong></td>
+<td>Change values, reorder, turn a typed value into a data variable, add checks, remove steps</td>
+</tr>
+<tr>
+<td><strong>Run step by step</strong></td>
+<td>Pause before each step, <strong>Next step</strong>, <strong>Stop</strong></td>
+</tr>
+<tr>
+<td><strong>From the hub</strong></td>
+<td>Replay a saved script or a past run on this tab; <strong>Save as a script</strong> to the library</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<p><img alt="Diagram 1" src="../assets/diagrams/variant-chrome-extension-1.png" /></p>
+<p>The extension holds no test logic of its own. It forwards DevTools commands to the hub and shows the hub's events in the panel; the hub
+presents your tab to Playwright as a browser it can attach to.</p>
+<h2 id="setup">Setup</h2>
+<ol>
+<li>Run a hub (<code>./start.sh</code>).</li>
+<li>In Chrome 126+ (or Edge and other Chromium browsers): <code>chrome://extensions</code> → Developer mode → <strong>Load unpacked</strong> → the <code>extension/</code> folder.</li>
+<li>Open the panel (toolbar icon), enter the hub address (and sign in if the hub has accounts).</li>
+<li>Chrome shows a <strong>"debugging this browser"</strong> bar while a run or recording is active. That is how real clicks and typing reach the page; do not
+   press Cancel on it (that stops the run).</li>
+</ol>
+<p>The panel asks before running on a site you have not allowed (Settings), and before risky steps.</p>
+<h2 id="screens">Screens</h2>
+<p><img alt="Panel" src="../assets/media/extension-panel-newtab.png" /></p>
+<p><img alt="Recorder" src="../assets/media/extension-recorder.png" /></p>
+<p>Full details, replay strategy and tests: <a href="chrome-extension.html">Chrome extension guide</a>.</p><h2 id="child-pages">Pages in this section</h2><div class="children"><a href="chrome-extension.html"><b>Chrome extension guide</b></a></div><div class="pager"><span>← <a href="machines.html">Machines, agents and Docker</a></span><span><a href="chrome-extension.html">Chrome extension guide</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

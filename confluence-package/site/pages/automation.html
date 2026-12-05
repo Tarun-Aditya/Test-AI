@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation: schedules, hooks, alerts, flaky tests · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html" class=on>Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a> › <a href="variant-web-app.html">Variant 1: Web app (hub)</a></div><h1>Automation: schedules, hooks, alerts, flaky tests</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#run-on-a-schedule">Run on a schedule</a></li><li style="margin-left:0px"><a href="#run-from-ci">Run from CI</a></li><li style="margin-left:0px"><a href="#alerts">Alerts</a></li><li style="margin-left:0px"><a href="#flaky-tests">Flaky tests</a></li><li style="margin-left:0px"><a href="#more-kinds-of-steps">More kinds of steps</a></li><li style="margin-left:0px"><a href="#baselines">Baselines</a></li><li style="margin-left:0px"><a href="#in-the-step-editor">In the step editor</a></li><li style="margin-left:0px"><a href="#for-new-users">For new users</a></li></ul></div><p>Everything here works on the hub, on the same saved scripts and runs you already have. In the web app it is the <strong>Automation</strong> page in the sidebar,
+with five tabs (Schedules, CI hooks, Alerts, Flaky tests, Baselines), each with a summary strip; a library script's card has a <strong>Schedule</strong> button, and Overview shows a <strong>Flaky tests</strong> panel when there are any.
+Each piece also has an API (<a href="api.html#schedules-ci-hooks-notifications-flaky-tests">endpoints</a>). In Studio, the step editor offers the new step kinds, and
+<strong>Settings → Accept the new look in visual checks</strong> accepts a changed baseline for that run.</p>
+<h2 id="run-on-a-schedule">Run on a schedule</h2>
+<p>Save a script to the library (from a run, a recording, or <code>POST /api/library</code>), then:</p>
+<pre><code class="language-bash">curl -X PUT $HUB/api/schedules -H 'Content-Type: application/json' -H 'X-Requested-With: autopilot' \
+  -d '{&quot;name&quot;: &quot;Nightly checkout&quot;, &quot;library&quot;: &quot;checkout&quot;, &quot;cron&quot;: &quot;30 2 * * *&quot;, &quot;agent&quot;: &quot;local&quot;}'
+</code></pre>
+<ul>
+<li><code>cron</code>: minute hour day-of-month month day-of-week, with lists (<code>1,15</code>), ranges (<code>mon-fri</code>), steps (<code>*/15</code>) and <code>@hourly</code>, <code>@daily</code>, <code>@weekly</code>. Times are the hub's clock.</li>
+<li>The hub checks every 20 seconds and starts each schedule once in its minute, even across a restart. A schedule that cannot start (script deleted, no such machine) records why in <code>last_error</code>.</li>
+<li>The run is made as the person who created the schedule, in the schedule's project, with that person's saved sessions and AI settings.</li>
+<li><code>POST /api/schedules/{id}/run</code> runs it now. <code>enabled: false</code> pauses it.</li>
+<li>In the app each card shows a dot for how the last launch went, a strip of the last eight, the next run and the hub's time zone (<code>tz</code> in the API). The hub keeps the last ten launches of every schedule and hook (<code>history</code>).</li>
+</ul>
+<h2 id="run-from-ci">Run from CI</h2>
+<p><code>POST /api/hooks</code> <code>{"library": "checkout"}</code> returns a URL once. A pipeline calls it (no sign-in; the secret is in the URL, so keep it in the CI's secret store):</p>
+<pre><code class="language-bash">curl -X POST &quot;$HUB/api/hooks/run/$TOKEN&quot; -d '{&quot;data&quot;: {&quot;base_url&quot;: &quot;https://staging.example.com&quot;}}' -H 'Content-Type: application/json'
+</code></pre>
+<p>It answers <code>{run_ids}</code>; poll <code>GET /api/runs/{id}</code> for the result, as in the <a href="api.html#example-run-a-test-from-ci-and-fail-the-build-if-it-fails">CI example</a>.</p>
+<h2 id="alerts">Alerts</h2>
+<p>Channels (admin): Slack incoming webhook, Microsoft Teams webhook, any webhook (JSON of the run), or email (set <code>AIAUTO_SMTP_HOST</code>, <code>AIAUTO_SMTP_PORT</code>, <code>AIAUTO_SMTP_USER</code>, <code>AIAUTO_SMTP_PASSWORD</code>, <code>AIAUTO_SMTP_FROM</code>).
+<code>on</code> is <code>failed</code> (default), <code>always</code>, or <code>recovered</code> (a pass after a failure). <code>project</code> limits a channel to one project. Set <code>AIAUTO_PUBLIC_URL</code>
+(e.g. <code>https://autopilot.example.com</code>) so the message links to the run. <code>POST /api/notifications/{id}/test</code> sends a clearly-marked test message. A channel that is
+down never affects a run. In the app, <strong>Send a test first</strong> tries a channel before you save it (<code>POST /api/notifications/test</code>).</p>
+<h2 id="flaky-tests">Flaky tests</h2>
+<p><code>GET /api/flaky</code> reads the last runs of each test (per data row). A test is <strong>flaky</strong> when it both passes and fails over its recent runs and the
+result keeps flipping (at least two flips in at least four runs). A test that broke once and stayed broken is <em>failing</em>, not flaky. Each row has
+<code>pass_rate</code>, <code>flips</code>, <code>history</code> (oldest first) and how often replays had to heal.</p>
+<h2 id="more-kinds-of-steps">More kinds of steps</h2>
+<p>All of these work from English, in the editor, from the API, and in the Playwright and Selenium scripts they generate (the scripts stay standalone).</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>In English</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>API call</strong></td>
+<td><code>Call GET /api/health expecting status 200 containing "ok"</code></td>
+<td><code>POST /api/orders expecting 201</code>. In JSON: <code>{"headers": {}, "body": {...}, "expect_status": 200, "expect_contains": "ok", "expect_json": {"data.id": 5}, "save": {"token": "data.token"}}</code>. <code>save</code> makes <code>${token}</code> available to later steps. Relative addresses use the page's origin</td>
+</tr>
+<tr>
+<td><strong>Mock or block the network</strong></td>
+<td><code>Mock /api/cart to return 500</code> · <code>Mock "/api/items" to return 200 with body '{"items": []}'</code> · <code>Block requests to analytics</code> · <code>Stop mocking</code></td>
+<td>Answers the page's <code>fetch</code> and XHR calls whose URL contains the text (<code>*</code> wildcards; <code>re:</code> + a regular expression). The newest rule for a URL wins. Chrome and Edge keep it across page loads; in Firefox and Safari (Selenium) set it again after a navigation. Images, scripts and page loads are not intercepted</td>
+</tr>
+<tr>
+<td><strong>Accessibility scan</strong></td>
+<td><code>Verify the page has no accessibility issues</code> · <code>Check there are no serious accessibility issues</code></td>
+<td>Built-in rules (not axe): image alt, button and link names, form labels, <code>lang</code>, page title, duplicate ids, positive tabindex, empty headings, focusable <code>aria-hidden</code>. Impacts: minor &lt; moderate &lt; serious &lt; critical; the step fails at the level you name (default serious). Looks into open shadow roots; not iframes; no colour-contrast check</td>
+</tr>
+<tr>
+<td><strong>Visual comparison</strong> (see also <em>Baselines</em> below)</td>
+<td><code>Verify the page looks the same as home</code> · <code>... as baseline named home within 0.5%</code></td>
+<td>The first run saves the screenshot as the baseline (the step passes and says so). Later runs compare pixels; a changed pixel is a colour channel moving by more than 24; <code>within N%</code> is the share of pixels allowed to differ (default 0.1%). A failure writes <code>screenshots/visual_&lt;name&gt;_diff.png</code>. To accept a change on purpose run with <code>config.update_baselines: true</code> (scripts: <code>UPDATE_BASELINES=1</code>). Baselines live next to the artifacts (<code>baselines/&lt;test&gt;/</code>, or <code>config.baselines_dir</code> / <code>AIAUTO_BASELINES</code>) <strong>on the machine that runs the test</strong>; scripts use <code>./baselines</code> (<code>BASELINES_DIR</code>). Same browser, size and fonts give the same pixels, so compare on the same machine</td>
+</tr>
+<tr>
+<td><strong>One-time passwords</strong></td>
+<td>type <code>${totp:seed}</code></td>
+<td><code>seed</code> is the authenticator secret (the base32 text behind the QR code), kept as a secret data value. The code is worked out at the step (RFC 6238, 6 digits, 30 s) and masked everywhere</td>
+</tr>
+<tr>
+<td><strong>Codes from an inbox</strong></td>
+<td>type <code>${code:inbox}</code></td>
+<td><code>inbox</code> is a URL that shows the latest message: a mail catcher (Mailpit <code>http://localhost:8025/api/v1/message/latest</code>, MailHog), a webhook inbox or an SMS gateway page. The step waits up to 30 s for a 4-8 digit code, preferring one after "code", "otp" or "verification"</td>
+</tr>
+<tr>
+<td><strong>Saved logins</strong></td>
+<td><em>(already there)</em></td>
+<td>Log in once, save the session, reuse it: <code>config.session</code> / <code>save_session</code> (<a href="user-guide.html">user guide</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Needs <code>Pillow</code> (in <code>requirements.txt</code>) for the pixel comparison; without it a visual step only tells you whether the screenshots are byte-identical.</p>
+<h2 id="baselines">Baselines</h2>
+<p>The <strong>Baselines</strong> tab shows every saved picture (<code>GET /api/baselines</code>, images at <code>/api/baselines/{test}/{name}.png</code>) and can delete one (the next check saves a fresh one).
+When a visual check fails, open the run and select the step: the page shows the baseline, this run's picture and the difference side by side
+(<code>GET /api/runs/{id}/visual</code>), with <strong>Accept the new look</strong>, which makes this run's picture the baseline (<code>POST /api/baselines/approve</code> <code>{run_id, name}</code>).
+Baselines are kept in <code>baselines/</code> next to the artifacts folder (override with <code>AIAUTO_BASELINES</code>).</p>
+<h2 id="in-the-step-editor">In the step editor</h2>
+<p>API calls, network rules, visual checks and accessibility scans have their own fields in Studio's step list (method, address, expected status, body,
+what to save; answer / block / clear; baseline name and allowed difference; the level to fail on) instead of a JSON box.</p>
+<h2 id="for-new-users">For new users</h2>
+<p>Overview shows a <strong>Getting started</strong> checklist (write a test, run it, keep the script, run it automatically, get told when it breaks) that ticks itself off
+and can be hidden.</p><div class="pager"><span>← <a href="user-guide.html">User guide</a></span><span><a href="machines.html">Machines, agents and Docker</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

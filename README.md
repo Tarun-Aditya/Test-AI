@@ -68,6 +68,9 @@ Docker instead: `docker compose up --build`. Full instructions: **[Getting start
 
 | | |
 |---|---|
+| [Overview](docs/overview.md) | What it is, the three ways to use it (web app, Chrome extension, scripts / CLI / CI), what you can do, modes at a glance |
+| [Reference](docs/reference.md) | Every step type and run option (generated from the code) |
+| [Publishing package](confluence-package/README.md) | The documentation as a self-contained HTML tree, Confluence pages with a publisher, and Jira epics and stories |
 | [Getting started](docs/getting-started.md) | Install, sign in, first test, replay, export |
 | [End-to-end demo](docs/demo.md) | 3½-minute narrated walkthrough of every feature, with chapters and transcript |
 | [Feature tour](docs/features.md) | Screenshots and recordings of every feature |

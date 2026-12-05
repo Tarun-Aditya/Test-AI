@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html" class=on>Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a></div><h1>Getting started</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#what-you-need">What you need</a></li><li style="margin-left:0px"><a href="#1-install">1. Install</a></li><li style="margin-left:0px"><a href="#2-start-the-hub-and-sign-in">2. Start the hub and sign in</a></li><li style="margin-left:0px"><a href="#3-your-first-test">3. Your first test</a></li><li style="margin-left:0px"><a href="#4-replay-it-keep-the-script">4. Replay it, keep the script</a></li><li style="margin-left:0px"><a href="#5-optional-turn-on-ai">5. Optional: turn on AI</a></li><li style="margin-left:0px"><a href="#6-optional-more-machines-your-team-your-tools">6. Optional: more machines, your team, your tools</a></li><li style="margin-left:0px"><a href="#updating">Updating</a></li></ul></div><p>From nothing to your first test run in about ten minutes.</p>
+<ul>
+<li><a href="#what-you-need">What you need</a></li>
+<li><a href="#1-install">1. Install</a></li>
+<li><a href="#2-start-the-hub-and-sign-in">2. Start the hub and sign in</a></li>
+<li><a href="#3-your-first-test">3. Your first test</a></li>
+<li><a href="#4-replay-it-keep-the-script">4. Replay it, keep the script</a></li>
+<li><a href="#5-optional-turn-on-ai">5. Optional: turn on AI</a></li>
+<li><a href="#6-optional-more-machines-your-team-your-tools">6. Optional: more machines, your team, your tools</a></li>
+<li><a href="#updating">Updating</a></li>
+</ul>
+<h2 id="what-you-need">What you need</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Needed for</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Python 3.11 – 3.13</strong></td>
+<td>everything</td>
+<td><a href="https://www.python.org/downloads/">python.org/downloads</a>. On Windows tick <em>Add python.exe to PATH</em></td>
+</tr>
+<tr>
+<td>A browser</td>
+<td>running tests</td>
+<td>Setup downloads Playwright's Chromium. For Selenium, the Chrome, Edge or Firefox you already have works: Selenium fetches the matching driver itself</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>optional</td>
+<td>Only for the demo's test design and the <em>Local Git repository</em> integration</td>
+</tr>
+<tr>
+<td>Node.js 20+</td>
+<td>optional</td>
+<td>Only to change the web app's source (<code>web/</code>); the built app ships with the package</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>optional</td>
+<td>Instead of Python, see <a href="#option-c-docker">option C</a></td>
+</tr>
+</tbody>
+</table>
+<p>Works on Windows 10/11, macOS (Intel and Apple silicon) and Linux. 4 GB RAM is enough for two tests at a time;
+each extra parallel browser needs about 0.5–1 GB.</p>
+<h2 id="1-install">1. Install</h2>
+<h3 id="option-a-one-step-recommended">Option A: one step (recommended)</h3>
+<p>Download or clone the repository, open a terminal in its folder, then:</p>
+<p><strong>macOS / Linux</strong></p>
+<pre><code class="language-bash">./setup.sh --demo
+</code></pre>
+<p><strong>Windows</strong> (Command Prompt or PowerShell)</p>
+<pre><code class="language-bat">setup.bat --demo
+</code></pre>
+<p>This creates a private Python environment in <code>.venv</code>, installs the packages and Playwright's Chromium, and with
+<code>--demo</code> fills the database with <a href="database.html#demo-data">demo data</a>: accounts, two projects and twenty real runs
+with reports and videos. Leave out <code>--demo</code> to start empty. Add <code>--all-browsers</code> for Playwright's Firefox and WebKit
+too.</p>
+<p>On a fresh Linux machine a browser may need system libraries: <code>sudo .venv/bin/python -m playwright install-deps</code>.</p>
+<h3 id="option-b-by-hand">Option B: by hand</h3>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m playwright install chromium
+python -m aiauto demo                # optional: demo data
+</code></pre>
+<h3 id="option-c-docker">Option C: Docker</h3>
+<pre><code class="language-bash">docker compose up --build            # hub on http://localhost:8000 plus one agent with every Linux browser
+</code></pre>
+<p>The image contains Chromium, Chrome, Edge, Firefox and WebKit with their drivers and a virtual screen for headed runs.
+Data lives in the <code>autopilot-data</code> volume. More in <a href="machines.html#docker">Machines and Docker</a>.</p>
+<h2 id="2-start-the-hub-and-sign-in">2. Start the hub and sign in</h2>
+<pre><code class="language-bash">./start.sh            # Windows: start.bat      (or: python -m aiauto server --port 8000)
+</code></pre>
+<p>Open <strong>http://localhost:8000</strong>.</p>
+<ul>
+<li><strong>With demo data</strong>: sign in as <code>admin</code> / <code>autopilot-demo</code>. <code>tester</code> and <code>viewer</code> use the same password, so you
+  can see what each role can do.</li>
+<li>
+<p><strong>Without demo data</strong>: the hub prints a one-time <strong>setup code</strong> in its window
+  (<code>No users yet ... setup code: 1a2b3c-...</code>). Enter it in the web app and create your admin account.
+<img alt="Sign-in page" src="../assets/media/screens/sign-in.png" /></p>
+</li>
+<li>
+<p><strong>Just you, no accounts</strong>: start with <code>AIAUTO_AUTH=off</code> (Windows: <code>set AIAUTO_AUTH=off</code>) and there is no sign-in.</p>
+</li>
+</ul>
+<p>Change the demo passwords before anyone else can reach the hub (Admin → Users).</p>
+<h2 id="3-your-first-test">3. Your first test</h2>
+<p>The hub serves practice pages at <strong>http://localhost:8000/demo/</strong>: a shop, a sign-up form, a login app and an
+element playground.</p>
+<ol>
+<li>Open <strong>Studio</strong>.</li>
+<li>Type a test in plain English:</li>
+</ol>
+<p><code>Open http://localhost:8000/demo/shop/index.html
+   Type "wireless mouse" into the search box and press Enter
+   Click the first result containing "Logitech"
+   Select "2" from Quantity
+   Click Add to Cart
+   Go to the cart and make sure it shows "Subtotal (2 items)"</code>
+3. Press <strong>Break down into steps</strong> to see how it was understood (optional), then <strong>Run</strong>.
+4. Watch it live: the browser streams into the page, each element gets a green box, and each step gets its
+   screenshot and the native locator that found it.</p>
+<p><img alt="A test running live in Studio" src="../assets/media/screens/studio-live.png" /></p>
+<p>Make it data-driven: write <code>${brand}</code> instead of <code>Logitech</code>, then under <strong>Test data → Iterations</strong> add one row per run
+(Logitech, HP). Each row becomes its own run, and each row can use a different browser. Tick <strong>Engine: Both</strong> to run
+every row on Playwright and Selenium.</p>
+<p>More in the <a href="user-guide.html#writing-tests">User guide</a>.</p>
+<h2 id="4-replay-it-keep-the-script">4. Replay it, keep the script</h2>
+<p>Open the run (<strong>Runs</strong> → the row). You get:</p>
+<ul>
+<li><strong>Overview</strong>: every step with its screenshot · <strong>Video</strong> · <strong>Report</strong> (one HTML file) · <strong>Code &amp; files</strong>: the
+  generated <code>test_playwright.py</code> and <code>test_selenium.py</code>.</li>
+<li><strong>Replay</strong>: runs the generated script in Script mode. It is faster and needs no AI. If the page changed, it heals
+  the locator and writes a new script.</li>
+<li><strong>Export project</strong>: a zip that runs on any machine with Python, with no hub and no AI:</li>
+</ul>
+<p><code>bash
+  cd my-test &amp;&amp; pip install -r requirements.txt &amp;&amp; python -m playwright install chromium
+  python run.py                                    # every iteration, with its recorded engine and browser
+  python run.py --engine selenium --browser firefox --headed</code>
+- <strong>Save to library</strong> to reuse it later on any engine or machine.</p>
+<p><img alt="A run's page: steps with screenshots, video, scripts, report, replay" src="../assets/media/screens/run-overview.png" /></p>
+<h2 id="5-optional-turn-on-ai">5. Optional: turn on AI</h2>
+<p>Everything above works without AI: the built-in rules parse the test and heuristics find the elements. AI helps with
+free-form descriptions, picks between look-alike elements, and finds controls drawn on a canvas.</p>
+<p>The easiest way is a subscription you are already logged into on the hub machine: install
+<a href="https://claude.com/claude-code">Claude Code</a> and run <code>claude</code> once to log in (or the Cursor or GitHub Copilot CLI).
+Or paste an API key under <strong>Admin → Organisation AI</strong> (Anthropic, or any model through LiteLLM). Each person can also
+use their own under <strong>My AI</strong> (user menu). Press <strong>Test connection</strong> to check.</p>
+<h2 id="6-optional-more-machines-your-team-your-tools">6. Optional: more machines, your team, your tools</h2>
+<ul>
+<li><strong>Run on Windows, macOS or more Linux boxes</strong>: on that machine, install as above, then
+  <code>./agent.sh --server http://HUB:8000 --token &lt;token&gt; --slots 2</code> (Windows: <code>agent.bat ...</code>). Make the token under
+  <strong>Machines → Agent tokens</strong>. Autostart and Docker agents: <a href="deployment.html#installing-an-agent">Deployment</a>.</li>
+<li><strong>Your team</strong>: host the hub on a server, add people under <strong>Admin → Users</strong> or connect company SSO under
+  <strong>Admin → Sign-in</strong>, and split work into <strong>projects</strong>. See <a href="user-guide.html#accounts-roles-and-projects">User guide → Accounts</a>.</li>
+<li><strong>Jira, Confluence, GitHub, Zephyr Scale, Xray, Azure DevOps</strong>: write test cases from stories and send results back.
+  See <a href="integrations.html">Integrations</a>.</li>
+<li><strong>Reports from the data</strong>: the SQLite database has ready-made reporting views. See <a href="database.html">Database</a>.</li>
+</ul>
+<h2 id="updating">Updating</h2>
+<pre><code class="language-bash">git pull
+./setup.sh            # Windows: setup.bat   (re-installs packages; keeps your database and runs)
+</code></pre>
+<p>The database upgrades itself on the next start. Back up <code>aiauto.db</code>, <code>aiauto.key</code> and <code>artifacts/</code> first if you
+care about them (<a href="database.html#back-up-move-reset">how</a>).</p>
+<p>See everything it can do in the <a href="features.html">feature tour</a>. If something doesn't work, see <a href="troubleshooting.html">Troubleshooting</a>.</p><div class="pager"><span>← <a href="../index.html">Autopilot: AI test automation</a></span><span><a href="variant-web-app.html">Variant 1: Web app (hub)</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

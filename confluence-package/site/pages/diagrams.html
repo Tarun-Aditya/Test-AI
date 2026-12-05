@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All diagrams · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html" class=on>All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a> › <a href="architecture.html">Architecture: how it works</a></div><h1>All diagrams</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#1-system-context">1. System context</a></li><li style="margin-left:0px"><a href="#2-inside-the-hub">2. Inside the hub</a></li><li style="margin-left:0px"><a href="#3-deployment-modes">3. Deployment modes</a></li><li style="margin-left:0px"><a href="#4-network-and-ports">4. Network and ports</a></li><li style="margin-left:0px"><a href="#5-agent-install-connect-run">5. Agent: install, connect, run</a></li><li style="margin-left:0px"><a href="#6-life-of-a-run">6. Life of a run</a></li><li style="margin-left:0px"><a href="#7-run-states">7. Run states</a></li><li style="margin-left:0px"><a href="#8-scheduling-which-machine-runs-it">8. Scheduling: which machine runs it</a></li><li style="margin-left:0px"><a href="#9-one-click-many-runs">9. One click, many runs</a></li><li style="margin-left:0px"><a href="#10-finding-the-element-for-a-step">10. Finding the element for a step</a></li><li style="margin-left:0px"><a href="#11-replay-and-self-healing">11. Replay and self-healing</a></li><li style="margin-left:0px"><a href="#12-which-ai-answers">12. Which AI answers</a></li><li style="margin-left:0px"><a href="#13-sign-in-and-sso">13. Sign-in and SSO</a></li><li style="margin-left:0px"><a href="#14-who-sees-what-roles-and-projects">14. Who sees what: roles and projects</a></li><li style="margin-left:0px"><a href="#15-secrets-where-they-go">15. Secrets: where they go</a></li><li style="margin-left:0px"><a href="#16-test-design-and-write-back">16. Test design and write-back</a></li><li style="margin-left:0px"><a href="#17-data-model">17. Data model</a></li><li style="margin-left:0px"><a href="#18-from-description-to-portable-script">18. From description to portable script</a></li><li style="margin-left:0px"><a href="#19-live-view-how-frames-reach-you">19. Live view: how frames reach you</a></li><li style="margin-left:0px"><a href="#20-ci-pipelines">20. CI pipelines</a></li></ul></div><p>Every block diagram of Autopilot in one place. GitHub draws them; the prose around each lives in the linked guide.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#1-system-context">1. System context</a></td>
+<td><a href="#8-scheduling-which-machine-runs-it">8. Scheduling: which machine runs it</a></td>
+<td><a href="#15-secrets-where-they-go">15. Secrets: where they go</a></td>
+</tr>
+<tr>
+<td><a href="#2-inside-the-hub">2. Inside the hub</a></td>
+<td><a href="#9-one-click-many-runs">9. One click, many runs</a></td>
+<td><a href="#16-test-design-and-write-back">16. Test design and write-back</a></td>
+</tr>
+<tr>
+<td><a href="#3-deployment-modes">3. Deployment modes</a></td>
+<td><a href="#10-finding-the-element-for-a-step">10. Finding the element for a step</a></td>
+<td><a href="#17-data-model">17. Data model</a></td>
+</tr>
+<tr>
+<td><a href="#4-network-and-ports">4. Network and ports</a></td>
+<td><a href="#11-replay-and-self-healing">11. Replay and self-healing</a></td>
+<td><a href="#18-from-description-to-portable-script">18. From description to portable script</a></td>
+</tr>
+<tr>
+<td><a href="#5-agent-install-connect-run">5. Agent: install, connect, run</a></td>
+<td><a href="#12-which-ai-answers">12. Which AI answers</a></td>
+<td><a href="#19-live-view-how-frames-reach-you">19. Live view: how frames reach you</a></td>
+</tr>
+<tr>
+<td><a href="#6-life-of-a-run">6. Life of a run</a></td>
+<td><a href="#13-sign-in-and-sso">13. Sign-in and SSO</a></td>
+<td><a href="#20-ci-pipelines">20. CI pipelines</a></td>
+</tr>
+<tr>
+<td><a href="#7-run-states">7. Run states</a></td>
+<td><a href="#14-who-sees-what-roles-and-projects">14. Who sees what: roles and projects</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-system-context">1. System context</h2>
+<p>Who and what Autopilot talks to. (<a href="architecture.html">Architecture</a>)</p>
+<p><img alt="Diagram 1" src="../assets/diagrams/diagrams-1.png" /></p>
+<h2 id="2-inside-the-hub">2. Inside the hub</h2>
+<p>The parts of the hub process and what each holds. (<a href="architecture.html#the-parts">Architecture → The parts</a>)</p>
+<p><img alt="Diagram 2" src="../assets/diagrams/diagrams-2.png" /></p>
+<h2 id="3-deployment-modes">3. Deployment modes</h2>
+<p>From one laptop to a hub with agents and grids. (<a href="deployment.html">Deployment</a>)</p>
+<p><img alt="Diagram 3" src="../assets/diagrams/diagrams-3.png" /></p>
+<h2 id="4-network-and-ports">4. Network and ports</h2>
+<p>Everything connects to the hub; nothing connects to an agent. (<a href="deployment.html#network-and-ports">Deployment → Network</a>)</p>
+<p><img alt="Diagram 4" src="../assets/diagrams/diagrams-4.png" /></p>
+<h2 id="5-agent-install-connect-run">5. Agent: install, connect, run</h2>
+<p>(<a href="deployment.html#installing-an-agent">Deployment → Installing an agent</a>)</p>
+<p><img alt="Diagram 5" src="../assets/diagrams/diagrams-5.png" /></p>
+<h2 id="6-life-of-a-run">6. Life of a run</h2>
+<p>(<a href="architecture.html#life-of-a-run">Architecture → Life of a run</a>)</p>
+<p><img alt="Diagram 6" src="../assets/diagrams/diagrams-6.png" /></p>
+<h2 id="7-run-states">7. Run states</h2>
+<p><img alt="Diagram 7" src="../assets/diagrams/diagrams-7.png" /></p>
+<h2 id="8-scheduling-which-machine-runs-it">8. Scheduling: which machine runs it</h2>
+<p>(<a href="machines.html#parallel-runs">Machines → Parallel runs</a>)</p>
+<p><img alt="Diagram 8" src="../assets/diagrams/diagrams-8.png" /></p>
+<h2 id="9-one-click-many-runs">9. One click, many runs</h2>
+<p><img alt="Diagram 9" src="../assets/diagrams/diagrams-9.png" /></p>
+<h2 id="10-finding-the-element-for-a-step">10. Finding the element for a step</h2>
+<p>(<a href="architecture.html#finding-the-element-for-a-step">Architecture → Finding the element</a>)</p>
+<p><img alt="Diagram 10" src="../assets/diagrams/diagrams-10.png" /></p>
+<h2 id="11-replay-and-self-healing">11. Replay and self-healing</h2>
+<p>(<a href="user-guide.html#replay-self-healing-and-the-library">User guide → Replay</a>)</p>
+<p><img alt="Diagram 11" src="../assets/diagrams/diagrams-11.png" /></p>
+<h2 id="12-which-ai-answers">12. Which AI answers</h2>
+<p>(<a href="architecture.html#ai-where-it-is-used-and-where-it-is-not">Architecture → AI</a>)</p>
+<p><img alt="Diagram 12" src="../assets/diagrams/diagrams-12.png" /></p>
+<h2 id="13-sign-in-and-sso">13. Sign-in and SSO</h2>
+<p>(<a href="user-guide.html#accounts-roles-and-projects">User guide → Accounts</a>)</p>
+<p><img alt="Diagram 13" src="../assets/diagrams/diagrams-13.png" /></p>
+<h2 id="14-who-sees-what-roles-and-projects">14. Who sees what: roles and projects</h2>
+<p><img alt="Diagram 14" src="../assets/diagrams/diagrams-14.png" /></p>
+<h2 id="15-secrets-where-they-go">15. Secrets: where they go</h2>
+<p><img alt="Diagram 15" src="../assets/diagrams/diagrams-15.png" /></p>
+<h2 id="16-test-design-and-write-back">16. Test design and write-back</h2>
+<p>(<a href="integrations.html">Integrations</a>)</p>
+<p><img alt="Diagram 16" src="../assets/diagrams/diagrams-16.png" /></p>
+<h2 id="17-data-model">17. Data model</h2>
+<p>(<a href="database.html">Database</a>)</p>
+<p><img alt="Diagram 17" src="../assets/diagrams/diagrams-17.png" /></p>
+<h2 id="18-from-description-to-portable-script">18. From description to portable script</h2>
+<p>(<a href="architecture.html#first-run-replay-generated-script-exported-project">Architecture → First run, replay, script, project</a>)</p>
+<p><img alt="Diagram 18" src="../assets/diagrams/diagrams-18.png" /></p>
+<h2 id="19-live-view-how-frames-reach-you">19. Live view: how frames reach you</h2>
+<p><img alt="Diagram 19" src="../assets/diagrams/diagrams-19.png" /></p>
+<h2 id="20-ci-pipelines">20. CI pipelines</h2>
+<p>(<a href="development.html#ci">Development → CI</a>)</p>
+<p><img alt="Diagram 20" src="../assets/diagrams/diagrams-20.png" /></p><div class="pager"><span>← <a href="architecture.html">Architecture: how it works</a></span><span><a href="deployment.html">Deployment: every mode</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

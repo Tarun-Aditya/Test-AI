@@ -1,0 +1,193 @@
+<ac:structured-macro ac:name="toc"><ac:parameter ac:name="minLevel">2</ac:parameter><ac:parameter ac:name="maxLevel">3</ac:parameter></ac:structured-macro><p>Screenshots and recordings of every part of Autopilot. For the whole story in one narrated video, see the
+<strong><ac:link><ri:page ri:content-title="End-to-end demo (voice-over)"/><ac:link-body>end-to-end demo</ac:link-body></ac:link></strong>. All of them come from a hub loaded with
+<ac:link ac:anchor="demo-data"><ri:page ri:content-title="Database and reporting views"/><ac:link-body>demo data</ac:link-body></ac:link> (<code>./setup.sh --demo</code>), with AI off, so you'll see exactly this after setup.
+The animated previews play here; each links to a full-quality MP4.</p>
+<ul>
+<li><a href="#write-a-test-and-watch-it-run">Write a test and watch it run</a></li>
+<li><a href="#a-business-paragraph-instead-of-steps">A business paragraph instead of steps</a></li>
+<li><a href="#data-driven-runs-both-engines-several-machines">Data-driven runs, both engines, several machines</a></li>
+<li><a href="#every-run-steps-video-scripts-report-replay">Every run: steps, video, scripts, report, replay</a></li>
+<li><a href="#what-a-run-records">What a run records</a></li>
+<li><a href="#when-a-test-fails">When a test fails</a></li>
+<li><a href="#overview-and-run-history">Overview and run history</a></li>
+<li><a href="#test-design-from-a-story">Test design from a story</a></li>
+<li><a href="#library-and-saved-logins">Library and saved logins</a></li>
+<li><a href="#machines-and-agents">Machines and agents</a></li>
+<li><a href="#admin-ai-integrations-sign-in-users-projects">Admin: AI, integrations, sign-in, users, projects</a></li>
+<li><a href="#my-ai">My AI</a></li>
+<li><a href="#dark-theme-and-phones">Dark theme and phones</a></li>
+</ul>
+<h2 id="write-a-test-and-watch-it-run">Write a test and watch it run</h2>
+<p>Type the test in plain English, press <strong>Break down into steps</strong> to see how it was understood, then <strong>Run test</strong>. The
+browser streams into the page with each element boxed in green, and each step appears with its screenshot, its
+native locator and how the element was found.</p>
+<p><ac:structured-macro ac:name="multimedia" ac:schema-version="1"><ac:parameter ac:name="name"><ri:attachment ri:filename="media-videos-studio-run.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:parameter><ac:parameter ac:name="autostart">false</ac:parameter><ac:parameter ac:name="width">900</ac:parameter></ac:structured-macro></p><p><em>Writing a test in Studio and watching it run live</em></p>
+<p><em><ac:link><ri:attachment ri:filename="media-videos-studio-run.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment><ac:link-body>Full video (MP4, 33 s)</ac:link-body></ac:link></em></p>
+<table>
+<thead>
+<tr>
+<th>The steps, editable before running</th>
+<th>Running live</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ac:image ac:width="900" ac:alt="Studio with the test broken into steps"><ri:attachment ri:filename="media-screens-studio-finished.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="Live view while the test runs"><ri:attachment ri:filename="media-screens-studio-live.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-business-paragraph-instead-of-steps">A business paragraph instead of steps</h2>
+<p>Paste the scenario as an analyst writes it: third person, no quotes, several fields in one sentence, expected results in
+plain words. It is split into steps with or without AI, secrets are lifted into masked Test data, and anything it can't
+know (the page address, paraphrased messages, expectations with no concrete text) is listed under <em>Check before you
+run</em>. Details: <ac:link ac:anchor="a-business-paragraph-instead-of-steps"><ri:page ri:content-title="User guide"/><ac:link-body>User guide</ac:link-body></ac:link>.</p>
+<p><ac:image ac:width="900" ac:alt="A business paragraph split into steps"><ri:attachment ri:filename="media-screens-paragraph-breakdown.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="data-driven-runs-both-engines-several-machines">Data-driven runs, both engines, several machines</h2>
+<p><code>${placeholders}</code> in the test, one row per iteration under <strong>Test data</strong> (each row can pick its own browser), <strong>Both</strong>
+engines, and two machines sharing the work: one click starts 2 iterations × 2 engines = 4 runs, spread over the hub
+and an agent.</p>
+<p><ac:structured-macro ac:name="multimedia" ac:schema-version="1"><ac:parameter ac:name="name"><ri:attachment ri:filename="media-videos-iterations.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:parameter><ac:parameter ac:name="autostart">false</ac:parameter><ac:parameter ac:name="width">900</ac:parameter></ac:structured-macro></p><p><em>Iterations on both engines across two machines</em></p>
+<p><em><ac:link><ri:attachment ri:filename="media-videos-iterations.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment><ac:link-body>Full video (MP4, 36 s)</ac:link-body></ac:link></em></p>
+<p><ac:image ac:width="900" ac:alt="The iterations grid in Studio"><ri:attachment ri:filename="media-screens-studio-iterations.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="every-run-steps-video-scripts-report-replay">Every run: steps, video, scripts, report, replay</h2>
+<p>Each run has its own page: every step with its screenshot, the recording, the generated Playwright and Selenium
+scripts and every file, the single-file report, the data and options used, and <strong>Replay</strong> (the generated script, on
+any machine, engine or browser, with the same or new data).</p>
+<p><ac:structured-macro ac:name="multimedia" ac:schema-version="1"><ac:parameter ac:name="name"><ri:attachment ri:filename="media-videos-run-page.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:parameter><ac:parameter ac:name="autostart">false</ac:parameter><ac:parameter ac:name="width">900</ac:parameter></ac:structured-macro></p><p><em>Touring a run&#x27;s page and replaying it</em></p>
+<p><em><ac:link><ri:attachment ri:filename="media-videos-run-page.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment><ac:link-body>Full video (MP4, 56 s)</ac:link-body></ac:link></em></p>
+<table>
+<thead>
+<tr>
+<th>Steps</th>
+<th>Scripts &amp; files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ac:image ac:width="900" ac:alt="A run's steps with screenshots"><ri:attachment ri:filename="media-screens-run-overview.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="The generated scripts and run folder"><ri:attachment ri:filename="media-screens-run-code.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+<tr>
+<td><strong>Video</strong></td>
+<td><strong>Report</strong></td>
+</tr>
+<tr>
+<td><ac:image ac:width="900" ac:alt="The run's video"><ri:attachment ri:filename="media-screens-run-video.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="The report inside the app"><ri:attachment ri:filename="media-screens-run-report.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+<tr>
+<td><strong>Data &amp; settings</strong></td>
+<td><strong>Replay</strong></td>
+</tr>
+<tr>
+<td><ac:image ac:width="900" ac:alt="Data and settings of the run"><ri:attachment ri:filename="media-screens-run-data.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="Replay options"><ri:attachment ri:filename="media-screens-run-replay.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-a-run-records">What a run records</h2>
+<p>Every run records its browser, highlight boxes included: this is the <code>video.webm</code> the demo's cart test wrote
+(shown here as a GIF). The same recording is embedded in <code>report.html</code>, a single file you can send to anyone.</p>
+<p><ac:structured-macro ac:name="multimedia" ac:schema-version="1"><ac:parameter ac:name="name"><ri:attachment ri:filename="media-videos-run-recording.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:parameter><ac:parameter ac:name="autostart">false</ac:parameter><ac:parameter ac:name="width">900</ac:parameter></ac:structured-macro></p><p><em>The recording a run makes</em></p>
+<p><ac:image ac:width="900" ac:alt="report.html opened on its own"><ri:attachment ri:filename="media-screens-report-html.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="when-a-test-fails">When a test fails</h2>
+<p>The step that failed, what it expected and what the page showed, with the screenshot at that moment. Here the
+demo's test design caught the sign-up form's planted bug: age 100 is accepted.</p>
+<p><ac:image ac:width="900" ac:alt="A failed run showing the failing step and its screenshot"><ri:attachment ri:filename="media-screens-run-failed.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="overview-and-run-history">Overview and run history</h2>
+<table>
+<thead>
+<tr>
+<th>Overview: pass rate, what needs attention, what's running, story coverage</th>
+<th>Runs: grouped by launch, filters, replay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ac:image ac:width="900" ac:alt="Overview of the Default project with one failure"><ri:attachment ri:filename="media-screens-overview-default.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="Run history"><ri:attachment ri:filename="media-screens-runs.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+</tbody>
+</table>
+<h2 id="test-design-from-a-story">Test design from a story</h2>
+<p>Paste a story (or pick one from Jira): Autopilot reads its acceptance criteria and the code that implements it (here,
+a commit naming <code>DEMO-1</code> in a Local Git repository), and writes positive, negative and boundary cases with rules.
+Approve, run, and send the results to your tools.</p>
+<p><ac:structured-macro ac:name="multimedia" ac:schema-version="1"><ac:parameter ac:name="name"><ri:attachment ri:filename="media-videos-test-design.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:parameter><ac:parameter ac:name="autostart">false</ac:parameter><ac:parameter ac:name="width">900</ac:parameter></ac:structured-macro></p><p><em>Designing test cases from a pasted story</em></p>
+<p><em><ac:link><ri:attachment ri:filename="media-videos-test-design.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment><ac:link-body>Full video (MP4, 12 s)</ac:link-body></ac:link></em></p>
+<p><ac:image ac:width="900" ac:alt="The test design with its 13 cases, coverage and results"><ri:attachment ri:filename="media-screens-test-design-full.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="library-and-saved-logins">Library and saved logins</h2>
+<table>
+<thead>
+<tr>
+<th>Library: saved scripts, run on any engine or machine</th>
+<th>Saved logins: start runs already signed in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ac:image ac:width="900" ac:alt="Library"><ri:attachment ri:filename="media-screens-library.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="Saved logins"><ri:attachment ri:filename="media-screens-saved-logins.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+</tbody>
+</table>
+<h2 id="machines-and-agents">Machines and agents</h2>
+<p>The hub, every agent and every grid, online or not, with its engines, browsers and slots, and one token per machine.
+<strong>Add a machine</strong> shows the exact commands. Setup for each OS: <ac:link ac:anchor="installing-an-agent"><ri:page ri:content-title="Deployment: every mode"/><ac:link-body>Deployment</ac:link-body></ac:link>.</p>
+<p><ac:structured-macro ac:name="multimedia" ac:schema-version="1"><ac:parameter ac:name="name"><ri:attachment ri:filename="media-videos-machines.mp4"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:parameter><ac:parameter ac:name="autostart">false</ac:parameter><ac:parameter ac:name="width">900</ac:parameter></ac:structured-macro></p><p><em>Machines page and the add-a-machine instructions</em></p>
+<p><ac:image ac:width="900" ac:alt="Machines with an agent online"><ri:attachment ri:filename="media-screens-machines.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="admin-ai-integrations-sign-in-users-projects">Admin: AI, integrations, sign-in, users, projects</h2>
+<table>
+<thead>
+<tr>
+<th>Organisation AI</th>
+<th>Integrations (tokens only)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ac:image ac:width="900" ac:alt="Organisation AI settings"><ri:attachment ri:filename="media-screens-admin-ai.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="Integrations"><ri:attachment ri:filename="media-screens-admin-integrations.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+<tr>
+<td><strong>Sign-in (SSO)</strong></td>
+<td><strong>Users and roles</strong></td>
+</tr>
+<tr>
+<td><ac:image ac:width="900" ac:alt="SSO settings"><ri:attachment ri:filename="media-screens-admin-sso.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="Users"><ri:attachment ri:filename="media-screens-admin-users.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+<tr>
+<td><strong>Projects</strong></td>
+<td><strong>Sign-in page</strong></td>
+</tr>
+<tr>
+<td><ac:image ac:width="900" ac:alt="Projects"><ri:attachment ri:filename="media-screens-admin-projects.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="Sign-in page"><ri:attachment ri:filename="media-screens-sign-in.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+</tbody>
+</table>
+<h2 id="my-ai">My AI</h2>
+<p>Each person can use their own Claude, Copilot or Cursor subscription, or a key, for their own runs.</p>
+<p><ac:image ac:width="900" ac:alt="My AI"><ri:attachment ri:filename="media-screens-my-ai.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<h2 id="dark-theme-and-phones">Dark theme and phones</h2>
+<table>
+<thead>
+<tr>
+<th>Dark theme</th>
+<th>Phone: overview</th>
+<th>Phone: a run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><ac:image ac:width="900" ac:alt="A run in the dark theme"><ri:attachment ri:filename="media-screens-run-overview-dark.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="Overview on a phone"><ri:attachment ri:filename="media-screens-phone-overview.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+<td><ac:image ac:width="900" ac:alt="A run on a phone"><ri:attachment ri:filename="media-screens-phone-run.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p>How these were made: a script signs in to a demo hub with Playwright, opens each page and records Chrome's screen
+while it writes a test, runs it, opens a run, designs cases and so on. Re-make them after UI changes the same way.</p><h2>Pages in this section</h2><ac:structured-macro ac:name="children"><ac:parameter ac:name="all">false</ac:parameter></ac:structured-macro>

@@ -1,0 +1,59 @@
+<ac:structured-macro ac:name="toc"><ac:parameter ac:name="minLevel">2</ac:parameter><ac:parameter ac:name="maxLevel">3</ac:parameter></ac:structured-macro><p>The extension puts Autopilot in a side panel next to the page you are testing. It is <strong>another mode of the server</strong>: the page is driven by the
+hub's own engine through Chrome's debugging protocol, so a test runs exactly as it would on the hub, with the same locators, healing, scripts,
+reports and videos. Every run it starts appears on the hub as a normal run.</p>
+<h2 id="what-you-can-do">What you can do</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Run a scenario</strong></td>
+<td>Paste a scenario (English, a paragraph) and run it on the tab you have open; it follows new tabs, and works through iframes and shadow roots</td>
+</tr>
+<tr>
+<td><strong>Record a flow</strong></td>
+<td>Click through the page; every click, entry, choice, hover, drag, upload, dialog, scroll and key becomes a step in the same format. Pause, undo, add a check</td>
+</tr>
+<tr>
+<td><strong>Check replay</strong></td>
+<td>Replays a recording now, on the tab, and marks every step that does not reproduce</td>
+</tr>
+<tr>
+<td><strong>Fix a step</strong></td>
+<td>Pick the right element on the page when a step fails</td>
+</tr>
+<tr>
+<td><strong>Edit a recording</strong></td>
+<td>Change values, reorder, turn a typed value into a data variable, add checks, remove steps</td>
+</tr>
+<tr>
+<td><strong>Run step by step</strong></td>
+<td>Pause before each step, <strong>Next step</strong>, <strong>Stop</strong></td>
+</tr>
+<tr>
+<td><strong>From the hub</strong></td>
+<td>Replay a saved script or a past run on this tab; <strong>Save as a script</strong> to the library</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<p><ac:image ac:width="900" ac:alt="Diagram 1"><ri:attachment ri:filename="diagrams-variant-chrome-extension-1.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p>The extension holds no test logic of its own. It forwards DevTools commands to the hub and shows the hub's events in the panel; the hub
+presents your tab to Playwright as a browser it can attach to.</p>
+<h2 id="setup">Setup</h2>
+<ol>
+<li>Run a hub (<code>./start.sh</code>).</li>
+<li>In Chrome 126+ (or Edge and other Chromium browsers): <code>chrome://extensions</code> → Developer mode → <strong>Load unpacked</strong> → the <code>extension/</code> folder.</li>
+<li>Open the panel (toolbar icon), enter the hub address (and sign in if the hub has accounts).</li>
+<li>Chrome shows a <strong>"debugging this browser"</strong> bar while a run or recording is active. That is how real clicks and typing reach the page; do not
+   press Cancel on it (that stops the run).</li>
+</ol>
+<p>The panel asks before running on a site you have not allowed (Settings), and before risky steps.</p>
+<h2 id="screens">Screens</h2>
+<p><ac:image ac:width="900" ac:alt="Panel"><ri:attachment ri:filename="media-extension-panel-newtab.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="900" ac:alt="Recorder"><ri:attachment ri:filename="media-extension-recorder.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p>Full details, replay strategy and tests: <ac:link><ri:page ri:content-title="Chrome extension guide"/><ac:link-body>Chrome extension guide</ac:link-body></ac:link>.</p><h2>Pages in this section</h2><ac:structured-macro ac:name="children"><ac:parameter ac:name="all">false</ac:parameter></ac:structured-macro>

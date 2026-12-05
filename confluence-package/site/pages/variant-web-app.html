@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant 1: Web app (hub) · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html" class=on>Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html">Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a></div><h1>Variant 1: Web app (hub)</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#the-pages">The pages</a></li><li style="margin-left:0px"><a href="#studio">Studio</a></li><li style="margin-left:0px"><a href="#a-runs-page">A run&#x27;s page</a></li><li style="margin-left:0px"><a href="#automation">Automation</a></li><li style="margin-left:0px"><a href="#teams">Teams</a></li><li style="margin-left:0px"><a href="#videos">Videos</a></li></ul></div><p>The hub is a small server with a web app. It parses tests, runs them (itself or on agents), keeps every result in SQLite, and serves the pages
+below. Start it with <code>./start.sh</code> (macOS, Linux) or <code>start.bat</code> (Windows), or <code>docker compose up</code>; open <strong>http://localhost:8000</strong>.
+First sign-in: with <code>--demo</code> data, <code>admin</code> / <code>autopilot-demo</code>; otherwise the hub prints a one-time setup code to create the admin account.</p>
+<p><img alt="Overview" src="../assets/media/screens/overview.png" /></p>
+<h2 id="the-pages">The pages</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overview</strong></td>
+<td>Pass rate, runs in the last 24 hours, what needs attention, flaky tests, what is running now, how each story is covered. A <strong>Getting started</strong> checklist for new users</td>
+</tr>
+<tr>
+<td><strong>Test design</strong></td>
+<td>A story (from Jira / Azure DevOps, or pasted) and its code become positive, negative and boundary test cases, linked to runs and written back to trackers and test tools</td>
+</tr>
+<tr>
+<td><strong>Studio</strong></td>
+<td>Describe a test, watch it run live with every element highlighted, edit the steps, keep the script</td>
+</tr>
+<tr>
+<td><strong>Runs</strong></td>
+<td>Every run, grouped by launch, with its report, video, screenshots, scripts and replay</td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td>Reusable scripts with native locators; run on any engine or machine; <strong>Schedule</strong> a script</td>
+</tr>
+<tr>
+<td><strong>Saved logins</strong></td>
+<td>Cookies and local storage a run can start with (SSO, MFA)</td>
+</tr>
+<tr>
+<td><strong>Automation</strong></td>
+<td>Schedules, CI hooks, alerts, flaky tests, visual baselines</td>
+</tr>
+<tr>
+<td><strong>Machines</strong></td>
+<td>The hub, agents and browser grids that run tests</td>
+</tr>
+<tr>
+<td><strong>Admin</strong></td>
+<td>AI providers, integrations, sign-in and SSO, users, projects</td>
+</tr>
+</tbody>
+</table>
+<h2 id="studio">Studio</h2>
+<p><img alt="Studio" src="../assets/media/screens/studio-live.png" /></p>
+<ol>
+<li><strong>Describe the test</strong> in English, or switch to <strong>From library</strong> to run a saved script.</li>
+<li><strong>Break down into steps</strong> to see (and edit) what Autopilot understood. Steps that are more than "a thing and a value" (API call, network
+   rule, visual check, accessibility scan) have their own fields.</li>
+<li><strong>Test data</strong>: values as a table, JSON, or <strong>iterations</strong> (a grid: one run per row, each with its own browser and values). Mark values as secret.</li>
+<li><strong>Settings and Sign-in</strong>: browser, timeout, video, live view, highlight, self-heal, AI; start from a saved login.</li>
+<li>Choose the <strong>engine</strong> (Playwright, Selenium or both) and the <strong>machine</strong> (this hub, any free machine, several), then <strong>Run test</strong>.</li>
+</ol>
+<p>While it runs you see the browser live, each element framed in green (dashed when found, solid when done), and a screenshot per step.</p>
+<h2 id="a-runs-page">A run's page</h2>
+<p>Steps with their screenshots (and, for a visual check, the baseline, the picture and the difference with <strong>Accept the new look</strong>), the video,
+scripts and files, the HTML report, data and settings. From here you can <strong>Replay</strong> the script on any engine, browser or machine, or <strong>save it to
+the Library</strong>.</p>
+<p><img alt="A run" src="../assets/media/screens/run-overview.png" /></p>
+<h2 id="automation">Automation</h2>
+<p><img alt="Automation" src="../assets/media/screens/automation-schedules.png" /></p>
+<p>Schedules, CI hook URLs, alert channels, flaky-test list and baselines: see <a href="automation.html">Automation</a>.</p>
+<h2 id="teams">Teams</h2>
+<p>Accounts with roles (admin: everything; tester: write; viewer: read), SSO with OpenID Connect, projects that keep each team's runs, scripts and
+logins apart, and each person's own AI. See <a href="user-guide.html">User guide</a> and <a href="architecture.html">Architecture</a>.</p>
+<h2 id="videos">Videos</h2>
+<p><img alt="Studio run" src="../assets/media/videos/studio-run.gif" /></p>
+<p><em><a href="../assets/media/videos/studio-run.mp4">Watch: writing a test and watching it run</a></em></p><h2 id="child-pages">Pages in this section</h2><div class="children"><a href="user-guide.html"><b>User guide</b></a><a href="automation.html"><b>Automation: schedules, hooks, alerts, flaky tests</b></a><a href="machines.html"><b>Machines, agents and Docker</b></a></div><div class="pager"><span>← <a href="getting-started.html">Getting started</a></span><span><a href="user-guide.html">User guide</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database and reporting views · Autopilot</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="top"><b>✦ Autopilot</b><small>AI test automation · documentation</small><span class="sp"></span><a href="../index.html">Home</a></div>
+<div class="wrap"><nav class="tree" aria-label="Pages"><div class="grp">Documentation</div><ul><li><a href="../index.html">Autopilot: AI test automation</a><ul><li><a href="getting-started.html">Getting started</a></li><li><a href="variant-web-app.html">Variant 1: Web app (hub)</a><ul><li><a href="user-guide.html">User guide</a></li><li><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a></li><li><a href="machines.html">Machines, agents and Docker</a></li></ul></li><li><a href="variant-chrome-extension.html">Variant 2: Chrome extension</a><ul><li><a href="chrome-extension.html">Chrome extension guide</a></li></ul></li><li><a href="variant-scripts-ci.html">Variant 3: Scripts, CLI and CI</a><ul><li><a href="api.html">REST API</a></li></ul></li><li><a href="reference.html">Reference: step types and run options</a><ul><li><a href="configuration.html">Configuration (environment variables)</a></li><li><a href="database.html" class=on>Database and reporting views</a></li></ul></li><li><a href="architecture.html">Architecture: how it works</a><ul><li><a href="diagrams.html">All diagrams</a></li></ul></li><li><a href="deployment.html">Deployment: every mode</a></li><li><a href="integrations.html">Integrations: Jira, Confluence, GitHub, test tools</a></li><li><a href="features.html">Feature tour</a><ul><li><a href="demo.html">End-to-end demo (voice-over)</a></li><li><a href="gallery.html">Videos and screenshots</a></li></ul></li><li><a href="development.html">Development and testing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="whats-new.html">What&#x27;s new</a></li></ul></li></ul></nav><main><div class="crumbs"><a href="../index.html">Autopilot: AI test automation</a> › <a href="reference.html">Reference: step types and run options</a></div><h1>Database and reporting views</h1><div class="toc"><b>On this page</b><ul><li style="margin-left:0px"><a href="#where-it-is">Where it is</a></li><li style="margin-left:0px"><a href="#demo-data">Demo data</a></li><li style="margin-left:0px"><a href="#opening-it">Opening it</a></li><li style="margin-left:0px"><a href="#reporting-views-start-here">Reporting views (start here)</a></li><li style="margin-left:0px"><a href="#example-queries">Example queries</a></li><li style="margin-left:0px"><a href="#tables">Tables</a></li><li style="margin-left:0px"><a href="#how-the-tables-relate">How the tables relate</a></li><li style="margin-left:0px"><a href="#back-up-move-reset">Back up, move, reset</a></li><li style="margin-left:0px"><a href="#rules-for-writing-to-it">Rules for writing to it</a></li></ul></div><p>The hub keeps everything in one <strong>SQLite</strong> file. You can open it with any SQLite tool to report on test results,
+build dashboards or export data. This page lists every table, the ready-made reporting views, example queries, and
+how to back up, reset or fill it with demo data.</p>
+<ul>
+<li><a href="#where-it-is">Where it is</a></li>
+<li><a href="#demo-data">Demo data</a></li>
+<li><a href="#opening-it">Opening it</a></li>
+<li><a href="#reporting-views-start-here">Reporting views (start here)</a></li>
+<li><a href="#example-queries">Example queries</a></li>
+<li><a href="#tables">Tables</a></li>
+<li><a href="#how-the-tables-relate">How the tables relate</a></li>
+<li><a href="#back-up-move-reset">Back up, move, reset</a></li>
+<li><a href="#rules-for-writing-to-it">Rules for writing to it</a></li>
+</ul>
+<h2 id="where-it-is">Where it is</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Default</th>
+<th>Set with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database</td>
+<td><code>./aiauto.db</code> (where you start the hub)</td>
+<td><code>AIAUTO_DB=/path/to/aiauto.db</code></td>
+</tr>
+<tr>
+<td>Write-ahead log (part of the database while the hub runs)</td>
+<td><code>aiauto.db-wal</code>, <code>aiauto.db-shm</code></td>
+<td>(follows the database)</td>
+</tr>
+<tr>
+<td>Encryption key for stored secrets</td>
+<td><code>./aiauto.key</code> next to the database</td>
+<td><code>AIAUTO_SECRET_KEY</code> (any long string)</td>
+</tr>
+<tr>
+<td>Run folders (reports, videos, screenshots, scripts)</td>
+<td><code>./artifacts/&lt;run_id&gt;/</code></td>
+<td><code>AIAUTO_ARTIFACTS</code></td>
+</tr>
+<tr>
+<td>Docker</td>
+<td><code>/data/aiauto.db</code>, <code>/data/artifacts</code> in the <code>autopilot-data</code> volume</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The database holds metadata, results and paths. Videos, screenshots and reports stay as files under the artifacts
+folder: <code>runs.video</code> and <code>steps.screenshot</code> are paths relative to <code>artifacts/&lt;run_id&gt;/</code>.</p>
+<h2 id="demo-data">Demo data</h2>
+<p>To get a database full of real data to explore:</p>
+<pre><code class="language-bash">python -m aiauto demo                      # fills ./aiauto.db and ./artifacts (stop the hub first)
+python -m aiauto demo --db demo.db --artifacts demo_artifacts   # or into separate files
+</code></pre>
+<p>It starts a hub, creates everything through the API and runs the example tests against the practice pages the hub
+serves at <code>/demo/</code>, so every row is real: reports, videos and generated scripts included. AI is off while it loads,
+so it needs no AI account and gives the same result each time. It takes a few minutes.</p>
+<table>
+<thead>
+<tr>
+<th>You get</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 accounts</td>
+<td><code>admin</code>, <code>tester</code>, <code>viewer</code>, one per role, password <code>autopilot-demo</code> (<code>--password</code> to choose)</td>
+</tr>
+<tr>
+<td>2 projects</td>
+<td><strong>Default</strong> and <strong>Demo shop</strong> (<code>tester</code> is a member)</td>
+</tr>
+<tr>
+<td>20 runs</td>
+<td>Demo shop: the cart test with 2 iterations on Playwright and Selenium, a Script-mode replay, a login test with a masked password, the 52-step element playground. Default: 13 cases from a test design</td>
+</tr>
+<tr>
+<td>1 failure, on purpose</td>
+<td>The sign-up form accepts age 100. The design's "Rejects Age = 100" case catches it, as a real regression would</td>
+</tr>
+<tr>
+<td>2 library scripts</td>
+<td><code>shop-cart</code>, <code>demo-login</code></td>
+</tr>
+<tr>
+<td>1 test design</td>
+<td>From a pasted story (<code>DEMO-1</code>), with a Local Git repository connection the design read the form's fields from</td>
+</tr>
+</tbody>
+</table>
+<p>The demo runs point at <code>http://localhost:8000/demo/...</code>, so replays work whenever the hub runs on port 8000. If you
+use another port, pass the same <code>--port</code> to <code>demo</code>. It refuses to touch a database that already has accounts unless
+you add <code>--force</code>.</p>
+<h2 id="opening-it">Opening it</h2>
+<p>You can read the database while the hub runs.</p>
+<ul>
+<li><strong>GUI</strong>: <a href="https://sqlitebrowser.org/">DB Browser for SQLite</a> (free, Windows/macOS/Linux), DBeaver, DataGrip,
+  TablePlus. Open <code>aiauto.db</code>, then the <em>Browse Data</em> or <em>Execute SQL</em> tab.</li>
+<li><strong>Command line</strong>: <code>sqlite3 aiauto.db</code> (preinstalled on macOS and most Linux), then <code>.tables</code>, <code>.schema runs</code>,
+  <code>.mode box</code>, and SQL.</li>
+<li><strong>Python / pandas</strong>:</li>
+</ul>
+<p><code>python
+  import sqlite3, pandas as pd
+  con = sqlite3.connect("file:aiauto.db?mode=ro", uri=True)          # read-only
+  runs = pd.read_sql("SELECT * FROM report_runs", con)
+  print(runs.groupby("status").size())</code>
+- <strong>Dashboards</strong>: Metabase, Grafana (SQLite data source plugin), Superset, Power BI / Excel through an SQLite ODBC
+  driver. Point them at the file and use the <code>report_*</code> views.
+- <strong>Without SQL</strong>: the hub's API returns the same data as JSON (<code>GET /api/runs</code>, <code>/api/stats</code>, <code>/api/runs/{id}</code>); see
+  <a href="api.html">API</a>.</p>
+<h2 id="reporting-views-start-here">Reporting views (start here)</h2>
+<p>Five read-only views turn the raw tables into readable rows: times as text, durations in seconds, mode as <code>ai</code> or
+<code>script</code>. The hub re-creates them on every start, so they always match the current tables. Prefer them over the raw
+tables in reports.</p>
+<h3 id="report_runs-one-row-per-run"><code>report_runs</code>: one row per run</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_id</code></td>
+<td>Unique id, also the run's folder name under <code>artifacts/</code></td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>Project key (<code>default</code> unless the run was made in another project)</td>
+</tr>
+<tr>
+<td><code>test_name</code></td>
+<td>Name shown in the app (iterations add <code>· #2 HP, qty 1 · selenium</code>)</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>queued</code>, <code>dispatched</code>, <code>running</code>, <code>passed</code>, <code>failed</code>, <code>cancelled</code>, <code>interrupted</code></td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>ai</code> = first run from the description (with or without AI) · <code>script</code> = replay of a generated script</td>
+</tr>
+<tr>
+<td><code>parser</code></td>
+<td>Who made the steps: <code>ai</code>, <code>rules</code> (built-in parser), <code>user</code> (edited steps), <code>script</code> (replay)</td>
+</tr>
+<tr>
+<td><code>engine</code>, <code>browser</code></td>
+<td><code>playwright</code> / <code>selenium</code>; <code>chromium</code>, <code>chrome</code>, <code>msedge</code>, <code>firefox</code>, <code>webkit</code>, <code>safari</code></td>
+</tr>
+<tr>
+<td><code>machine</code></td>
+<td>Where it ran: <code>local</code> (the hub), an agent's name, or a grid's name</td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td>Username of the person who started it (empty with accounts off)</td>
+</tr>
+<tr>
+<td><code>iteration</code>, <code>batch_id</code></td>
+<td>Iteration label; runs started together (iterations × engines × machines, or a design launch) share a batch</td>
+</tr>
+<tr>
+<td><code>replay_of</code></td>
+<td>For a replay: the run whose script it replayed</td>
+</tr>
+<tr>
+<td><code>created_utc</code>, <code>started_at</code>, <code>finished_at</code></td>
+<td>When it was queued (UTC), started and finished (ISO 8601)</td>
+</tr>
+<tr>
+<td><code>duration_s</code></td>
+<td>Run time in seconds</td>
+</tr>
+<tr>
+<td><code>steps_total</code>, <code>steps_passed</code>, <code>steps_failed</code>, <code>steps_healed</code></td>
+<td>Step counts; healed = a stored locator was repaired on replay</td>
+</tr>
+<tr>
+<td><code>video</code></td>
+<td>Video file in the run folder (<code>video.webm</code>, or <code>video.mp4</code>)</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>First failing step's error</td>
+</tr>
+</tbody>
+</table>
+<h3 id="report_steps-one-row-per-step-of-every-run"><code>report_steps</code>: one row per step of every run</h3>
+<p><code>run_id</code>, <code>project</code>, <code>test_name</code>, <code>engine</code>, <code>browser</code>, <code>run_status</code>, <code>step</code> (1-based), <code>status</code> (<code>passed</code>, <code>failed</code>,
+<code>skipped</code>), <code>instruction</code> (the step as written), <code>action</code> (<code>navigate</code>, <code>click</code>, <code>type</code>, <code>select</code>, <code>check</code>, <code>hover</code>,
+<code>drag</code>, <code>assert_text</code>, …), <code>target</code> (the element description), <code>value</code> (secrets shown as <code>••••••</code>), <code>locator</code> (the
+native locator used, e.g. <code>role=button:Login</code>, <code>id=qty</code>, <code>css=…</code>), <code>parsed_by</code> (<code>ai</code>, <code>rules</code>, <code>user</code>), <code>picked_by</code>
+(<code>heuristic</code>, <code>ai</code>, <code>ai-vision</code>, <code>script</code>, <code>fallback</code>), <code>duration_ms</code>, <code>healed</code> (0/1), <code>dialog</code> (text of an alert it
+answered), <code>url</code>, <code>screenshot</code> (path in the run folder), <code>error</code>, <code>run_created_utc</code>.</p>
+<h3 id="report_tests-one-row-per-test-name-and-project"><code>report_tests</code>: one row per test name and project</h3>
+<p><code>runs</code>, <code>passed</code>, <code>failed</code>, <code>pass_rate_pct</code> (of finished runs), <code>avg_duration_s</code>, <code>healed_steps</code>, <code>last_run_utc</code>,
+<code>last_status</code>. Iterations have their own names, so each iteration is its own row.</p>
+<h3 id="report_daily-one-row-per-day-and-project"><code>report_daily</code>: one row per day and project</h3>
+<p><code>day</code> (UTC date), <code>project</code>, <code>runs</code>, <code>passed</code>, <code>failed</code>, <code>pass_rate_pct</code>.</p>
+<h3 id="report_failures-one-row-per-failed-step"><code>report_failures</code>: one row per failed step</h3>
+<p><code>run_id</code>, <code>project</code>, <code>test_name</code>, <code>engine</code>, <code>browser</code>, <code>machine</code>, <code>created_utc</code>, <code>step</code>, <code>instruction</code>, <code>locator</code>,
+<code>error</code>, <code>screenshot</code>.</p>
+<h2 id="example-queries">Example queries</h2>
+<pre><code class="language-sql">-- Pass rate per project, last 7 days
+SELECT project, SUM(passed) AS passed, SUM(failed) AS failed,
+       ROUND(100.0 * SUM(passed) / NULLIF(SUM(passed) + SUM(failed), 0), 1) AS pass_rate_pct
+FROM report_daily WHERE day &gt;= date('now', '-7 days') GROUP BY project;
+
+-- Tests that failed their last run
+SELECT project, test_name, last_run_utc FROM report_tests WHERE last_status = 'failed' ORDER BY last_run_utc DESC;
+
+-- Flaky tests: both passed and failed in the last 14 days
+SELECT test_name, SUM(status = 'passed') AS passed, SUM(status = 'failed') AS failed
+FROM report_runs WHERE created_utc &gt;= datetime('now', '-14 days')
+GROUP BY test_name HAVING passed &gt; 0 AND failed &gt; 0;
+
+-- The most common failure messages
+SELECT substr(error, 1, 120) AS error, COUNT(*) AS times FROM report_failures GROUP BY 1 ORDER BY times DESC LIMIT 10;
+
+-- Slowest steps (where to look when a suite gets slow)
+SELECT test_name, step, instruction, duration_ms FROM report_steps
+WHERE status = 'passed' ORDER BY duration_ms DESC LIMIT 20;
+
+-- Playwright vs Selenium on the same tests
+SELECT engine, COUNT(*) AS runs, ROUND(AVG(duration_s), 1) AS avg_s,
+       ROUND(100.0 * SUM(status = 'passed') / COUNT(*), 1) AS pass_rate_pct
+FROM report_runs WHERE status IN ('passed', 'failed') GROUP BY engine;
+
+-- Locators repaired by self-healing (worth updating in the app or the test)
+SELECT test_name, step, instruction, locator FROM report_steps WHERE healed = 1;
+
+-- How elements were found
+SELECT picked_by, COUNT(*) FROM report_steps WHERE picked_by IS NOT NULL GROUP BY picked_by;
+
+-- Who runs what
+SELECT owner, COUNT(*) AS runs, SUM(status = 'failed') AS failed FROM report_runs GROUP BY owner;
+
+-- Each machine's load and results
+SELECT machine, COUNT(*) AS runs, ROUND(SUM(duration_s) / 60, 1) AS minutes FROM report_runs GROUP BY machine;
+
+-- Every test case of a design with its latest result
+SELECT d.issue_key, json_extract(c.value, '$.title') AS case_title, json_extract(c.value, '$.type') AS kind,
+       (SELECT r.status FROM design_runs dr JOIN runs r ON r.run_id = dr.run_id
+        WHERE dr.design_id = d.id AND dr.case_id = json_extract(c.value, '$.id') ORDER BY r.created DESC LIMIT 1) AS latest
+FROM designs d, json_each(d.cases_json) c;
+</code></pre>
+<p>Export a view to CSV: <code>sqlite3 -header -csv aiauto.db "SELECT * FROM report_runs" &gt; runs.csv</code>.</p>
+<h2 id="tables">Tables</h2>
+<p>Times stored as numbers (<code>created</code>, <code>updated</code>, <code>last_seen</code>, …) are Unix seconds (UTC): use
+<code>datetime(created, 'unixepoch')</code>. Columns ending in <code>_json</code> hold JSON text: use <code>json_extract()</code> / <code>json_each()</code>.</p>
+<h3 id="results">Results</h3>
+<p><strong><code>runs</code></strong>: one row per run.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_id</code> (key)</td>
+<td><code>YYYYMMDD-HHMMSS-&lt;name&gt;-&lt;random&gt;</code>, also the folder name in <code>artifacts/</code></td>
+</tr>
+<tr>
+<td><code>test_name</code>, <code>status</code>, <code>engine</code>, <code>browser</code></td>
+<td>As in <code>report_runs</code></td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>Machine that ran it (<code>local</code>, agent or grid name)</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>ai</code> (first run) or <code>replay</code> (Script mode)</td>
+</tr>
+<tr>
+<td><code>parser</code></td>
+<td><code>ai</code>, <code>rules</code>, <code>user</code>, <code>script</code></td>
+</tr>
+<tr>
+<td><code>owner</code>, <code>project</code></td>
+<td>Who started it; which project it belongs to</td>
+</tr>
+<tr>
+<td><code>started_at</code>, <code>finished_at</code></td>
+<td>ISO 8601 text</td>
+</tr>
+<tr>
+<td><code>created</code></td>
+<td>Unix seconds when it was queued (the list order)</td>
+</tr>
+<tr>
+<td><code>duration_ms</code></td>
+<td>Run time</td>
+</tr>
+<tr>
+<td><code>total</code>, <code>done</code>, <code>passed</code>, <code>failed</code>, <code>healed</code></td>
+<td>Step counters (<code>done</code> grows while it runs)</td>
+</tr>
+<tr>
+<td><code>current_step</code></td>
+<td>The step running now (empty when finished)</td>
+</tr>
+<tr>
+<td><code>video</code>, <code>thumb</code></td>
+<td>Video file and the last screenshot, in the run folder</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>First failing step's error, or why the run could not start</td>
+</tr>
+<tr>
+<td><code>iteration</code>, <code>batch_id</code></td>
+<td>Iteration label; shared id of runs started together</td>
+</tr>
+<tr>
+<td><code>config_json</code></td>
+<td>The run's options (<code>RunConfig</code>: engine, browser, headless, timeouts, video, …)</td>
+</tr>
+<tr>
+<td><code>data_json</code>, <code>sensitive_json</code></td>
+<td>Test data with secrets masked; the list of sensitive keys</td>
+</tr>
+<tr>
+<td><code>source_run</code></td>
+<td>The run a replay came from</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>steps</code></strong>: one row per step of a run; key <code>(run_id, idx)</code>, <code>idx</code> 0-based. Columns: <code>status</code>, <code>raw</code> (the
+instruction), <code>action</code>, <code>target</code>, <code>value</code> (masked), <code>locator</code> (label of the native locator), <code>error</code>, <code>screenshot</code>,
+<code>url</code>, <code>duration_ms</code>, <code>healed</code>, <code>dialog</code>, <code>parsed_by</code>, <code>picked_by</code>, <code>origin</code> (the sentence of the original description
+the step came from).</p>
+<p><strong><code>run_secrets</code></strong>: <code>(run_id, secrets_json)</code>. The real values of a run's sensitive data, encrypted (<code>enc:…</code>), so
+<em>Replay with the same data</em> works. Readable only with the hub's key.</p>
+<h3 id="tests-you-keep">Tests you keep</h3>
+<p><strong><code>library</code></strong>: saved scripts. <code>name</code> (key), <code>test_name</code>, <code>steps</code> (count), <code>engine</code>, <code>sensitive</code>, <code>test_json</code> (the
+full test spec, the same as <code>script.json</code>), <code>source_run</code>, <code>owner</code>, <code>project</code>, <code>created</code>, <code>updated</code>.</p>
+<p><strong><code>sessions</code></strong>: saved logins. <code>name</code> (key), <code>state_json</code> (cookies + localStorage in Playwright <code>storage_state</code>
+format), <code>domains</code>, <code>owner</code>, <code>project</code>, <code>updated</code>. These are live login cookies in plain JSON: treat the database file
+as sensitive.</p>
+<h3 id="accounts">Accounts</h3>
+<p><strong><code>users</code></strong>: <code>id</code>, <code>username</code> (unique), <code>name</code>, <code>email</code>, <code>role</code> (<code>admin</code>, <code>tester</code>, <code>viewer</code>), <code>pw_hash</code> (scrypt; empty
+for SSO-only accounts), <code>sso_issuer</code>, <code>sso_sub</code> (the SSO identity), <code>disabled</code>, <code>created</code>, <code>last_login</code>.</p>
+<p><strong><code>auth_sessions</code></strong>: who is signed in. <code>token_hash</code> (SHA-256 of the cookie; the cookie itself is never stored),
+<code>user_id</code>, <code>created</code>, <code>expires</code>. Deleting a user's rows signs them out.</p>
+<p><strong><code>user_ai</code></strong>: each person's own AI settings (<strong>My AI</strong>), encrypted: <code>user_id</code>, <code>data_enc</code>, <code>updated</code>.</p>
+<p><strong><code>projects</code></strong>: <code>key</code> (e.g. <code>shop</code>), <code>name</code>, <code>description</code>, <code>created</code>. <code>default</code> always exists.</p>
+<p><strong><code>project_members</code></strong>: <code>(project, user_id)</code>. Admins see every project without being members; everyone sees Default.</p>
+<p><strong><code>agent_tokens</code></strong>: per-machine tokens. <code>id</code>, <code>label</code>, <code>token_hash</code>, <code>created</code>, <code>created_by</code>, <code>last_used</code>,
+<code>last_machine</code>, <code>revoked</code>.</p>
+<h3 id="test-design-and-integrations">Test design and integrations</h3>
+<p><strong><code>connections</code></strong>: one per tool per project: <code>(project, kind)</code> key, <code>kind</code> (<code>jira</code>, <code>confluence</code>, <code>github</code>,
+<code>local_repo</code>, <code>zephyr_scale</code>, <code>xray</code>, <code>azure_devops</code>, <code>custom</code>), <code>settings_json</code> (URLs, project keys, options),
+<code>secrets_enc</code> (the token, encrypted), <code>updated</code>, <code>updated_by</code>.</p>
+<p><strong><code>designs</code></strong>: test designs. <code>id</code>, <code>project</code>, <code>issue_key</code>, <code>issue_title</code>, <code>status</code> (<code>draft</code>, <code>approved</code>), <code>pack_json</code>
+(the context pack: story, criteria, docs, code findings), <code>cases_json</code> (the cases: <code>id</code>, <code>title</code>, <code>type</code> positive /
+negative / boundary / role / regression, <code>priority</code>, <code>steps</code>, <code>data</code>, <code>status</code>, <code>covers</code>, <code>external</code> ids in the test
+tool), <code>notes_json</code>, <code>cycles_json</code> (test cycles / executions created per launch), <code>created_by</code>, <code>created</code>, <code>updated</code>.</p>
+<p><strong><code>design_runs</code></strong>: which run executed which case: <code>run_id</code>, <code>design_id</code>, <code>case_id</code>, <code>launch_id</code> (one launch = one
+"Run" press), <code>synced</code> (results sent to the tools), <code>created</code>.</p>
+<p><strong><code>sync_log</code></strong>: everything sent to or read from the tools: <code>design_id</code>, <code>project</code>, <code>kind</code> (tool), <code>action</code>, <code>ok</code>,
+<code>detail</code>, <code>ref</code> (issue / case / execution id), <code>at</code>, <code>by</code>.</p>
+<h3 id="the-hub">The hub</h3>
+<p><strong><code>machines</code></strong>: agents that have connected: <code>name</code>, <code>hostname</code>, <code>platform</code>, <code>engines</code>, <code>browsers</code> (JSON lists),
+<code>version</code>, <code>first_seen</code>, <code>last_seen</code>, <code>online</code>.</p>
+<p><strong><code>settings</code></strong>: hub-wide settings as JSON, <code>key</code> → <code>value_json</code>: <code>ai</code> (organisation AI; keys encrypted), <code>grids</code>
+(remote browser grids), <code>sso</code> (sign-in settings; client secret encrypted).</p>
+<h2 id="how-the-tables-relate">How the tables relate</h2>
+<p><img alt="Diagram 1" src="../assets/diagrams/database-1.png" /></p>
+<p>Links are by value (<code>runs.project</code> = <code>projects.key</code>, <code>runs.owner</code> = <code>users.username</code>, <code>steps.run_id</code> = <code>runs.run_id</code>);
+SQLite foreign keys are not enforced, so deleting a project in the app moves its work to Default rather than deleting
+it.</p>
+<h2 id="back-up-move-reset">Back up, move, reset</h2>
+<ul>
+<li><strong>Back up</strong> the database <strong>and</strong> <code>aiauto.key</code> (or keep your <code>AIAUTO_SECRET_KEY</code>) and the <code>artifacts/</code> folder.
+  Without the key, stored tokens and replay secrets can't be decrypted (everything else still works). A consistent
+  copy while the hub runs:</li>
+</ul>
+<p><code>bash
+  sqlite3 aiauto.db ".backup 'aiauto-backup.db'"</code>
+  Or stop the hub and copy <code>aiauto.db</code> (plus <code>-wal</code> / <code>-shm</code> if they exist).
+- <strong>Move</strong> to another machine or into Docker: copy the database, the key and <code>artifacts/</code>, then set <code>AIAUTO_DB</code>,
+  <code>AIAUTO_ARTIFACTS</code> (and <code>AIAUTO_SECRET_KEY</code> if you used one).
+- <strong>Reset</strong>: stop the hub, delete <code>aiauto.db*</code> (and <code>artifacts/</code> if you want), start again. The first start prints a
+  new setup code. Keep <code>aiauto.key</code> if you restore an old backup later.
+- <strong>Clean up old runs</strong>: delete them in the app (Runs → select → Delete), which removes the folder too. With SQL:
+  <code>DELETE FROM steps WHERE run_id IN (…); DELETE FROM runs WHERE …;</code> then delete the matching folders in <code>artifacts/</code>.
+  The hub re-imports any run folder that has no row, so delete both.
+- <strong>Upgrades</strong> add columns and views by themselves on start; nothing to run.</p>
+<h2 id="rules-for-writing-to-it">Rules for writing to it</h2>
+<p>Read as much as you like. Write only with the hub stopped, or through the API: the hub caches some state (connected
+machines, the run queue) and writes run events on its own thread. Never edit <code>pw_hash</code>, <code>token_hash</code> or the <code>enc:</code>
+values by hand; use Admin → Users and the API.</p><div class="pager"><span>← <a href="configuration.html">Configuration (environment variables)</a></span><span><a href="architecture.html">Architecture: how it works</a> →</span></div></main></div>
+<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

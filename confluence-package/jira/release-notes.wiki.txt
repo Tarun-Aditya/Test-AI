@@ -1,0 +1,17 @@
+h2. Autopilot: what's new
+
+h3. Automation on the hub
+* Schedules (cron), CI hook URLs, alerts (Slack, Teams, webhook, email) and flaky-test detection
+* Baselines page and a visual difference with "Accept the new look"
+
+h3. More kinds of steps
+* API calls, network mocks and blocks, accessibility scan, visual comparison, one-time passwords and inbox codes
+
+h3. Chrome extension
+* Runs the server's own engine in your tab; recorder that captures everything; check replay
+
+h3. Scripts
+* Standalone scripts for runs and replays, robust to generated ids, shadow roots and iframes
+
+h3. Web app
+* Automation page, Getting started checklist, guided step fields, keyboard-operable tabs and dialogs
