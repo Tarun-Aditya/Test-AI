@@ -39,9 +39,17 @@ presents your tab to Playwright as a browser it can attach to.
 
 The panel asks before running on a site you have not allowed (Settings), and before risky steps.
 
-## Screens
+## Screens and video
+
+[![The extension: run, record, check replay](media/videos/extension-panel.gif)](media/videos/extension-panel.mp4)
+
+*[Watch the video (MP4)](media/videos/extension-panel.mp4)*
 
 ![The panel after a run](media/screens/extension-run-desktop.png)
+
+![A run that followed a new tab](media/screens/extension-newtab-desktop.png)
+
+![A business paragraph on a sign-up page](media/screens/extension-signup-desktop.png)
 
 ![Recording a flow](media/screens/extension-recorder-desktop.png)
 

@@ -64,7 +64,7 @@ def test_every_link_and_resource_of_the_site_resolves_and_nothing_is_external():
 def test_videos_and_screenshots_are_embedded_in_the_pages():
     gallery = (SITE / "pages" / "gallery.html").read_text(encoding="utf-8")
     assert gallery.count("<video") >= 10 and gallery.count("<img") >= 30
-    for clip in ("automation-schedules", "automation-hooks-alerts", "flaky-baselines", "guided-steps", "getting-started", "e2e-demo"):
+    for clip in ("automation-schedules", "automation-hooks-alerts", "flaky-baselines", "guided-steps", "getting-started", "extension-panel", "e2e-demo"):
         assert f"{clip}.mp4" in gallery, clip
         assert any(SITE.rglob(f"{clip}.mp4"))
     demo = (SITE / "pages" / "demo.html").read_text(encoding="utf-8")
@@ -273,8 +273,12 @@ def test_pictures_are_desktop_shaped_and_never_run_for_thousands_of_pixels():
                 bad.append((p.name, src, round(shown_w * h / w)))
     assert not tall_shown, tall_shown                      # only flowcharts are tall
     assert not bad, bad
-    for name in ("extension-run-desktop", "extension-recorder-desktop", "extension-options-desktop", "phones-desktop", "paragraph-breakdown", "guided-steps"):
+    for name in ("extension-run-desktop", "extension-newtab-desktop", "extension-signup-desktop", "extension-recorder-desktop", "extension-options-desktop", "phones-desktop", "paragraph-breakdown", "guided-steps"):
         with Image.open(SITE / "assets" / "media" / "screens" / f"{name}.png") as im:
             assert abs(im.width / im.height - 1.6) < 0.05, (name, im.size)                 # 16:10, like a desktop window
     ext = (SITE / "pages" / "variant-chrome-extension.html").read_text(encoding="utf-8")
-    assert "extension-run-desktop.png" in ext and "extension-recorder-desktop.png" in ext
+    assert "extension-run-desktop.png" in ext and "extension-recorder-desktop.png" in ext and "extension-panel.mp4" in ext   # screens and the video
+    old = [p.name for p in (ROOT / "docs" / "media").glob("extension-*.png")]
+    assert old == ["extension-run-on-hub.png"], old                                               # the tall panel-only strips are gone
+    para = (SITE / "pages" / "features.html").read_text(encoding="utf-8")
+    assert "paragraph-breakdown.png" in para and "extension-newtab-desktop.png" in para

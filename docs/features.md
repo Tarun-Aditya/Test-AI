@@ -137,6 +137,16 @@ Each person can use their own Claude, Copilot or Cursor subscription, or a key, 
 
 ![My AI](media/screens/my-ai.png)
 
+## Chrome extension
+
+[![The Chrome extension: run, record, check replay](media/videos/extension-panel.gif)](media/videos/extension-panel.mp4)
+
+*[Full video (MP4)](media/videos/extension-panel.mp4): a scenario in English runs on the open page; then a flow is recorded by using the page and its replay is checked.*
+
+| A run that followed a new tab | A business paragraph on a sign-up page |
+|---|---|
+| ![The side panel after a run in two tabs](media/screens/extension-newtab-desktop.png) | ![A business paragraph run on a sign-up page](media/screens/extension-signup-desktop.png) |
+
 ## Automation: schedules, CI hooks, alerts
 
 [![Scheduling a saved script](media/videos/automation-schedules.gif)](media/videos/automation-schedules.mp4)

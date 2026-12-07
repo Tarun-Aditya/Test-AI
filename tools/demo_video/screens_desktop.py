@@ -37,6 +37,29 @@ def phones():
     print("   phones-desktop.png")
 
 
+def paragraph_composite(left_png, right_png):
+    """Left: the business paragraph and what to check before running. Right: the steps it became. 16:10, like a desktop window."""
+    import io
+    W, H, S = 1440, 900, 2
+    im = Image.new("RGB", (W * S, H * S), "#eef0f4")
+    d = ImageDraw.Draw(im)
+    try:
+        big, small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22 * S), ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 17 * S)
+    except Exception:
+        big = small = ImageFont.load_default()
+    boxes = ((36, 600, "1  You write a business paragraph"), (668, 736, "2  Autopilot splits it into steps"))
+    for (x, w, title), png in zip(boxes, (left_png, right_png)):
+        d.text((x * S, 26 * S), title, fill="#1c2230", font=big)
+        img = Image.open(io.BytesIO(png)).convert("RGB")
+        scale = min(w * S / img.width, (H - 130) * S / img.height)
+        img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
+        d.rounded_rectangle([x * S - 8, 72 * S - 8, x * S + img.width + 8, 72 * S + img.height + 8], radius=14, fill="#ffffff", outline="#d7dbe4", width=2)
+        im.paste(img, (x * S, 72 * S))
+    d.text((36 * S, (H - 36) * S), "The words the paragraph used are kept next to each step, and anything missing is listed under 'Check before you run'.", fill="#5b6472", font=small)
+    im.save(OUT / "paragraph-breakdown.png", optimize=True)
+    print("   paragraph-breakdown.png")
+
+
 def main():
     hub = K.Hub()
     site_srv, site = K.serve(K.ROOT / "examples" / "shop")
@@ -54,17 +77,28 @@ def main():
             ctx = b.new_context(viewport={"width": K.W, "height": K.H}, device_scale_factor=2)
             ctx.add_init_script("try { localStorage.setItem('aiauto.theme', JSON.stringify('light')); localStorage.setItem('aiauto.getstarted_off', 'true'); } catch (e) {}")
             pg = ctx.new_page()
-            # the business paragraph split into steps
+            # the business paragraph (left) and the steps it became, with what to check (right): one desktop-shaped picture
             pg.goto(f"{hub.base}/#/studio")
             pg.wait_for_selector(".app")
             pg.locator("textarea").first.fill(PARAGRAPH)
             pg.get_by_role("button", name="Break down into steps").click()
             pg.wait_for_selector(".bd-list")
-            time.sleep(0.8)
-            pg.locator(".bd-list").evaluate("e => e.scrollIntoView({block: 'center'})")
-            time.sleep(0.6)
-            pg.screenshot(path=str(OUT / "paragraph-breakdown.png"))
-            print("   paragraph-breakdown.png")
+            time.sleep(1.0)
+            pg.evaluate("() => window.scrollTo(0, 0)")
+            time.sleep(0.4)
+            rect = pg.evaluate("""() => {
+                const abs = (el) => { const r = el.getBoundingClientRect(); return {x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height}; };
+                const ta = document.querySelector('textarea');
+                let card = ta; while (card.parentElement && card.parentElement.getBoundingClientRect().width < ta.getBoundingClientRect().width + 40) card = card.parentElement;
+                card = card.parentElement;                                   // the column the editor lives in
+                const check = [...document.querySelectorAll('.callout')].find((c) => c.innerText.includes('Check before you run'));
+                const c = abs(card), t = abs(ta), k = check ? abs(check) : t;
+                return {x: c.x, y: t.y - 70, w: c.w, h: (k.y + k.h) - (t.y - 70)};
+            }""")
+            left_clip = {"x": rect["x"], "y": rect["y"], "width": rect["w"], "height": rect["h"]}
+            full = pg.screenshot(full_page=True, clip=left_clip)
+            right = pg.locator(".breakdown").screenshot()
+            paragraph_composite(full, right)
             # the guided fields
             pg.evaluate(f"localStorage.setItem('aiauto.form2', {json.dumps(json.dumps(form))})")
             pg.reload()

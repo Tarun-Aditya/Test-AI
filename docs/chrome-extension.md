@@ -2,7 +2,13 @@
 
 The extension is **another way to run the server**. Open the website, paste a scenario (or record a flow) in the extension's side panel, press **Run on this tab**. The hub's own runner and Playwright engine then run it **in your tab**, with your logins, and follow new tabs. It is not a smaller copy of the engine: it is the same engine, so everything the server can do in a test, it does here.
 
-![The side panel next to the page, after a run](media/screens/extension-run-desktop.png)
+[![The extension: run a scenario, record a flow, check its replay](media/videos/extension-panel.gif)](media/videos/extension-panel.mp4)
+
+*[Watch the video (MP4)](media/videos/extension-panel.mp4): a scenario in English runs on the open page, then a flow is recorded by using the page and its replay is checked.*
+
+![The side panel next to the page, after a run that followed a new tab](media/screens/extension-newtab-desktop.png)
+
+![A business paragraph run on a sign-up page](media/screens/extension-signup-desktop.png)
 
 ## How it works
 

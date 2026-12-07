@@ -132,6 +132,7 @@ GALLERY_VIDEOS = [
     ("videos/flaky-baselines", "Flaky tests and visual baselines", "The flaky list, the baselines, and accepting a changed look from the failed run."),
     ("videos/guided-steps", "Guided fields for API, mock, visual and accessibility steps", "Editing the new step kinds without hand-written JSON, then running them."),
     ("videos/getting-started", "The Getting started checklist", "What a new user sees first."),
+    ("videos/extension-panel", "The Chrome extension: run, record, check replay", "The page on the left and the side panel on the right: a scenario in English runs on the open page, then a flow is recorded and its replay checked."),
 ]
 
 
