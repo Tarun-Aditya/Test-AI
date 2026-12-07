@@ -100,13 +100,9 @@ Named files in `docs/media/screens/` (and the extension's in `docs/media/`).
 
 ![overview](media/screens/overview.png)
 
-**phone-overview**
+**phones-desktop**
 
-![phone-overview](media/screens/phone-overview.png)
-
-**phone-run**
-
-![phone-run](media/screens/phone-run.png)
+![phones-desktop](media/screens/phones-desktop.png)
 
 ### Studio and test design
 
@@ -224,21 +220,21 @@ Named files in `docs/media/screens/` (and the extension's in `docs/media/`).
 
 ### Chrome extension
 
+**extension-options-desktop**
+
+![extension-options-desktop](media/screens/extension-options-desktop.png)
+
+**extension-recorder-desktop**
+
+![extension-recorder-desktop](media/screens/extension-recorder-desktop.png)
+
+**extension-run-desktop**
+
+![extension-run-desktop](media/screens/extension-run-desktop.png)
+
 **extension-options**
 
 ![extension-options](media/extension-options.png)
-
-**extension-panel-newtab**
-
-![extension-panel-newtab](media/extension-panel-newtab.png)
-
-**extension-panel-signup**
-
-![extension-panel-signup](media/extension-panel-signup.png)
-
-**extension-recorder**
-
-![extension-recorder](media/extension-recorder.png)
 
 **extension-run-on-hub**
 

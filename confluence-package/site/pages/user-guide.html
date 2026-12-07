@@ -63,7 +63,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Overview" src="../assets/media/screens/overview.png" /></p>
+<p><a class="pic shot" href="../assets/media/screens/overview.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="Overview" src="../assets/media/screens/overview.png" width="1000"/></a></p>
 <p>The top bar always shows the project, engine, machine and visible/headless browser. Each run carries a badge:
 <strong>AI</strong> (the AI wrote the steps), <strong>Rules</strong> (the built-in parser did), <strong>Edited</strong> (you changed the steps) or <strong>Script</strong>
 (a replay).</p>
@@ -177,7 +177,7 @@ was created successfully.</p>
 </tr>
 </tbody>
 </table>
-<p><img alt="A business paragraph split into steps, with what to check before running" src="../assets/media/screens/paragraph-breakdown.png" /></p>
+<p><a class="pic shot" href="../assets/media/screens/paragraph-breakdown.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="A business paragraph split into steps, with what to check before running" src="../assets/media/screens/paragraph-breakdown.png" width="1000"/></a></p>
 <p>What it does with ordinary business writing:</p>
 <ul>
 <li><strong>Drops the framing.</strong> User stories ("As a customer I want to ..."), <code>Scenario:</code> / <code>Feature:</code> titles and other background
@@ -226,7 +226,7 @@ The table above is the step-by-step style. Business paragraphs work too (next se
   everywhere: live view, screenshots and video (the field shows dots), reports, <code>data.json</code>, <code>script.json</code>, generated
   scripts. The hub keeps the real values encrypted so <strong>Replay with the same data</strong> works. Scripts read them from
   <code>AIAUTO_SECRET_&lt;KEY&gt;</code> (e.g. <code>AIAUTO_SECRET_USER_PASSWORD</code>). Secrets are never stored in your browser.
-<img alt="Iterations in Studio's Test data tab" src="../assets/media/screens/studio-iterations.png" /></p>
+<a class="pic shot" href="../assets/media/screens/studio-iterations.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="Iterations in Studio's Test data tab" src="../assets/media/screens/studio-iterations.png" width="1000"/></a></p>
 </li>
 <li>
 <p>Leave the test name empty and it's named from what it does, with the run's values
@@ -279,7 +279,7 @@ after its current step, closes its browser, keeps its screenshots, video and rep
 <li><strong>Data &amp; config</strong>: the data used (secrets masked) and every option.</li>
 <li><strong>Replay</strong>, <strong>Export project</strong>, <strong>Save to library</strong>, <strong>Delete</strong>.</li>
 </ul>
-<p><img alt="A run's page" src="../assets/media/screens/run-overview.png" /></p>
+<p><a class="pic shot" href="../assets/media/screens/run-overview.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="A run's page" src="../assets/media/screens/run-overview.png" width="1000"/></a></p>
 <p>The highlight boxes: dashed green <em>"Step N · click"</em> when the element is found, solid green <em>"✓ Step N · clicked"</em>
 after the action (this is what the step screenshot shows), red when it fails. They are overlays: they never change the
 page, its text or its locators.</p>
@@ -290,7 +290,7 @@ row, each with its browser), and any machine, engine, browser and visible/headle
 <p>If a stored locator no longer matches, <strong>self-healing</strong> tries the fallbacks, then finds the element again from the
 step's description, marks the step <em>self-healed</em> and writes a new script with the repaired locator. Turn it off in
 Replay to make broken locators fail instead.</p>
-<p><img alt="Replay options" src="../assets/media/screens/run-replay.png" /></p>
+<p><a class="pic shot" href="../assets/media/screens/run-replay.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="Replay options" src="../assets/media/screens/run-replay.png" width="1000"/></a></p>
 <p><strong>Library</strong>: <strong>Save to library</strong> keeps a run's script under a name; you can also upload a <code>script.json</code> or generated
 <code>.py</code>. Library scripts run in Studio or from the API (<code>"library": "name"</code>).</p>
 <h2 id="generated-scripts-and-exported-projects">Generated scripts and exported projects</h2>
@@ -372,4 +372,4 @@ python -m aiauto demo
 <p><code>run</code> options: <code>--data</code> (file, inline JSON or <code>k=v;k2=v2</code>), <code>--sensitive KEY</code> (repeatable), <code>--engine</code>, <code>--browser</code>,
 <code>--headed</code>, <code>--no-video</code>, <code>--full-page</code>, <code>--no-llm</code>, <code>--timeout</code> (ms), <code>--dialogs accept|dismiss</code>, <code>--profile-dir</code>,
 <code>--profile-name</code>, <code>--session</code>, <code>--save-session</code>, <code>--out</code>. <code>replay</code> adds <code>--no-heal</code>. Run folders go to <code>./artifacts</code>.</p><div class="pager"><span>← <a href="variant-web-app.html">Variant 1: Web app (hub)</a></span><span><a href="automation.html">Automation: schedules, hooks, alerts, flaky tests</a> →</span></div></main></div>
-<footer>Generated 2026-12-05 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>
+<footer>Generated 2026-12-07 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

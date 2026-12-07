@@ -26,7 +26,13 @@ table{border-collapse:collapse;margin:12px 0;display:block;overflow-x:auto;max-w
 th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top;font-size:14px}
 th{background:var(--side);font-weight:600}
 blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:0 4px 4px 0}
-img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+a.pic{display:inline-block;max-width:100%;line-height:0;margin:6px 0}
+a.pic:hover{text-decoration:none}a.pic img{box-shadow:0 1px 3px rgba(9,30,66,.15)}
+img.tall{max-height:640px;width:auto;max-width:100%;background:#fff}
+img.diagram{border:0;box-shadow:none;background:#fff}
+td a.pic img,th a.pic img{width:100%}
+td a.pic img.tall,th a.pic img.tall{width:auto}
 figure{margin:16px 0}figure.video video{width:100%;max-width:960px;border:1px solid var(--line);border-radius:4px;background:#000;display:block}
 figcaption{font-size:13px;color:var(--mut);margin-top:5px}
 .toc{border:1px solid var(--line);border-radius:4px;background:var(--side);padding:10px 16px;margin:0 0 22px;font-size:14px}

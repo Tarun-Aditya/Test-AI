@@ -255,3 +255,26 @@ def test_the_package_is_up_to_date_with_the_docs():
     assert r.returncode == 0, r.stdout + r.stderr
     after = {p.name: p.read_text(encoding="utf-8") for p in (CONF / "pages").glob("*.storage.html")}
     assert before == after
+
+
+def test_pictures_are_desktop_shaped_and_never_run_for_thousands_of_pixels():
+    """Side-panel strips and phone shots used to be shown at full height; the pages now use desktop-shaped versions, and anything tall is capped."""
+    from PIL import Image
+    tall_shown, bad = [], []
+    for p in site_pages():
+        text = p.read_text(encoding="utf-8")
+        for cls, alt, src, width in re.findall(r'<img class="([^"]*)" alt="([^"]*)" src="([^"]+)"(?: width="(\d+)")?', text):
+            with Image.open((p.parent / src).resolve()) as im:
+                w, h = im.size
+            if h / w > 1.15 and not src.split("/")[-2] == "diagrams":
+                tall_shown.append((p.name, src))
+            shown_w = int(width) if width else w
+            if cls != "tall" and shown_w * h / w > 3000 and "diagrams/" not in src:
+                bad.append((p.name, src, round(shown_w * h / w)))
+    assert not tall_shown, tall_shown                      # only flowcharts are tall
+    assert not bad, bad
+    for name in ("extension-run-desktop", "extension-recorder-desktop", "extension-options-desktop", "phones-desktop", "paragraph-breakdown", "guided-steps"):
+        with Image.open(SITE / "assets" / "media" / "screens" / f"{name}.png") as im:
+            assert abs(im.width / im.height - 1.6) < 0.05, (name, im.size)                 # 16:10, like a desktop window
+    ext = (SITE / "pages" / "variant-chrome-extension.html").read_text(encoding="utf-8")
+    assert "extension-run-desktop.png" in ext and "extension-recorder-desktop.png" in ext

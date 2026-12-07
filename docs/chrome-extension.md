@@ -2,7 +2,7 @@
 
 The extension is **another way to run the server**. Open the website, paste a scenario (or record a flow) in the extension's side panel, press **Run on this tab**. The hub's own runner and Playwright engine then run it **in your tab**, with your logins, and follow new tabs. It is not a smaller copy of the engine: it is the same engine, so everything the server can do in a test, it does here.
 
-![Side panel after a run that followed a new tab](media/extension-panel-newtab.png)
+![The side panel next to the page, after a run](media/screens/extension-run-desktop.png)
 
 ## How it works
 
@@ -24,7 +24,7 @@ The extension is **another way to run the server**. Open the website, paste a sc
 3. Pin the extension and click its icon: the side panel opens.
 4. If your hub is not at `http://localhost:8000`, or it has accounts, open the gear (**Settings**): enter the address and sign in.
 
-![Settings](media/extension-options.png)
+![Settings](media/screens/extension-options-desktop.png)
 
 Chrome 126 or newer (Edge and other Chromium browsers work too). Tested in real Chromium in CI on Windows, macOS and Linux. Platform notes: on macOS, Chrome driven by automation can't open a native `<select>` popup from the keyboard, so a recording made that way may not contain the `select` step (the recorder tests allow for it); everything else is identical on all three systems. Generated scripts are written as UTF-8 so they run on Windows consoles.
 
@@ -52,7 +52,7 @@ Chrome 126 or newer (Edge and other Chromium browsers work too). Tested in real 
 
 The point of recording (and of running in the extension) is the **script** you get out: Playwright and Selenium scripts that run on their own, in CI, without this tool. Switch the panel to **Record a flow**, press **Record on this tab** and use the site like a person.
 
-![Recorded steps](media/extension-recorder.png)
+![Recorded steps in the side panel](media/screens/extension-recorder-desktop.png)
 
 **Everything you do is captured**, in the order you did it:
 

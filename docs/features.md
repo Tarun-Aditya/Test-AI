@@ -181,11 +181,11 @@ Each person can use their own Claude, Copilot or Cursor subscription, or a key, 
 
 ## Dark theme and phones
 
-| Dark theme | Phone: overview | Phone: a run |
-|---|---|---|
-| ![A run in the dark theme](media/screens/run-overview-dark.png) | ![Overview on a phone](media/screens/phone-overview.png) | ![A run on a phone](media/screens/phone-run.png) |
+| Dark theme | On a phone |
+|---|---|
+| ![A run in the dark theme](media/screens/run-overview-dark.png) | ![Overview and a run on a phone](media/screens/phones-desktop.png) |
 
 ---
 
-How these were made (`tools/demo_video/`: `clips.py` for the clips, `screens.py` for the screenshots, `record.py` and `build.py` for the narrated demo): a script signs in to a demo hub with Playwright, opens each page and records Chrome's screen
+How these were made (`tools/demo_video/`: `clips.py` for the clips, `screens.py` for the screenshots, `extension_shots.py` and `screens_desktop.py` for desktop-shaped extension and phone shots, `record.py` and `build.py` for the narrated demo): a script signs in to a demo hub with Playwright, opens each page and records Chrome's screen
 while it writes a test, runs it, opens a run, designs cases and so on. Re-make them after UI changes the same way.

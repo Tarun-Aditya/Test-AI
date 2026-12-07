@@ -1,5 +1,5 @@
 <ac:structured-macro ac:name="toc"><ac:parameter ac:name="minLevel">2</ac:parameter><ac:parameter ac:name="maxLevel">3</ac:parameter></ac:structured-macro><p>The extension is <strong>another way to run the server</strong>. Open the website, paste a scenario (or record a flow) in the extension's side panel, press <strong>Run on this tab</strong>. The hub's own runner and Playwright engine then run it <strong>in your tab</strong>, with your logins, and follow new tabs. It is not a smaller copy of the engine: it is the same engine, so everything the server can do in a test, it does here.</p>
-<p><ac:image ac:width="900" ac:alt="Side panel after a run that followed a new tab"><ri:attachment ri:filename="media-extension-panel-newtab.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="900" ac:alt="The side panel next to the page, after a run"><ri:attachment ri:filename="media-screens-extension-run-desktop.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
 <h2 id="how-it-works">How it works</h2>
 <ac:structured-macro ac:name="code"><ac:parameter ac:name="language">none</ac:parameter><ac:plain-text-body><![CDATA[ side panel ──► hub (parse, plan, queue, report) ──► the server's Runner + Playwright engine
                                                               │  DevTools protocol
@@ -17,7 +17,7 @@
 <li>Pin the extension and click its icon: the side panel opens.</li>
 <li>If your hub is not at <code>http://localhost:8000</code>, or it has accounts, open the gear (<strong>Settings</strong>): enter the address and sign in.</li>
 </ol>
-<p><ac:image ac:width="900" ac:alt="Settings"><ri:attachment ri:filename="media-extension-options.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="900" ac:alt="Settings"><ri:attachment ri:filename="media-screens-extension-options-desktop.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
 <p>Chrome 126 or newer (Edge and other Chromium browsers work too). Tested in real Chromium in CI on Windows, macOS and Linux. Platform notes: on macOS, Chrome driven by automation can't open a native <code>&lt;select&gt;</code> popup from the keyboard, so a recording made that way may not contain the <code>select</code> step (the recorder tests allow for it); everything else is identical on all three systems. Generated scripts are written as UTF-8 so they run on Windows consoles.</p>
 <h2 id="use">Use</h2>
 <ul>
@@ -41,7 +41,7 @@
 </ul>
 <h2 id="record-a-flow-get-a-script">Record a flow, get a script</h2>
 <p>The point of recording (and of running in the extension) is the <strong>script</strong> you get out: Playwright and Selenium scripts that run on their own, in CI, without this tool. Switch the panel to <strong>Record a flow</strong>, press <strong>Record on this tab</strong> and use the site like a person.</p>
-<p><ac:image ac:width="900" ac:alt="Recorded steps"><ri:attachment ri:filename="media-extension-recorder.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="900" ac:alt="Recorded steps in the side panel"><ri:attachment ri:filename="media-screens-extension-recorder-desktop.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
 <p><strong>Everything you do is captured</strong>, in the order you did it:</p>
 <table>
 <thead>

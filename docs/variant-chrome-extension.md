@@ -41,8 +41,8 @@ The panel asks before running on a site you have not allowed (Settings), and bef
 
 ## Screens
 
-![Panel](media/extension-panel-newtab.png)
+![The panel after a run](media/screens/extension-run-desktop.png)
 
-![Recorder](media/extension-recorder.png)
+![Recording a flow](media/screens/extension-recorder-desktop.png)
 
 Full details, replay strategy and tests: [Chrome extension guide](chrome-extension.md).

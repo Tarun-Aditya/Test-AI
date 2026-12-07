@@ -148,8 +148,12 @@ def gen_gallery():
         out += [f"### {title}", "", f"[![{title}]({poster})](media/{key}.mp4)" if poster else f"[{title}](media/{key}.mp4)", "", f"*{text}*", ""]
     out += ["## Screenshots", "", "Named files in `docs/media/screens/` (and the extension's in `docs/media/`).", ""]
     groups = {}
+    from PIL import Image
     for p in sorted((DOCS / "media" / "screens").glob("*.png")) + sorted((DOCS / "media").glob("extension-*.png")):
         stem = p.stem
+        with Image.open(p) as im:
+            if im.height / im.width > 1.15:          # tall strips (a side panel alone, a phone) are not shown here: the desktop versions are
+                continue
         g = ("Chrome extension" if stem.startswith("extension-") else "Automation and new steps" if stem.startswith(("automation-", "visual-", "guided-", "getting-", "overview-flaky"))
              else "Admin" if stem.startswith(("admin-", "sign-in", "my-ai", "saved-logins")) else "Runs" if stem.startswith(("run-", "report-", "runs")) else
              "Studio and test design" if stem.startswith(("studio-", "paragraph", "test-design")) else "Overview, library, machines and phone")
@@ -188,10 +192,13 @@ def render_diagrams(blocks, outdir):
     import os
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path=os.getenv("AIAUTO_CHROME_BINARY") or None)
-        page = b.new_page(viewport={"width": 1500, "height": 900}, device_scale_factor=2)
+        page = b.new_page(viewport={"width": 2000, "height": 1000}, device_scale_factor=2)
         page.set_content("<html><body style='margin:0;background:#fff'><div id=host style='display:inline-block;padding:16px;background:#fff'></div></body></html>")
         page.add_script_tag(path=str(js))
-        page.evaluate("() => mermaid.initialize({startOnLoad: false, theme: 'default', securityLevel: 'loose', flowchart: {htmlLabels: true}})")
+        page.evaluate("""() => mermaid.initialize({startOnLoad: false, theme: 'default', securityLevel: 'loose',
+            themeVariables: {fontSize: '17px', fontFamily: '-apple-system, Segoe UI, Roboto, Arial, sans-serif'},
+            flowchart: {htmlLabels: true, useMaxWidth: false, nodeSpacing: 40, rankSpacing: 50, padding: 14},
+            sequence: {useMaxWidth: false}, er: {useMaxWidth: false}, state: {useMaxWidth: false}})""")
         for name, src in blocks.items():
             try:
                 svg = page.evaluate("async ([id, s]) => (await mermaid.render(id, s)).svg", ["d" + re.sub(r"\W", "", name), src])
@@ -257,9 +264,44 @@ def rel_page(frm, to):
     return "../index.html" if to == PARENT else f"{to}.html"
 
 
+def img_size(path):
+    """(css width, css height) of a picture: our PNGs are made at 2x, so the page shows them at half their pixels."""
+    try:
+        from PIL import Image
+        with Image.open(PKG / "site" / "assets" / path) as im:
+            w, h = im.size
+    except Exception:
+        return None
+    return (w // 2, h // 2) if path.lower().endswith(".png") else (w, h)
+
+
+MAX_W, MAX_TALL_H = 1000, 640
+
+
+def img_attrs(path):
+    """Class and size for a picture: wide ones fill the column up to a readable width; tall, narrow ones (a side panel, a phone) are
+    capped in height and centred so they do not run for thousands of pixels."""
+    size = img_size(path)
+    if not size:
+        return "", None
+    w, h = size
+    if path.startswith("diagrams/"):                      # a vertical flowchart is meant to be read top to bottom: shown whole
+        return "diagram", (min(w, MAX_W), None)
+    if h / max(w, 1) > 1.15:
+        return "tall", (min(w, round(w * MAX_TALL_H / h)) if h > MAX_TALL_H else w, min(h, MAX_TALL_H))
+    return ("diagram" if path.startswith("diagrams/") else "shot"), (min(w, MAX_W), None)
+
+
 def site_html(slug, body):
     prefix = "" if slug == PARENT else "../"
     body = re.sub(r'href="page:([a-z0-9-]+)(#[^"]*)?"', lambda m: f'href="{rel_page(slug, m.group(1))}{m.group(2) or ""}"', body)
+    def pic(m):
+        alt, path = m.group(1), m.group(2)
+        cls, size = img_attrs(path)
+        dims = f' width="{size[0]}"' if size else ""
+        return (f'<a class="pic {cls}" href="{prefix}assets/{path}" target="_blank" rel="noopener" title="Open full size">'
+                f'<img class="{cls}" alt="{alt}" src="{prefix}assets/{path}"{dims}/></a>')
+    body = re.sub(r'<img alt="([^"]*)" src="asset:([^"]+)" ?/>', pic, body)
     body = re.sub(r'(src|href)="asset:([^"]+)"', lambda m: f'{m.group(1)}="{prefix}assets/{m.group(2)}"', body)
 
     def video(m):
@@ -351,7 +393,9 @@ def storage_body(body, used):
         tag = m.group(0)
         src = re.search(r'src="asset:([^"]+)"', tag).group(1)
         alt = re.search(r'alt="([^"]*)"', tag)
-        return f'<ac:image ac:width="900"{" ac:alt=" + chr(34) + alt.group(1) + chr(34) if alt and alt.group(1) else ""}>{att(src)}</ac:image>'
+        cls, size = img_attrs(src)
+        dim = f' ac:height="{size[1]}"' if cls == "tall" and size and size[1] else f' ac:width="{min(size[0], 900) if size else 900}"'
+        return f'<ac:image{dim}{" ac:alt=" + chr(34) + alt.group(1) + chr(34) if alt and alt.group(1) else ""}>{att(src)}</ac:image>'
     body = re.sub(r'<img [^>]*src="asset:[^"]+"[^>]*/>', img, body)
 
     def link(m):

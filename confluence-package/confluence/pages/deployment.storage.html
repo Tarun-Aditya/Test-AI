@@ -88,7 +88,7 @@ sign in as <code>admin</code> / <code>autopilot-demo</code>. For no sign-in at a
 <p>Visible ("headed") runs open real browser windows on your desktop. Stop the hub with Ctrl+C; history stays in
 <code>aiauto.db</code> and <code>artifacts/</code> in the folder.</p>
 <h2 id="mode-2-one-computer-in-docker">Mode 2: one computer in Docker</h2>
-<p><ac:image ac:width="900" ac:alt="Diagram 3"><ri:attachment ri:filename="diagrams-deployment-3.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="836" ac:alt="Diagram 3"><ri:attachment ri:filename="diagrams-deployment-3.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
 <ac:structured-macro ac:name="code"><ac:parameter ac:name="language">bash</ac:parameter><ac:plain-text-body><![CDATA[docker compose up -d --build                     # hub on http://localhost:8000 + one agent
 docker compose logs hub | grep "setup code"       # first start: the code to create the admin
 docker compose up -d --scale agent=3              # more agents = more parallel runs (2 each)]]></ac:plain-text-body></ac:structured-macro>
@@ -118,7 +118,7 @@ docker compose up -d]]></ac:plain-text-body></ac:structured-macro>
 5. <strong>Backups</strong> of <code>/data</code> (see <a href="#upgrading-backing-up-moving">Upgrading, backing up, moving</a>).
 6. Optional: <code>AIAUTO_DEMO_SITE=off</code> to remove the practice pages.</p>
 <h2 id="mode-4-a-hub-plus-agents-on-other-machines">Mode 4: a hub plus agents on other machines</h2>
-<p><ac:image ac:width="900" ac:alt="Diagram 5"><ri:attachment ri:filename="diagrams-deployment-5.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="834" ac:alt="Diagram 5"><ri:attachment ri:filename="diagrams-deployment-5.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
 <p>Agents <strong>connect out</strong> to the hub; the hub never connects to them. So an agent can sit behind NAT, on a laptop, in a
 different office or inside a VPN that only it can reach, as long as it can open <code>http(s)://HUB/ws/agent</code>. Each agent
 uses its own browsers, so tests run where the site under test is reachable. That includes <code>localhost</code> apps on a
@@ -275,7 +275,7 @@ your registry and set <code>AUTOPILOT_IMAGE=registry.example.com/autopilot:lates
 <p>Using it: pick the machine in Studio's machine picker (or several: <strong>Run on each</strong> / <strong>Share as pool</strong>), choose
 <strong>Run tests here</strong> on the Machines page, or send <code>"agent": "win-qa-01"</code> in the API.</p>
 <h2 id="mode-5-cloud-and-selenium-grids">Mode 5: cloud and Selenium grids</h2>
-<p><ac:image ac:width="900" ac:alt="Diagram 7"><ri:attachment ri:filename="diagrams-deployment-7.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="866" ac:alt="Diagram 7"><ri:attachment ri:filename="diagrams-deployment-7.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
 <p><strong>Machines → Add a grid…</strong>: name, URL, engine, browser, capabilities (JSON) and slots (sessions at once). It then
 appears in the machine picker like a machine.</p>
 <table>
