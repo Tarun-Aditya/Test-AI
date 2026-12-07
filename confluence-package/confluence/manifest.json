@@ -366,11 +366,6 @@
       "bytes": 4990
     },
     {
-      "filename": "media-extension-options.png",
-      "asset": "media/extension-options.png",
-      "bytes": 143437
-    },
-    {
       "filename": "media-extension-run-on-hub.png",
       "asset": "media/extension-run-on-hub.png",
       "bytes": 87872
@@ -436,19 +431,29 @@
       "bytes": 223186
     },
     {
+      "filename": "media-screens-extension-newtab-desktop.png",
+      "asset": "media/screens/extension-newtab-desktop.png",
+      "bytes": 248797
+    },
+    {
       "filename": "media-screens-extension-options-desktop.png",
       "asset": "media/screens/extension-options-desktop.png",
-      "bytes": 219983
+      "bytes": 220699
     },
     {
       "filename": "media-screens-extension-recorder-desktop.png",
       "asset": "media/screens/extension-recorder-desktop.png",
-      "bytes": 274436
+      "bytes": 274068
     },
     {
       "filename": "media-screens-extension-run-desktop.png",
       "asset": "media/screens/extension-run-desktop.png",
-      "bytes": 263914
+      "bytes": 263370
+    },
+    {
+      "filename": "media-screens-extension-signup-desktop.png",
+      "asset": "media/screens/extension-signup-desktop.png",
+      "bytes": 275966
     },
     {
       "filename": "media-screens-getting-started.png",
@@ -458,7 +463,7 @@
     {
       "filename": "media-screens-guided-steps.png",
       "asset": "media/screens/guided-steps.png",
-      "bytes": 347616
+      "bytes": 346728
     },
     {
       "filename": "media-screens-library.png",
@@ -493,7 +498,7 @@
     {
       "filename": "media-screens-paragraph-breakdown.png",
       "asset": "media/screens/paragraph-breakdown.png",
-      "bytes": 396680
+      "bytes": 1031818
     },
     {
       "filename": "media-screens-phones-desktop.png",
@@ -609,6 +614,16 @@
       "filename": "media-videos-automation-schedules.mp4",
       "asset": "media/videos/automation-schedules.mp4",
       "bytes": 267308
+    },
+    {
+      "filename": "media-videos-extension-panel.gif",
+      "asset": "media/videos/extension-panel.gif",
+      "bytes": 1224584
+    },
+    {
+      "filename": "media-videos-extension-panel.mp4",
+      "asset": "media/videos/extension-panel.mp4",
+      "bytes": 501085
     },
     {
       "filename": "media-videos-flaky-baselines.gif",

@@ -78,6 +78,12 @@ Silent clips unless noted; each is an MP4 (a GIF preview sits next to it in the 
 
 *What a new user sees first.*
 
+### The Chrome extension: run, record, check replay
+
+[![The Chrome extension: run, record, check replay](media/videos/extension-panel.gif)](media/videos/extension-panel.mp4)
+
+*The page on the left and the side panel on the right: a scenario in English runs on the open page, then a flow is recorded and its replay checked.*
+
 ## Screenshots
 
 Named files in `docs/media/screens/` (and the extension's in `docs/media/`).
@@ -220,6 +226,10 @@ Named files in `docs/media/screens/` (and the extension's in `docs/media/`).
 
 ### Chrome extension
 
+**extension-newtab-desktop**
+
+![extension-newtab-desktop](media/screens/extension-newtab-desktop.png)
+
 **extension-options-desktop**
 
 ![extension-options-desktop](media/screens/extension-options-desktop.png)
@@ -232,9 +242,9 @@ Named files in `docs/media/screens/` (and the extension's in `docs/media/`).
 
 ![extension-run-desktop](media/screens/extension-run-desktop.png)
 
-**extension-options**
+**extension-signup-desktop**
 
-![extension-options](media/extension-options.png)
+![extension-signup-desktop](media/screens/extension-signup-desktop.png)
 
 **extension-run-on-hub**
 
