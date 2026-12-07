@@ -282,3 +282,24 @@ def test_pictures_are_desktop_shaped_and_never_run_for_thousands_of_pixels():
     assert old == ["extension-run-on-hub.png"], old                                               # the tall panel-only strips are gone
     para = (SITE / "pages" / "features.html").read_text(encoding="utf-8")
     assert "paragraph-breakdown.png" in para and "extension-newtab-desktop.png" in para
+
+
+def test_diagrams_are_sharp_and_their_text_stays_readable():
+    """Diagrams are drawn at 3x (crisp when enlarged) with an SVG beside each PNG, wrapped labels keep them narrow, and shown at a width where
+    their 18 px text is still at least 10 px on a 1,500 px window (most are 12 px or more)."""
+    from PIL import Image
+    pngs = sorted((SITE / "assets" / "diagrams").glob("*.png"))
+    assert len(pngs) >= 30
+    small = []
+    for p in pngs:
+        assert p.with_suffix(".svg").exists(), p.name
+        with Image.open(p) as im:
+            css_w = im.width // 3
+        shown = min(css_w, 1118)                               # the column of a 1,500 px window
+        if 18 * shown / css_w < 10:
+            small.append((p.name, css_w))
+    assert not small, small
+    css = (SITE / "assets" / "site.css").read_text(encoding="utf-8")
+    assert "div.figure" in css and "max-width:1360px" in css  # a picture is not squeezed into a text line
+    arch = (SITE / "pages" / "architecture.html").read_text(encoding="utf-8")
+    assert '<div class="figure"><a class="pic diagram"' in arch

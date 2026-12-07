@@ -374,7 +374,7 @@ tool), <code>notes_json</code>, <code>cycles_json</code> (test cycles / executio
 <p><strong><code>settings</code></strong>: hub-wide settings as JSON, <code>key</code> → <code>value_json</code>: <code>ai</code> (organisation AI; keys encrypted), <code>grids</code>
 (remote browser grids), <code>sso</code> (sign-in settings; client secret encrypted).</p>
 <h2 id="how-the-tables-relate">How the tables relate</h2>
-<p><ac:image ac:width="900" ac:alt="Diagram 1"><ri:attachment ri:filename="diagrams-database-1.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="1000" ac:alt="Diagram 1"><ri:attachment ri:filename="diagrams-database-1.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
 <p>Links are by value (<code>runs.project</code> = <code>projects.key</code>, <code>runs.owner</code> = <code>users.username</code>, <code>steps.run_id</code> = <code>runs.run_id</code>);
 SQLite foreign keys are not enforced, so deleting a project in the app moves its work to Default rather than deleting
 it.</p>

@@ -13,7 +13,7 @@ nav.tree a{display:block;padding:4px 8px;border-radius:4px;color:var(--fg);font-
 nav.tree a:hover{background:#ebecf0;text-decoration:none}
 nav.tree a.on{background:var(--acc-soft);color:var(--acc);font-weight:600}
 nav.tree .grp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px 8px 4px}
-main{padding:26px 46px 80px;max-width:1080px}
+main{padding:26px 46px 80px;max-width:1360px}
 .crumbs{font-size:13px;color:var(--mut);margin-bottom:10px}
 h1{font-size:30px;line-height:1.25;margin:.2em 0 .6em;font-weight:600}
 h2{font-size:23px;margin:1.8em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line);font-weight:600}
@@ -27,6 +27,7 @@ th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-ali
 th{background:var(--side);font-weight:600}
 blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:0 4px 4px 0}
 img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+div.figure{margin:10px 0}
 a.pic{display:inline-block;max-width:100%;line-height:0;margin:6px 0}
 a.pic:hover{text-decoration:none}a.pic img{box-shadow:0 1px 3px rgba(9,30,66,.15)}
 img.tall{max-height:640px;width:auto;max-width:100%;background:#fff}

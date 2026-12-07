@@ -18,7 +18,7 @@ database; you can start with one and grow into another without losing anything.<
 <li><a href="#upgrading-backing-up-moving">Upgrading, backing up, moving</a></li>
 </ul>
 <h2 id="choose-a-mode">Choose a mode</h2>
-<p><a class="pic diagram" href="../assets/diagrams/deployment-1.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 1" src="../assets/diagrams/deployment-1.png" width="1000"/></a></p>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/deployment-1.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 1" src="../assets/diagrams/deployment-1.png" width="1061"/></a></div>
 <table>
 <thead>
 <tr>
@@ -68,7 +68,7 @@ database; you can start with one and grow into another without losing anything.<
 </tbody>
 </table>
 <h2 id="mode-1-one-computer">Mode 1: one computer</h2>
-<p><a class="pic diagram" href="../assets/diagrams/deployment-2.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 2" src="../assets/diagrams/deployment-2.png" width="1000"/></a></p>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/deployment-2.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 2" src="../assets/diagrams/deployment-2.png" width="1170"/></a></div>
 <table>
 <thead>
 <tr>
@@ -92,7 +92,7 @@ sign in as <code>admin</code> / <code>autopilot-demo</code>. For no sign-in at a
 <p>Visible ("headed") runs open real browser windows on your desktop. Stop the hub with Ctrl+C; history stays in
 <code>aiauto.db</code> and <code>artifacts/</code> in the folder.</p>
 <h2 id="mode-2-one-computer-in-docker">Mode 2: one computer in Docker</h2>
-<p><a class="pic diagram" href="../assets/diagrams/deployment-3.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 3" src="../assets/diagrams/deployment-3.png" width="836"/></a></p>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/deployment-3.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 3" src="../assets/diagrams/deployment-3.png" width="712"/></a></div>
 <pre><code class="language-bash">docker compose up -d --build                     # hub on http://localhost:8000 + one agent
 docker compose logs hub | grep &quot;setup code&quot;       # first start: the code to create the admin
 docker compose up -d --scale agent=3              # more agents = more parallel runs (2 each)
@@ -104,7 +104,7 @@ docker compose up -d
 <p>Settings go in <code>docker-compose.yml</code> under <code>environment:</code> or in a <code>.env</code> file next to it (<code>AIAUTO_ADMIN_USER</code>,
 <code>AIAUTO_ADMIN_PASSWORD</code>, <code>AIAUTO_AGENT_TOKEN</code>, <code>ANTHROPIC_API_KEY</code>, …).</p>
 <h2 id="mode-3-a-hub-for-the-team-server-or-vm">Mode 3: a hub for the team (server or VM)</h2>
-<p><a class="pic diagram" href="../assets/diagrams/deployment-4.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 4" src="../assets/diagrams/deployment-4.png" width="1000"/></a></p>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/deployment-4.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 4" src="../assets/diagrams/deployment-4.png" width="1038"/></a></div>
 <ol>
 <li><strong>A machine</strong>: Linux VM with 2+ CPUs and 4 GB RAM (add ~1 GB per extra parallel test), 20 GB disk for runs.
    Docker is simplest; Python works the same way as Mode 1.</li>
@@ -124,7 +124,7 @@ docker compose up -d
 5. <strong>Backups</strong> of <code>/data</code> (see <a href="#upgrading-backing-up-moving">Upgrading, backing up, moving</a>).
 6. Optional: <code>AIAUTO_DEMO_SITE=off</code> to remove the practice pages.</p>
 <h2 id="mode-4-a-hub-plus-agents-on-other-machines">Mode 4: a hub plus agents on other machines</h2>
-<p><a class="pic diagram" href="../assets/diagrams/deployment-5.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 5" src="../assets/diagrams/deployment-5.png" width="834"/></a></p>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/deployment-5.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 5" src="../assets/diagrams/deployment-5.png" width="701"/></a></div>
 <p>Agents <strong>connect out</strong> to the hub; the hub never connects to them. So an agent can sit behind NAT, on a laptop, in a
 different office or inside a VPN that only it can reach, as long as it can open <code>http(s)://HUB/ws/agent</code>. Each agent
 uses its own browsers, so tests run where the site under test is reachable. That includes <code>localhost</code> apps on a
@@ -134,7 +134,7 @@ developer's machine.</p>
 folder uploads when it ends. A machine that drops off marks its running tests <em>interrupted</em> and comes back by itself.</p>
 <h2 id="installing-an-agent">Installing an agent</h2>
 <p>The same three steps on every OS:</p>
-<p><a class="pic diagram" href="../assets/diagrams/deployment-6.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 6" src="../assets/diagrams/deployment-6.png" width="1000"/></a></p>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/deployment-6.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 6" src="../assets/diagrams/deployment-6.png" width="1227"/></a></div>
 <ol>
 <li><strong>Token</strong>: on the hub, <strong>Machines → Agent tokens → New token</strong>, named after the machine. Copy it now: it is shown
    once and stored only as a hash. Revoke it there to disconnect that machine.</li>
@@ -150,7 +150,7 @@ folder uploads when it ends. A machine that drops off marks its running tests <e
    then <code>./agent.sh</code> or <code>agent.bat</code>. It prints <code>connected to ... as 'win-qa-01' with 2 slot(s)</code> and appears under
    <strong>Machines</strong> as <em>Online</em>. Options on the command line work too:
    <code>agent.bat --server https://autopilot.example.com --token &lt;token&gt; --name win-qa-01 --slots 2</code>.</p>
-<p><a class="pic shot" href="../assets/media/screens/machines.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="Machines page with the hub and an agent online, and its token" src="../assets/media/screens/machines.png" width="1000"/></a></p>
+<div class="figure"><a class="pic shot" href="../assets/media/screens/machines.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="Machines page with the hub and an agent online, and its token" src="../assets/media/screens/machines.png" width="1240"/></a></div>
 <p>To start it automatically, use the section for its OS below.</p>
 <h3 id="windows-agent">Windows agent</h3>
 <p>Run it <strong>in the signed-in user's session</strong> so visible browsers can open on the desktop: a scheduled task at logon.</p>
@@ -288,7 +288,7 @@ your registry and set <code>AUTOPILOT_IMAGE=registry.example.com/autopilot:lates
 <p>Using it: pick the machine in Studio's machine picker (or several: <strong>Run on each</strong> / <strong>Share as pool</strong>), choose
 <strong>Run tests here</strong> on the Machines page, or send <code>"agent": "win-qa-01"</code> in the API.</p>
 <h2 id="mode-5-cloud-and-selenium-grids">Mode 5: cloud and Selenium grids</h2>
-<p><a class="pic diagram" href="../assets/diagrams/deployment-7.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 7" src="../assets/diagrams/deployment-7.png" width="866"/></a></p>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/deployment-7.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 7" src="../assets/diagrams/deployment-7.png" width="749"/></a></div>
 <p><strong>Machines → Add a grid…</strong>: name, URL, engine, browser, capabilities (JSON) and slots (sessions at once). It then
 appears in the machine picker like a machine.</p>
 <table>
@@ -336,7 +336,7 @@ appears in the machine picker like a machine.</p>
 test (public staging, or the provider's tunnel). Generated scripts run on the same grids with
 <code>REMOTE_URL=... REMOTE_CAPS='{...}' python test_selenium.py</code>.</p>
 <h2 id="network-and-ports">Network and ports</h2>
-<p><a class="pic diagram" href="../assets/diagrams/deployment-8.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 8" src="../assets/diagrams/deployment-8.png" width="983"/></a></p>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/deployment-8.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 8" src="../assets/diagrams/deployment-8.png" width="865"/></a></div>
 <table>
 <thead>
 <tr>

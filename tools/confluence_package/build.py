@@ -193,12 +193,12 @@ def render_diagrams(blocks, outdir):
     import os
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path=os.getenv("AIAUTO_CHROME_BINARY") or None)
-        page = b.new_page(viewport={"width": 2000, "height": 1000}, device_scale_factor=2)
+        page = b.new_page(viewport={"width": 2000, "height": 1000}, device_scale_factor=3)
         page.set_content("<html><body style='margin:0;background:#fff'><div id=host style='display:inline-block;padding:16px;background:#fff'></div></body></html>")
         page.add_script_tag(path=str(js))
         page.evaluate("""() => mermaid.initialize({startOnLoad: false, theme: 'default', securityLevel: 'loose',
-            themeVariables: {fontSize: '17px', fontFamily: '-apple-system, Segoe UI, Roboto, Arial, sans-serif'},
-            flowchart: {htmlLabels: true, useMaxWidth: false, nodeSpacing: 40, rankSpacing: 50, padding: 14},
+            themeVariables: {fontSize: '18px', fontFamily: '-apple-system, Segoe UI, Roboto, Arial, sans-serif'},
+            flowchart: {htmlLabels: true, useMaxWidth: false, nodeSpacing: 26, rankSpacing: 36, padding: 10, wrappingWidth: 150, curve: 'basis'},
             sequence: {useMaxWidth: false}, er: {useMaxWidth: false}, state: {useMaxWidth: false}})""")
         for name, src in blocks.items():
             try:
@@ -273,10 +273,12 @@ def img_size(path):
             w, h = im.size
     except Exception:
         return None
+    if path.startswith("diagrams/"):
+        return w // 3, h // 3                      # diagrams are drawn at 3x
     return (w // 2, h // 2) if path.lower().endswith(".png") else (w, h)
 
 
-MAX_W, MAX_TALL_H = 1000, 640
+MAX_W, MAX_TALL_H = 1240, 640
 
 
 def img_attrs(path):
@@ -303,6 +305,7 @@ def site_html(slug, body):
         return (f'<a class="pic {cls}" href="{prefix}assets/{path}" target="_blank" rel="noopener" title="Open full size">'
                 f'<img class="{cls}" alt="{alt}" src="{prefix}assets/{path}"{dims}/></a>')
     body = re.sub(r'<img alt="([^"]*)" src="asset:([^"]+)" ?/>', pic, body)
+    body = re.sub(r'<p>(<a class="pic[^>]*>.*?</a>)</p>', r'<div class="figure">\1</div>', body, flags=re.S)       # a picture is not limited to a line length
     body = re.sub(r'(src|href)="asset:([^"]+)"', lambda m: f'{m.group(1)}="{prefix}assets/{m.group(2)}"', body)
 
     def video(m):
@@ -395,7 +398,7 @@ def storage_body(body, used):
         src = re.search(r'src="asset:([^"]+)"', tag).group(1)
         alt = re.search(r'alt="([^"]*)"', tag)
         cls, size = img_attrs(src)
-        dim = f' ac:height="{size[1]}"' if cls == "tall" and size and size[1] else f' ac:width="{min(size[0], 900) if size else 900}"'
+        dim = f' ac:height="{size[1]}"' if cls == "tall" and size and size[1] else f' ac:width="{min(size[0], 1000 if src.startswith('diagrams/') else 900) if size else 900}"'
         return f'<ac:image{dim}{" ac:alt=" + chr(34) + alt.group(1) + chr(34) if alt and alt.group(1) else ""}>{att(src)}</ac:image>'
     body = re.sub(r'<img [^>]*src="asset:[^"]+"[^>]*/>', img, body)
 

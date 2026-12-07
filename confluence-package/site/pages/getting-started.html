@@ -88,7 +88,7 @@ Data lives in the <code>autopilot-data</code> volume. More in <a href="machines.
 <li>
 <p><strong>Without demo data</strong>: the hub prints a one-time <strong>setup code</strong> in its window
   (<code>No users yet ... setup code: 1a2b3c-...</code>). Enter it in the web app and create your admin account.
-<a class="pic shot" href="../assets/media/screens/sign-in.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="Sign-in page" src="../assets/media/screens/sign-in.png" width="1000"/></a></p>
+<a class="pic shot" href="../assets/media/screens/sign-in.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="Sign-in page" src="../assets/media/screens/sign-in.png" width="1240"/></a></p>
 </li>
 <li>
 <p><strong>Just you, no accounts</strong>: start with <code>AIAUTO_AUTH=off</code> (Windows: <code>set AIAUTO_AUTH=off</code>) and there is no sign-in.</p>
@@ -111,7 +111,7 @@ element playground.</p>
 3. Press <strong>Break down into steps</strong> to see how it was understood (optional), then <strong>Run</strong>.
 4. Watch it live: the browser streams into the page, each element gets a green box, and each step gets its
    screenshot and the native locator that found it.</p>
-<p><a class="pic shot" href="../assets/media/screens/studio-live.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="A test running live in Studio" src="../assets/media/screens/studio-live.png" width="1000"/></a></p>
+<div class="figure"><a class="pic shot" href="../assets/media/screens/studio-live.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="A test running live in Studio" src="../assets/media/screens/studio-live.png" width="1240"/></a></div>
 <p>Make it data-driven: write <code>${brand}</code> instead of <code>Logitech</code>, then under <strong>Test data → Iterations</strong> add one row per run
 (Logitech, HP). Each row becomes its own run, and each row can use a different browser. Tick <strong>Engine: Both</strong> to run
 every row on Playwright and Selenium.</p>
@@ -130,7 +130,7 @@ every row on Playwright and Selenium.</p>
   python run.py                                    # every iteration, with its recorded engine and browser
   python run.py --engine selenium --browser firefox --headed</code>
 - <strong>Save to library</strong> to reuse it later on any engine or machine.</p>
-<p><a class="pic shot" href="../assets/media/screens/run-overview.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="A run's page: steps with screenshots, video, scripts, report, replay" src="../assets/media/screens/run-overview.png" width="1000"/></a></p>
+<div class="figure"><a class="pic shot" href="../assets/media/screens/run-overview.png" target="_blank" rel="noopener" title="Open full size"><img class="shot" alt="A run's page: steps with screenshots, video, scripts, report, replay" src="../assets/media/screens/run-overview.png" width="1240"/></a></div>
 <h2 id="5-optional-turn-on-ai">5. Optional: turn on AI</h2>
 <p>Everything above works without AI: the built-in rules parse the test and heuristics find the elements. AI helps with
 free-form descriptions, picks between look-alike elements, and finds controls drawn on a canvas.</p>
