@@ -379,8 +379,8 @@ export default function Automation() {
     const j = e.key === "ArrowRight" ? (i + 1) % TABS.length : e.key === "ArrowLeft" ? (i + TABS.length - 1) % TABS.length : e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : -1;
     if (j < 0) return;
     e.preventDefault();
+    list.current?.querySelectorAll("button")[j]?.focus();          // at once: the tab buttons keep their identity when the page changes
     nav("automation", TABS[j][0]);
-    setTimeout(() => list.current?.querySelectorAll("button")[j]?.focus(), 0);
   };
   return (
     <section className="view on">

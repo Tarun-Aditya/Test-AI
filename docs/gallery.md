@@ -6,9 +6,9 @@
 
 Silent clips unless noted; each is an MP4 (a GIF preview sits next to it in the repository).
 
-### End-to-end demo with voice-over (3:39)
+### End-to-end demo with voice-over (3:45)
 
-[![End-to-end demo with voice-over (3:39)](media/demo/e2e-demo-poster.jpg)](media/demo/e2e-demo.mp4)
+[![End-to-end demo with voice-over (3:45)](media/demo/e2e-demo-poster.jpg)](media/demo/e2e-demo.mp4)
 
 *Every feature in one narrated walk-through, with captions.*
 

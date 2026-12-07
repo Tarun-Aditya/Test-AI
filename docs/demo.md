@@ -6,7 +6,7 @@ from a user story catching a real bug, machines and agents, and the team feature
 
 [![Watch the end-to-end demo](media/demo/e2e-demo-poster.jpg)](media/demo/e2e-demo.mp4)
 
-**[▶ Play the demo (MP4, 3:39, 6 MB)](media/demo/e2e-demo.mp4)** · captions: [WebVTT](media/demo/e2e-demo.vtt) ·
+**[▶ Play the demo (MP4, 3:45, 6 MB)](media/demo/e2e-demo.mp4)** · captions: [WebVTT](media/demo/e2e-demo.vtt) ·
 [SRT](media/demo/e2e-demo.srt) · shorter clips per feature: [feature tour](features.md)
 
 Everything in it is real: a hub with the [demo data](database.md#demo-data) (`./setup.sh --demo`), AI off, one agent

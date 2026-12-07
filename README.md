@@ -14,7 +14,7 @@ script** you can replay on any engine, browser or machine, or take away as a sta
 
 [![Watch the end-to-end demo with voice-over](docs/media/demo/e2e-demo-poster.jpg)](docs/media/demo/e2e-demo.mp4)
 
-**[▶ End-to-end demo with voice-over (3:39)](docs/demo.md)**: chapters, transcript and captions on the [demo page](docs/demo.md).
+**[▶ End-to-end demo with voice-over (3:45)](docs/demo.md)**: chapters, transcript and captions on the [demo page](docs/demo.md).
 
 [![Writing a test in plain English and watching it run live](docs/media/videos/studio-run.gif)](docs/media/videos/studio-run.mp4)
 

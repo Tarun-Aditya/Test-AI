@@ -4,7 +4,7 @@ storage format with a publisher script, and Jira issues. Everything is generated
     python tools/confluence_package/build.py            # writes confluence-package/ (and docs/reference.md, docs/gallery.md)
     python tools/confluence_package/build.py --no-diagrams   # skip rendering the mermaid diagrams (reuses the PNGs already built)
 
-Needs: pip install markdown ; Playwright with Chromium (to render the diagrams) ; npm (once, to fetch mermaid).
+Needs: pip install markdown==3.11.4 (CI pins it: the output must be identical everywhere) ; Playwright with Chromium (to render the diagrams) ; npm (once, to fetch mermaid).
 """
 import argparse, datetime, html, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -120,7 +120,7 @@ def gen_reference():
 
 
 GALLERY_VIDEOS = [
-    ("demo/e2e-demo", "End-to-end demo with voice-over (3:39)", "Every feature in one narrated walk-through, with captions."),
+    ("demo/e2e-demo", "End-to-end demo with voice-over (3:45)", "Every feature in one narrated walk-through, with captions."),
     ("videos/studio-run", "Writing a test and watching it run", "Studio: describe a test in English, break it into steps, run it live."),
     ("videos/iterations", "Iterations on both engines across two machines", "One test, a grid of data rows, Playwright and Selenium side by side."),
     ("videos/run-page", "Touring a run and replaying it", "Steps with screenshots, video, scripts, report, data, and a replay."),
