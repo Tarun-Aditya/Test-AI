@@ -91,7 +91,7 @@ as <strong>agents</strong> to run tests too.</p>
 </tbody>
 </table>
 <h2 id="life-of-a-run">Life of a run</h2>
-<p><ac:image ac:width="1000" ac:alt="Diagram 2"><ri:attachment ri:filename="diagrams-architecture-2.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="819" ac:alt="Diagram 2"><ri:attachment ri:filename="diagrams-architecture-2.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
 <ol>
 <li><strong>Submit.</strong> The web app (or the CLI, or CI through the API) posts the test: plain English, already-edited steps, a
    library script, or <code>replay_run_id</code> for a replay. With it come the data, iterations, engine(s), browser, options
@@ -117,7 +117,7 @@ as <strong>agents</strong> to run tests too.</p>
 hub stopped become <code>interrupted</code> on the next start.</p>
 <h2 id="finding-the-element-for-a-step">Finding the element for a step</h2>
 <p>This is the core of the tool. For each step that targets an element, at the moment the step runs:</p>
-<p><ac:image ac:width="572" ac:alt="Diagram 3"><ri:attachment ri:filename="diagrams-architecture-3.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
+<p><ac:image ac:width="849" ac:alt="Diagram 3"><ri:attachment ri:filename="diagrams-architecture-3.png"><ri:page ri:content-title="Autopilot: AI test automation"/></ri:attachment></ac:image></p>
 <ul>
 <li><strong>Candidates.</strong> Playwright's accessibility snapshot gives real roles and accessible names, shadow DOM and iframes. A
   DOM walk covers what has no role (custom-skinned controls, plain <code>div</code>s). Selenium uses one in-page script for the

@@ -95,7 +95,7 @@ as <strong>agents</strong> to run tests too.</p>
 </tbody>
 </table>
 <h2 id="life-of-a-run">Life of a run</h2>
-<div class="figure"><a class="pic diagram" href="../assets/diagrams/architecture-2.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 2" src="../assets/diagrams/architecture-2.png" width="1240"/></a></div>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/architecture-2.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 2" src="../assets/diagrams/architecture-2.png" width="819"/></a></div>
 <ol>
 <li><strong>Submit.</strong> The web app (or the CLI, or CI through the API) posts the test: plain English, already-edited steps, a
    library script, or <code>replay_run_id</code> for a replay. With it come the data, iterations, engine(s), browser, options
@@ -121,7 +121,7 @@ as <strong>agents</strong> to run tests too.</p>
 hub stopped become <code>interrupted</code> on the next start.</p>
 <h2 id="finding-the-element-for-a-step">Finding the element for a step</h2>
 <p>This is the core of the tool. For each step that targets an element, at the moment the step runs:</p>
-<div class="figure"><a class="pic diagram" href="../assets/diagrams/architecture-3.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 3" src="../assets/diagrams/architecture-3.png" width="572"/></a></div>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/architecture-3.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 3" src="../assets/diagrams/architecture-3.png" width="849"/></a></div>
 <ul>
 <li><strong>Candidates.</strong> Playwright's accessibility snapshot gives real roles and accessible names, shadow DOM and iframes. A
   DOM walk covers what has no role (custom-skinned controls, plain <code>div</code>s). Selenium uses one in-page script for the
@@ -287,7 +287,7 @@ reporting views.</p>
 <li><strong>The practice pages</strong> at <code>/demo/</code> are static files with no data (<code>AIAUTO_DEMO_SITE=off</code> removes them).</li>
 </ul>
 <h2 id="test-design-and-write-back">Test design and write-back</h2>
-<div class="figure"><a class="pic diagram" href="../assets/diagrams/architecture-5.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 5" src="../assets/diagrams/architecture-5.png" width="1169"/></a></div>
+<div class="figure"><a class="pic diagram" href="../assets/diagrams/architecture-5.png" target="_blank" rel="noopener" title="Open full size"><img class="diagram" alt="Diagram 5" src="../assets/diagrams/architecture-5.png" width="1240"/></a></div>
 <p>The context pack (<code>integrations/context.py</code>) gathers the story's acceptance criteria, the Confluence pages around it
 and, from GitHub or a local Git clone, the commits that mention its key, their diffs and the form fields in the UI
 files they touch (labels, <code>required</code>, lengths, ranges, patterns). <code>integrations/design.py</code> writes cases from that with
@@ -318,4 +318,4 @@ tests/                    pytest suite; fake_tools.py serves fake Jira/Confluenc
 tools/real_sites.py       the real-website suite (first run, replay, exported project) with a report
 docker/, Dockerfile, docker-compose.yml   images for hub and agents
 </code></pre><h2 id="child-pages">Pages in this section</h2><div class="children"><a href="diagrams.html"><b>All diagrams</b></a></div><div class="pager"><span>← <a href="database.html">Database and reporting views</a></span><span><a href="diagrams.html">All diagrams</a> →</span></div></main></div>
-<footer>Generated 2026-12-07 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>
+<footer>Generated 2026-12-08 from the product's documentation. Self-contained: no external scripts, fonts or images.</footer></body></html>

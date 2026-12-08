@@ -185,6 +185,60 @@ def mermaid_js():
     return js
 
 
+MERMAID_CSS = """
+.node rect, .node polygon, .node circle, .node ellipse, .node path { stroke-width: 1.6px; }
+.node rect { rx: 10; ry: 10; }
+.cluster rect { rx: 14; ry: 14; stroke-dasharray: 6 4; stroke-width: 1.4px; }
+.cluster-label foreignObject { overflow: visible; }
+.cluster-label .nodeLabel, .cluster-label p, .cluster-label div { white-space: nowrap !important; max-width: none !important; }
+.cluster-label .nodeLabel, .cluster-label span { font-weight: 700; color: #334155 !important; }
+.edgePath .path, .flowchart-link { stroke-width: 1.8px; }
+.edgeLabel, .edgeLabel p, .edgeLabel span { background: #fff !important; color: #334155 !important; font-size: 15px; }
+.labelBkg { background: #fff !important; }
+.edgeLabel rect { fill: #fff !important; opacity: 1 !important; }
+.actor { stroke-width: 1.6px; rx: 8; ry: 8; }
+.messageText { font-size: 16px; }
+.note { rx: 8; ry: 8; }
+.entityBox, .node.default rect { rx: 8; }
+"""
+
+MERMAID_CONFIG = {
+    "startOnLoad": False, "theme": "base", "securityLevel": "loose", "themeCSS": MERMAID_CSS,
+    "themeVariables": {
+        "fontSize": "18px", "fontFamily": "-apple-system, Segoe UI, Roboto, Arial, sans-serif",
+        "primaryColor": "#EEF2FF", "primaryBorderColor": "#6366F1", "primaryTextColor": "#1E1B4B",
+        "secondaryColor": "#ECFDF5", "secondaryBorderColor": "#10B981", "tertiaryColor": "#F8FAFC",
+        "lineColor": "#64748B", "textColor": "#1E293B", "clusterBkg": "#F8FAFC", "clusterBorder": "#94A3B8",
+        "edgeLabelBackground": "#FFFFFF", "noteBkgColor": "#FEF9C3", "noteBorderColor": "#EAB308", "noteTextColor": "#713F12",
+        "actorBkg": "#EEF2FF", "actorBorder": "#6366F1", "actorTextColor": "#1E1B4B", "actorLineColor": "#A5B4FC",
+        "signalColor": "#334155", "signalTextColor": "#334155", "activationBkgColor": "#E0E7FF",
+        "labelBoxBkgColor": "#EEF2FF", "labelBoxBorderColor": "#6366F1", "loopTextColor": "#312E81",
+        "sequenceNumberColor": "#FFFFFF",
+        "attributeBackgroundColorOdd": "#FFFFFF", "attributeBackgroundColorEven": "#F8FAFC",
+    },
+    "flowchart": {"htmlLabels": True, "useMaxWidth": False, "nodeSpacing": 34, "rankSpacing": 46, "padding": 14,
+                  "wrappingWidth": 240, "curve": "basis"},
+    "sequence": {"useMaxWidth": False, "mirrorActors": False, "actorMargin": 20, "messageMargin": 38,
+                 "boxMargin": 12, "noteMargin": 12, "wrap": True, "width": 120, "showSequenceNumbers": True},
+    "er": {"useMaxWidth": False, "fontSize": 22, "minEntityWidth": 170, "minEntityHeight": 56, "entityPadding": 22,
+           "layoutDirection": "LR"},
+    "state": {"useMaxWidth": False},
+}
+
+
+DIRECTION = {"diagrams-12": "LR", "diagrams-2": "TB"}
+
+
+def tidy(src, name=""):
+    """Package-only touch-ups: URLs in labels must not be read as markdown links; one look for all flowcharts."""
+    src = re.sub(r"(https?):(//)", r"\1#58;\2", src)
+    if name in DIRECTION:
+        src = re.sub(r"^(\s*(?:flowchart|graph))\s+(TD|TB|LR|RL|BT)", r"\1 " + DIRECTION[name], src, count=1)
+    if re.match(r"\s*(flowchart|graph)\b", src):
+        src += ("\n  classDef default fill:#EEF2FF,stroke:#6366F1,color:#1E1B4B;")
+    return src
+
+
 def render_diagrams(blocks, outdir):
     """blocks: {name: mermaid source}. Writes <name>.png and <name>.svg."""
     from playwright.sync_api import sync_playwright
@@ -196,13 +250,10 @@ def render_diagrams(blocks, outdir):
         page = b.new_page(viewport={"width": 2000, "height": 1000}, device_scale_factor=3)
         page.set_content("<html><body style='margin:0;background:#fff'><div id=host style='display:inline-block;padding:16px;background:#fff'></div></body></html>")
         page.add_script_tag(path=str(js))
-        page.evaluate("""() => mermaid.initialize({startOnLoad: false, theme: 'default', securityLevel: 'loose',
-            themeVariables: {fontSize: '18px', fontFamily: '-apple-system, Segoe UI, Roboto, Arial, sans-serif'},
-            flowchart: {htmlLabels: true, useMaxWidth: false, nodeSpacing: 26, rankSpacing: 36, padding: 10, wrappingWidth: 150, curve: 'basis'},
-            sequence: {useMaxWidth: false}, er: {useMaxWidth: false}, state: {useMaxWidth: false}})""")
+        page.evaluate("(cfg) => mermaid.initialize(cfg)", MERMAID_CONFIG)
         for name, src in blocks.items():
             try:
-                svg = page.evaluate("async ([id, s]) => (await mermaid.render(id, s)).svg", ["d" + re.sub(r"\W", "", name), src])
+                svg = page.evaluate("async ([id, s]) => (await mermaid.render(id, s)).svg", ["d" + re.sub(r"\W", "", name), tidy(src, name)])
             except Exception as e:
                 print(f"  diagram {name} could not be drawn: {str(e)[:120]}")
                 continue
